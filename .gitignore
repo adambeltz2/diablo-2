@@ -1,0 +1,9 @@
+# generated upload folder for Cloudflare Pages
+dist/
+
+# verification screenshots (rebuildable, never deployed)
+screenshots/
+
+# python/tooling noise
+__pycache__/
+.DS_Store

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build planner — Meta Moo</title>
+<meta name="description" content="Plan a Diablo II: Resurrected character: spend your 505 stat points against the real class base values, see life and mana before gear, tick off the gear tiers and review the skill plan you mapped.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="build-planner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Meta Moo
+    </a>
+    <span class="brand-tag" title="Diablo II: Resurrected">D2R</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="builds.html">Builds</a>
+      <a href="skill-tree.html">Skill tree</a>
+      <a href="guides.html">Guides</a>
+      <a href="metrics.html">Metrics</a>
+      <a href="chronicles.html">Chronicles</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Diablo II: Resurrected · Planner</p>
+      <h1>Build planner</h1>
+      <p>
+        A finished character is three decisions: the skill points, the 505 stat points, and the gear you
+        actually find. The trees are on <a href="skill-tree.html">the skill tree page</a>; this is the other
+        half — spend Strength, Dexterity, Vitality and Energy against the real class values, watch life and
+        mana before gear, and tick off the pieces you are still hunting.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:34px">
+    <div class="wrap">
+      <div id="build-planner"></div>
+
+      <div class="callout" style="margin-top:28px">
+        <strong>Where the numbers come from:</strong> base attributes and growth are the Resurrected class
+        values from the game data. Level 99 gives 490 stat points from levelling and 15 from the three
+        stat-point quests — 505 in total, at 5 per level. Life and mana are the character's own, before
+        gear, Battle Orders or charms, so treat them as a floor rather than a finished sheet.
+      </div>
+      <p class="muted" style="font-size:0.8rem;margin-top:14px">
+        A plan lives in the link: copy it and the same class, build and stat spread opens for anyone. Gear
+        ticks and the last class you looked at are remembered in this browser only.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          Meta Moo
+        </a>
+        <p>An unofficial fan reference for Diablo II: Resurrected — builds, guides, and the numbers behind them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Reference</h5>
+          <a href="builds.html">All builds</a>
+          <a href="build-planner.html">Build planner</a>
+          <a href="skill-tree.html">Skill tree builder</a>
+          <a href="metrics.html#breakpoints">Breakpoints</a>
+        </div>
+        <div class="footer-col">
+          <h5>Guides</h5>
+          <a href="guide.html?g=levelling">Levelling roadmap</a>
+          <a href="guide.html?g=sunders">Sunder charms</a>
+          <a href="guide.html?g=magic-find">Magic find</a>
+          <a href="guide.html?g=ubers">Uber Tristram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Unofficial fan site. Diablo II and Diablo II: Resurrected are trademarks of Blizzard Entertainment. Not affiliated with or endorsed by Blizzard.</p>
+      <p>Tables reflect D2R patch 3.4 and later.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

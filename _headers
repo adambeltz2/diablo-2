@@ -1,0 +1,14 @@
+# Cloudflare Pages response headers for Meta Moo.
+# Copied into the upload folder by tools/deploy-prep.py.
+# HTML revalidates so a new deploy is visible at once; assets keep a short TTL
+# because their filenames are not fingerprinted.
+
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-Frame-Options: SAMEORIGIN
+
+/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

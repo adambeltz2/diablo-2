@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diablo II: Resurrected Metrics — Meta Moo</title>
+<meta name="description" content="Diablo II: Resurrected reference tables — FCR and FHR breakpoints, runewords, rune upgrades, sunder charms and level 85 areas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="metrics">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Meta Moo
+    </a>
+    <span class="brand-tag" title="Diablo II: Resurrected">D2R</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="builds.html">Builds</a>
+      <a href="skill-tree.html">Skill tree</a>
+      <a href="guides.html">Guides</a>
+      <a href="metrics.html">Metrics</a>
+      <a href="chronicles.html">Chronicles</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Diablo II: Resurrected · Reference</p>
+      <h1>The numbers</h1>
+      <p>
+        Breakpoint tables for every class, runewords with their exact runes, the rune upgrade ladder,
+        sunder charm penalties and the level 85 areas. Every value is a Resurrected value — in-game
+        breakpoint tables, patch 2.5+ sunder mechanics, and the current rune recipes. If a number is
+        not here, it is probably not worth memorising.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Reference tables">
+        <button class="tab-btn" role="tab" id="tab-breakpoints" aria-controls="panel-breakpoints" aria-selected="true" data-tab="breakpoints">Breakpoints</button>
+        <button class="tab-btn" role="tab" id="tab-runewords" aria-controls="panel-runewords" aria-selected="false" tabindex="-1" data-tab="runewords">Runewords</button>
+        <button class="tab-btn" role="tab" id="tab-runes" aria-controls="panel-runes" aria-selected="false" tabindex="-1" data-tab="runes">Runes</button>
+        <button class="tab-btn" role="tab" id="tab-sunders" aria-controls="panel-sunders" aria-selected="false" tabindex="-1" data-tab="sunders">Sunder charms</button>
+        <button class="tab-btn" role="tab" id="tab-areas" aria-controls="panel-areas" aria-selected="false" tabindex="-1" data-tab="areas">Areas</button>
+      </div>
+
+      <div class="tab-panel" id="panel-breakpoints" role="tabpanel" aria-labelledby="tab-breakpoints">
+        <div class="calc">
+          <h3>Cast rate planner</h3>
+          <div class="calc-form">
+            <div class="field">
+              <label for="calc-class">Class</label>
+              <select id="calc-class"></select>
+            </div>
+            <div class="field">
+              <label for="calc-fcr">Faster cast rate (%)</label>
+              <input id="calc-fcr" type="number" min="0" max="300" step="1" value="63" inputmode="numeric">
+            </div>
+          </div>
+          <dl class="calc-out">
+            <div><dt>Current breakpoint</dt><dd id="calc-pct">—</dd></div>
+            <div><dt>Cast frames</dt><dd id="calc-frames">—</dd></div>
+            <div><dt>Next breakpoint</dt><dd id="calc-next">—</dd></div>
+          </dl>
+        </div>
+
+        <h2 style="font-size:1.32rem;margin-bottom:18px">Faster cast rate</h2>
+        <p class="muted" style="max-width:70ch;margin-bottom:22px">
+          Percentages are the amount needed to reach the frame count beside them. Lower frames is faster —
+          at 30 frames per second, one frame saved is worth about 3% more casts.
+        </p>
+        <div class="tables-grid" id="fcr-tables"></div>
+
+        <h2 style="font-size:1.32rem;margin:48px 0 18px">Faster hit recovery</h2>
+        <p class="muted" style="max-width:70ch;margin-bottom:22px">
+          FHR decides how long you are stuck after a big hit. There is no universal target: pick the
+          breakpoint your gear can reach without giving up damage.
+        </p>
+        <div class="tables-grid" id="fhr-tables"></div>
+
+        <div class="callout" style="margin-top:32px">
+          <strong>About attack speed:</strong> IAS breakpoints depend on the class, the weapon base and
+          whether the skill uses the standard table. Whirlwind and wereform attacks only count IAS on the
+          weapon itself. Check a dedicated calculator for your exact base rather than trusting a single
+          number from a guide.
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-runewords" role="tabpanel" aria-labelledby="tab-runewords" hidden>
+        <div class="filter-bar">
+          <div id="runeword-filters" style="display:flex;flex-wrap:wrap;gap:10px" role="group" aria-label="Filter runewords by stage"></div>
+          <label for="runeword-search" class="muted" style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase">Search</label>
+          <input class="search-input" id="runeword-search" type="search" placeholder="Name, rune, base, effect…" autocomplete="off">
+          <span class="result-count" id="runeword-count" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Runeword</th><th>Runes (in order)</th><th>Base</th><th>What it does</th></tr></thead>
+            <tbody id="runeword-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:0.82rem">
+          Some runewords are ladder-only to create in the current season. Runes must be placed in the
+          exact order listed.
+        </p>
+
+        <h2 style="font-size:1.32rem;margin:44px 0 14px">How and where to farm these runes</h2>
+        <p class="muted" style="max-width:70ch;margin-bottom:22px">
+          Magic find does nothing for rune drops — runes are gated by monster level, not item quality.
+          So there are only two plans: target a source with a special rune table, or run a high-level
+          area at volume. Here is where each rune actually comes from.
+        </p>
+        <div class="grid grid-3" id="rune-sources"></div>
+        <div class="callout" style="margin-top:26px">
+          <strong>Full routes:</strong> player counts, run lengths, and which runeword each source pays
+          for are in the <a href="guide.html?g=rune-farming">rune farming guide</a>.
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-runes" role="tabpanel" aria-labelledby="tab-runes" hidden>
+        <p class="lead" style="max-width:70ch">
+          The Horadric Cube upgrade ladder. Low runes combine three-to-one; from Amn upward it is
+          two-to-one, and four steps need a chipped gem as well.
+        </p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>From</th><th>To</th><th>Quantity</th><th>Also needs</th></tr></thead>
+            <tbody id="rune-rows"></tbody>
+          </table>
+        </div>
+        <div class="grid grid-3" style="margin-top:26px">
+          <div class="panel">
+            <h3>Where runes drop</h3>
+            <p class="muted">The Countess for low and mid runes on every difficulty, the Hellforge for a guaranteed mid-to-high rune, and Lower Kurast superchests at high player counts for high runes. Everything else is density: cows, Chaos Sanctuary, Travincal and Terror Zones.</p>
+            <p style="margin:12px 0 0"><a class="head-action" href="guide.html?g=rune-farming">Rune farming guide →</a></p>
+          </div>
+          <div class="panel">
+            <h3>Cubing is lossy</h3>
+            <p class="muted">Upgrading two Ist into a Gul destroys more trade value than it creates. Low runes are worth more as levelling gear and currency than as ingredients — do not cube past Pul without a specific runeword in mind.</p>
+          </div>
+          <div class="panel">
+            <h3>What to keep</h3>
+            <p class="muted">Tal, Ral, Ort, Thul, Amn, Sol, Shael and Lem all have recipes that eat them constantly. Keep a stack of each. Ist is the de facto currency for trading mid-tier gear.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-sunders" role="tabpanel" aria-labelledby="tab-sunders" hidden>
+        <p class="lead" style="max-width:70ch">
+          A sunder charm does not remove immunity — it sets an immune monster's resistance to 95% for the
+          holder only. Your -% enemy resistance effects then apply in full, which is the point of the
+          whole system.
+        </p>
+        <div class="sunder-grid" id="sunder-grid" style="margin-top:26px"></div>
+        <div class="grid grid-3" style="margin-top:26px">
+          <div class="panel">
+            <h3>Where they drop</h3>
+            <p class="muted">Terror Zones on Hell difficulty only, from Champion, Unique, Super Unique and Boss monsters. They require character level 75.</p>
+          </div>
+          <div class="panel">
+            <h3>The penalty is real</h3>
+            <p class="muted">A perfect elemental sunder costs you 70–90% of that resistance. Overstack resistances before you equip one, and never stack two of the same charm.</p>
+          </div>
+          <div class="panel">
+            <h3>Not everyone needs one</h3>
+            <p class="muted">Magic, physical and poison builds benefit most. A Hammerdin with a Black Cleft, a melee build with a Bone Break — those are the classic pairings.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-areas" role="tabpanel" aria-labelledby="tab-areas" hidden>
+        <p class="lead" style="max-width:70ch">
+          Level 85 areas can drop every item in the game, which makes them the default farming targets
+          when the Terror Zone rotation is somewhere your build cannot clear. Patch 2.4 added a large
+          number of new ones, especially in Acts III and V.
+        </p>
+        <div class="table-wrap" style="margin-top:26px">
+          <table class="data">
+            <thead><tr><th>Act</th><th>Area</th><th>Nearest waypoint</th><th>Notes</th></tr></thead>
+            <tbody id="area-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:0.82rem">
+          Area level 85 does not mean safe. Act V level 85 zones in particular have some of the nastiest
+          monster types in the game.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          Meta Moo
+        </a>
+        <p>An unofficial fan reference for Diablo II: Resurrected — builds, guides, and the numbers behind them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Reference</h5>
+          <a href="builds.html">All builds</a>
+          <a href="metrics.html#breakpoints">Breakpoints</a>
+          <a href="metrics.html#runewords">Runewords</a>
+          <a href="metrics.html#areas">Level 85 areas</a>
+        </div>
+        <div class="footer-col">
+          <h5>Guides</h5>
+          <a href="guide.html?g=levelling">Levelling roadmap</a>
+          <a href="guide.html?g=sunders">Sunder charms</a>
+          <a href="guide.html?g=magic-find">Magic find</a>
+          <a href="guide.html?g=ubers">Uber Tristram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Unofficial fan site. Diablo II and Diablo II: Resurrected are trademarks of Blizzard Entertainment. Not affiliated with or endorsed by Blizzard.</p>
+      <p>Tables reflect D2R patch 2.6 and later.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

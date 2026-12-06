@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Moo — Diablo II: Resurrected builds, guides and metrics</title>
+<meta name="description" content="An unofficial fan reference for Diablo II: Resurrected — 14 endgame builds, practical guides, and the breakpoint tables behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Meta Moo
+    </a>
+    <span class="brand-tag" title="Diablo II: Resurrected">D2R</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="builds.html">Builds</a>
+      <a href="skill-tree.html">Skill tree</a>
+      <a href="guides.html">Guides</a>
+      <a href="metrics.html">Metrics</a>
+      <a href="chronicles.html">Chronicles</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="assets/img/hero-party.jpg" alt="" width="1392" height="752" fetchpriority="high">
+    </div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="eyebrow">Diablo II: Resurrected · Fan resource</p>
+        <h1>Builds, guides and <em>hard numbers</em> for Sanctuary.</h1>
+        <p class="hero-lede">
+          Fourteen builds with minimal, medium and high gear tiers, early-game callouts and breakpoints, nine guides, and the
+          reference tables — FCR, FHR, runewords, runes, sunder charms, level 85 areas — that the rest
+          of the internet makes you hunt for. Plus the chronicles: solo characters telling their own
+          runs, years later.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="builds.html">Browse the builds</a>
+          <a class="btn btn-ghost" href="chronicles.html">Read the chronicles</a>
+          <a class="btn btn-ghost" href="metrics.html">Open the metrics</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>14</dt><dd>Builds</dd></div>
+          <div><dt>9</dt><dd>Guides</dd></div>
+          <div><dt>67</dt><dd>Runewords</dd></div>
+          <div><dt>3</dt><dd>Chronicles</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hub">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Two ways in</span>
+          <h2>Read a run, or plan the next one</h2>
+          <p>Every character here is a plan and a story at once. Come in through whichever one you need — the two point at each other.</p>
+        </div>
+      </div>
+      <div class="hub-grid">
+        <article class="hub-card panel">
+          <span class="hub-label">Plan</span>
+          <h3>Build a character</h3>
+          <ul class="hub-list">
+            <li><a href="builds.html">14 builds</a><span>Minimal, medium and high gear, with the reason for every point.</span></li>
+            <li><a href="skill-tree.html">Skill tree builder</a><span>All eight classes, 110 points, or drop in your own save file.</span></li>
+            <li><a href="build-planner.html">Build planner</a><span>505 stat points, life and mana before gear, and a gear checklist.</span></li>
+            <li><a href="start.html?c=Necromancer">Start a class</a><span>So you want to be a Necromancer — what to take at every level.</span></li>
+            <li><a href="metrics.html">The numbers</a><span>Breakpoints, runewords, sunder charms, level 85 areas.</span></li>
+          </ul>
+        </article>
+        <article class="hub-card panel">
+          <span class="hub-label">Read</span>
+          <h3>Follow a run</h3>
+          <ul class="hub-list">
+            <li><a href="chronicles.html">Three chronicles</a><span>Solo characters telling their own runs, years after the fact.</span></li>
+            <li><a href="guides.html">Nine guides</a><span>Levelling, rune farming, magic find, crafting, Uber Tristram.</span></li>
+            <li><a href="chronicles.html#prompt-stage">Draw a scene</a><span>A starter for the character sitting in your own stash.</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="hub-bridge">Every chronicle names the build it was played on, and every build page now links back to its run.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Early game</span>
+          <h2>Three builds that come online early</h2>
+          <p>Each of these has its main skill by level 24 and needs no trade to function — the right place to start a solo run.</p>
+        </div>
+        <a class="head-action" href="builds.html">All 14 builds →</a>
+      </div>
+      <div class="grid grid-3" id="featured-builds"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="panel">
+          <h3>The numbers, at a glance</h3>
+          <ul class="metric-list">
+            <li><span>Sorceress FCR for 8 frames</span><strong>105%</strong></li>
+            <li><span>Paladin FCR for 9 frames</span><strong>125%</strong></li>
+            <li><span>Assassin FCR for 10 frames</span><strong>102%</strong></li>
+            <li><span>Sorceress FHR for 7 frames</span><strong>86%</strong></li>
+            <li><span>Sunder charm level requirement</span><strong>75</strong></li>
+            <li><span>Sundered monster resistance</span><strong>95%</strong></li>
+            <li><span>Enigma</span><strong>Jah · Ith · Ber</strong></li>
+            <li><span>Grief</span><strong>Eth · Tir · Lo · Mal · Ral</strong></li>
+            <li><span>Infinity</span><strong>Ber · Mal · Ber · Ist</strong></li>
+          </ul>
+          <p style="margin:18px 0 0"><a class="head-action" href="metrics.html">Full reference tables →</a></p>
+        </div>
+        <div class="panel">
+          <h3>Latest guides</h3>
+          <div id="home-guides"></div>
+          <p style="margin:18px 0 0"><a class="head-action" href="guides.html">Every guide →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Solo &amp; early game</span>
+          <h2>Built for one player, from level one</h2>
+          <p>No trading, no party, no shortcuts. Every gear list here has a self-found path, and every build says when it actually comes online.</p>
+        </div>
+        <a class="head-action" href="builds.html?mode=early">Builds that come online early →</a>
+      </div>
+      <div class="grid grid-3">
+        <article class="panel">
+          <h3>The first forty levels</h3>
+          <p class="muted">Clear the Den, run the Countess for Tal, Eth, Ral and Ort, and put every point into one damage skill. Stealth, Lore and Ancient's Pledge are the difference between Nightmare and a wall.</p>
+          <p style="margin:16px 0 0"><a class="head-action" href="guide.html?g=solo">The solo checklist →</a></p>
+        </article>
+        <article class="panel">
+          <h3>No trade, by design</h3>
+          <p class="muted">Builds are rated for solo self-found, and the ones that need a trade say so before you spend forty hours. If a build wants Infinity or two Mosaics, the page tells you.</p>
+          <p style="margin:16px 0 0"><a class="head-action" href="builds.html?mode=solo">Solo-friendly builds →</a></p>
+        </article>
+        <article class="panel">
+          <h3>Player count is your dial</h3>
+          <p class="muted">In single player, <code>/players 8</code> is free drops and experience at the cost of monster life. Run the highest count you can still clear quickly — the metrics page has the rest of the numbers.</p>
+          <p style="margin:16px 0 0"><a class="head-action" href="guide.html?g=magic-find">How player count works →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Chronicles</span>
+          <h2>The runs nobody watched</h2>
+          <p>Solo characters telling their own stories years after the fact — plus a scene starter for the character in your own stash.</p>
+        </div>
+        <a class="head-action" href="chronicles.html">Read the chronicles →</a>
+      </div>
+      <div class="chronicle-grid" id="home-chronicles"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Scope</span>
+          <h2>One game only: Diablo II: Resurrected</h2>
+          <p>This is a Resurrected reference, built around solo play. If you are on classic Diablo II, a mod, or another game in the series, some of these numbers will not be the ones you need.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <article class="panel">
+          <h3>Resurrected only</h3>
+          <p class="muted">Everything here assumes Diablo II: Resurrected, patch 2.6 and later, ladder included. Classic Diablo II 1.14, Project Diablo 2, Path of Diablo and other mods use different breakpoint tables, items and runewords, and are out of scope.</p>
+        </article>
+        <article class="panel">
+          <h3>Built on Resurrected's systems</h3>
+          <p class="muted">Terror Zones, Sunder charms, the shared stash, Token of Absolution respecs, ladder-only runewords like Mosaic and Metamorphosis, and the patch 2.4 level 85 areas are treated as core game — because in Resurrected they are.</p>
+        </article>
+        <article class="panel">
+          <h3>Numbers for the current game</h3>
+          <p class="muted">Where a value changed in Resurrected, the Resurrected value is the one printed: in-game breakpoint tables, the patch 2.5 immunity rules, and the current rune and runeword recipes — not the original release.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          Meta Moo
+        </a>
+        <p>An unofficial fan reference for Diablo II: Resurrected — builds, guides, and the numbers behind them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Reference</h5>
+          <a href="builds.html">All builds</a>
+          <a href="metrics.html#breakpoints">Breakpoints</a>
+          <a href="metrics.html#runewords">Runewords</a>
+          <a href="metrics.html#areas">Level 85 areas</a>
+        </div>
+        <div class="footer-col">
+          <h5>Guides</h5>
+          <a href="guide.html?g=levelling">Levelling roadmap</a>
+          <a href="guide.html?g=sunders">Sunder charms</a>
+          <a href="guide.html?g=magic-find">Magic find</a>
+          <a href="guide.html?g=ubers">Uber Tristram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Unofficial fan site. Diablo II and Diablo II: Resurrected are trademarks of Blizzard Entertainment. Not affiliated with or endorsed by Blizzard.</p>
+      <p>Tables reflect D2R patch 2.6 and later.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
