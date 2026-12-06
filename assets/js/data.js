@@ -2103,6 +2103,706 @@ const SKILL_SLOTS = {
 
 /* Class starter paths: the onboarding page behind start.html. */
 const CLASS_STARTERS = {
+  Amazon: {
+    cls: "Amazon",
+    eyebrow: "Start here · Amazon",
+    title: "So you want to be an Amazon",
+    hook: [
+      "You will throw one javelin, it will come back, and that is the whole economy of the class. No mana potions, no cast delay, no cooldowns — just a weapon that returns and a screen that empties.",
+      "She is the best area-clear in the game once she has pierce, and the most gear-hungry melee-ranged character before it. The javelin build is cheap because Titan's Revenge is target-farmable; the bow build is expensive because every bow that matters is a runeword or a Windforce."
+    ],
+    archetypeIntro: "Two real builds and one that is mostly for people who are bored of the other two. Start with the javelins.",
+    archetypes: [
+      {
+        name: "The Lightning Javazon",
+        tagline: "One throw, a screen of bolts.",
+        fit: "First character · clears Hell · no trades",
+        body: "Lightning Fury fans out and multiplies every time it pierces, so pierce is a damage stat and Razortail is a weapon. Charged Strike handles bosses and single targets. Titan's Revenge is target-farmable from Nightmare Mephisto and the rest of the gear is shopped.",
+        buildId: "javazon"
+      },
+      {
+        name: "The Physical Bowazon",
+        tagline: "Strafe, and never stop moving.",
+        fit: "Second character · wants a bow",
+        body: "Strafe with Penetrate, Pierce and Critical Strike, and a Faith or Windforce behind it. It is the most satisfying ranged build in the game and the most expensive: without a real bow it is a slower javazon with worse clear and no lightning.",
+        buildId: "bowazon"
+      },
+      {
+        name: "The Magezon",
+        tagline: "Freezing Arrow, and nothing reaches you.",
+        fit: "Third character · you want to be left alone",
+        body: "Freezing Arrow with Cold Arrow behind it freezes whole packs in place, and Frozen Arrow's splash means you never aim at a single monster. It is slow against bosses and cheap to equip, and it is the safest bow build a solo player can run.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on javelins",
+    focusIntro: "Lightning Fury is a pierce build wearing a throwing weapon. These are the levers that make it work.",
+    focus: [
+      {
+        head: "Pierce is damage, not utility",
+        body: "Every monster a Lightning Fury bolt pierces releases more bolts. Razortail plus a single point in Pierce gets you close to 100%, and that one point is worth more than any rare ring you will find."
+      },
+      {
+        head: "Charged Strike is the boss button",
+        body: "It stacks bolts into a single target, which is the one thing Lightning Fury cannot do. Every boss, every immune monster your mercenary is holding, every council member: Charged Strike, not Fury."
+      },
+      {
+        head: "Lightning immunes need a sunder and -resistance",
+        body: "A Crack of the Heavens sunder takes them to 95% resistance, which is still almost nothing. The build only ignores immunities once the mercenary has Infinity or you are wearing Griffon's Eye — plan both halves."
+      },
+      {
+        head: "Mana is the second health bar",
+        body: "Every throw costs mana and nothing gives it back except leech you do not have and a potion you would rather not drink. An Insight mercenary or a pair of Silkweave solves it permanently."
+      },
+      {
+        head: "One point each in Valkyrie and Decoy",
+        body: "Two bodies that are not you, for two points. The Valkyrie tanks and the Decoy pulls a pack off your back line; neither needs more than a point to do its job."
+      },
+      {
+        head: "Do not build attack rating",
+        body: "Lightning Fury and Charged Strike do not check it the usual way. Dexterity is for gear requirements, and every other point belongs in Vitality — a dead Amazon clears nothing."
+      }
+    ],
+    levelIntro: "110 points by the end. The first eighteen levels are a bow and a lot of patience; this is the order that gets you to Charged Strike without wasting points.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Magic Arrow 1 and Jab 1, then Power Strike every level.",
+        skip: "Inner Sight, Critical Strike, Fire Arrow, Cold Arrow.",
+        why: "A bow with Magic Arrow is how you kill things until 6; Power Strike is the first javelin synergy you will actually keep."
+      },
+      {
+        band: "6–11",
+        take: "Poison Javelin 1 and Lightning Bolt 1 at 6, Dodge 1, then Power Strike.",
+        skip: "Multiple Shot, Exploding Arrow, Slow Missiles.",
+        why: "Poison Javelin opens Lightning Bolt and Plague Javelin, which are the prerequisites for Lightning Fury."
+      },
+      {
+        band: "12–17",
+        take: "Power Strike toward 10, Avoid 1 at 12.",
+        skip: "Impale, Fend, Guided Arrow, Ice Arrow.",
+        why: "Power Strike is a Lightning Fury synergy as well as your damage now; the melee javelin skills are dead ends."
+      },
+      {
+        band: "18–23",
+        take: "Charged Strike 1 at 18 and max it. Plague Javelin 1 for the Fury prerequisite.",
+        skip: "Lightning Strike, Strafe, Immolation Arrow, Penetrate.",
+        why: "Charged Strike is your boss damage for the rest of the game and it is cheap at this level."
+      },
+      {
+        band: "24–29",
+        take: "Decoy 1 and Evade 1, then keep stacking Charged Strike and Lightning Bolt.",
+        skip: "Fend, Strafe, Freezing Arrow.",
+        why: "The two defensive one-pointers are all the survivability the build gets; everything else is damage."
+      },
+      {
+        band: "30+",
+        take: "Lightning Fury 1 at 30 and max it, Pierce 1, Valkyrie 1, then Power Strike and Lightning Bolt to 20.",
+        skip: "Lightning Strike, the bow tree entirely.",
+        why: "Fury plus pierce is the clear; the synergies behind it are what make each bolt worth throwing."
+      }
+    ],
+    opening: [
+      "Magic Arrow (1)",
+      "Jab (1)",
+      "Power Strike (1)",
+      "Poison Javelin (1) at 6",
+      "Lightning Bolt (1)",
+      "Dodge (1)",
+      "Charged Strike (1) at 18",
+      "Plague Javelin (1)",
+      "Pierce (1)",
+      "Lightning Fury (1) at 30"
+    ],
+    gearIntro: "One target-farmable unique javelin and a shopped shield is a Hell-viable Amazon. Nothing here needs a trade.",
+    gear: [
+      {
+        slot: "Weapon",
+        find: "Titan's Revenge — exceptional is fine and it drops from Nightmare Mephisto. Thunderstroke is the other option once you have one.",
+        why: "+2 amazon skills, +2 javelin skills and replenishing quantity: the build's whole damage and its ammunition in one item."
+      },
+      {
+        slot: "Shield",
+        find: "Spirit (Tal Thul Ort Amn) in a Monarch once you have 156 Strength; Rhyme or any +skills shield before that.",
+        why: "+2 skills and FCR for Teleport later, and it is the cheapest +skills shield in the game."
+      },
+      {
+        slot: "Helm",
+        find: "Lore (Ort Sol), then a +javelin circlet or Harlequin Crest.",
+        why: "Skills first; the Amazon has no other way to scale Lightning Fury's damage per bolt."
+      },
+      {
+        slot: "Belt",
+        find: "Razortail as soon as you can wear it, then Thundergod's Vigor for the lightning absorb.",
+        why: "Razortail's pierce is a direct multiplier on Lightning Fury; no other belt comes close for this build."
+      },
+      {
+        slot: "Body armour",
+        find: "Smoke (Nef Lum) or Treachery (Shael Thul Lem) while levelling; Enigma only once you are farming for it.",
+        why: "Resistances and IAS. Enigma is a luxury, not the build — the character works in Smoke."
+      },
+      {
+        slot: "Gloves, boots, jewellery",
+        find: "2 javelin / 20 IAS gloves if you can shop or find them, boots with resistances or Gore Rider, and +skills or resistance rings.",
+        why: "IAS on the gloves is throwing speed; everything else is the resistance hole the Amazon starts with."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Defensive (Holy Freeze) with Insight (Ral Tir Tal Sol), then Infinity if you ever build one.",
+        why: "Meditation pays for the throws and Holy Freeze holds the pack inside the Fury bolts."
+      },
+      {
+        slot: "Charms",
+        find: "Javelin skillers, a Gheed's, resistance and life small charms, and a Crack of the Heavens sunder.",
+        why: "The sunder is only half the answer to lightning immunes; the other half is -% enemy resistance."
+      }
+    ],
+    avoid: [
+      {
+        name: "Splitting between bow and javelin",
+        why: "They share the passive tree and nothing else. Ten points in Multiple Shot is ten points of javelin damage you do not have."
+      },
+      {
+        name: "Impale and Fend",
+        why: "Both are slow melee attacks on a character with no life and no shield block. They are the two worst skills on the class for solo play."
+      },
+      {
+        name: "Investing in Poison Javelin",
+        why: "It is a one-point prerequisite for Lightning Bolt and Plague Javelin. The poison build is a different character with different gear."
+      },
+      {
+        name: "Dexterity for attack rating",
+        why: "Lightning Fury and Charged Strike do not need it. Dexterity is for gear requirements; Vitality is for surviving the throw."
+      }
+    ],
+    closing: "Take the Javazon first even if you want the bow build later — she is the character that finds the bow. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "javazon"
+  },
+  Assassin: {
+    cls: "Assassin",
+    eyebrow: "Start here · Assassin",
+    title: "So you want to be an Assassin",
+    hook: [
+      "You will put a trap on the floor and walk away, and the room will die behind you. The Assassin is the only class whose main skill is a turret: it works while you are moving, and it keeps working while you are running away.",
+      "She is the cheapest caster in the game and the one with the highest ceiling. Two claws with +traps and a Spirit sword's worth of skills will clear Hell; two Mosaic claws will clear it faster than anything else in Resurrected. The gap between those two states is one of the longest farms in the game."
+    ],
+    archetypeIntro: "Traps first. The other two are real builds and both of them want specific items that a first character does not have.",
+    archetypes: [
+      {
+        name: "The Lightning Trapper",
+        tagline: "The room dies while you walk away.",
+        fit: "First character · cheap · clears Hell",
+        body: "Lightning Sentry at 24 for damage, Death Sentry at 30 for the corpses, Fire Blast for whatever survives. Cloak of Shadows blinds the pack so the traps can work. It is the cheapest Hell-clearer in the game after the Hammerdin and it never has to aim.",
+        buildId: "trapper"
+      },
+      {
+        name: "The Mosaic Assassin",
+        tagline: "Two claws, every charge, no cooldowns.",
+        fit: "Second character · two Mosaic claws",
+        body: "Two Mosaic (Mal Gul Amn) claws keep martial arts charges from expiring, so Phoenix Strike and the elemental claws stack on top of each other forever. It is the strongest melee build in Resurrected and it does not exist until the runes do — Mal and Gul twice over is a farm, not a plan.",
+        buildId: "mosaic"
+      },
+      {
+        name: "The Kicker",
+        tagline: "Dragon Talon and a boot.",
+        fit: "Third character · no weapon needed",
+        body: "Dragon Talon kicks with Crushing Blow and does not care what weapon you hold, so the build runs on boots, Stormlash and Gore Rider. It is a boss-killer with a crowd problem: fine against one target, slow against a room, and cheap to equip compared to the Mosaic.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on traps",
+    focusIntro: "Traps are damage over time that you place rather than cast. The build is about where you stand, not what you click.",
+    focus: [
+      {
+        head: "Lightning Sentry is the damage, Death Sentry is the clear",
+        body: "Lightning Sentry kills the first monster; Death Sentry turns that corpse into an explosion that kills the rest. A trapper with only lightning sentries clears a room one monster at a time — the corpse skill is the area clear."
+      },
+      {
+        head: "Fire Blast is the single-target button",
+        body: "It is the only fire trap that hits one target hard, and it is what you use on a boss or a lightning immune your mercenary cannot hold. One point early, more later, and never max it before the sentries."
+      },
+      {
+        head: "Cloak of Shadows is your armour",
+        body: "It blinds everything in a radius and drops their defence. A trapper with Cloak up is a trapper nothing walks toward; without it, you are a caster standing in the open with no shield."
+      },
+      {
+        head: "Burst of Speed while levelling, Fade in Hell",
+        body: "Trap laying speed comes from Increased Attack Speed, so Burst of Speed is a real damage skill early. Fade gives resistances and damage reduction, and by Hell the resistances are worth more than the speed."
+      },
+      {
+        head: "Shadow Master is a second trapper",
+        body: "One point plus skills gives you a shadow who lays her own traps and casts her own Cloak. She is not a tank and she will die, but she is free damage on every pack for the cost of one point."
+      },
+      {
+        head: "Lightning immunes are the wall",
+        body: "A Crack of the Heavens sunder takes them to 95% resistance, and a sundered monster at 95% still takes almost nothing from you until something lowers it: Infinity on the mercenary, or a Crescent Moon. Plan the sunder and the -resistance together."
+      }
+    ],
+    levelIntro: "110 points by the end. The trapper's first twenty levels are Fire Blast and a lot of walking; this is the order that gets to Lightning Sentry intact.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Fire Blast 1, then Fire Blast every level.",
+        skip: "Claw Mastery, Psychic Hammer, Tiger Strike, Dragon Talon.",
+        why: "Fire Blast is the only trap that exists before level 6 and it is a genuinely good early skill."
+      },
+      {
+        band: "6–11",
+        take: "Shock Web 1, Wake of Fire 1 and Burst of Speed 1 at 6, then back into Fire Blast.",
+        skip: "Blade Sentinel, Fists of Fire, Weapon Block.",
+        why: "Wake of Fire is your area clear for the next eighteen levels; Shock Web is the prerequisite for everything lightning."
+      },
+      {
+        band: "12–17",
+        take: "Charged Bolt Sentry 1 at 12, Cloak of Shadows 1, then Wake of Fire and Charged Bolt Sentry alternately.",
+        skip: "Cobra Strike, Dragon Claw, Wake of Inferno.",
+        why: "Charged Bolt Sentry is the prerequisite and the synergy for Lightning Sentry; Cloak is the defence you do not otherwise have."
+      },
+      {
+        band: "18–23",
+        take: "Fade 1 at 18, then put everything into Charged Bolt Sentry and Wake of Fire.",
+        skip: "Blade Fury, Shadow Warrior, Claws of Thunder, Dragon Tail.",
+        why: "Lightning Sentry arrives at 24 and its damage is carried by the points you put in Charged Bolt Sentry now."
+      },
+      {
+        band: "24–29",
+        take: "Lightning Sentry 1 at 24 and max it. One point in Shadow Warrior if you want the prerequisite done early.",
+        skip: "Wake of Inferno, Mind Blast beyond one point, Blades of Ice.",
+        why: "This is the moment the character becomes a trapper: everything before it was the entrance fee."
+      },
+      {
+        band: "30+",
+        take: "Death Sentry 1 at 30 then max it, Shadow Master 1 at 30, then Fire Blast and Charged Bolt Sentry to 20.",
+        skip: "Venom, Blade Shield, Phoenix Strike — those are the martial arts characters.",
+        why: "Death Sentry's corpse explosion is the area clear and the reason a trapper can farm a full screen of monsters."
+      }
+    ],
+    opening: [
+      "Fire Blast (1)",
+      "Fire Blast to 5",
+      "Shock Web (1) at 6",
+      "Wake of Fire (1)",
+      "Burst of Speed (1)",
+      "Charged Bolt Sentry (1) at 12",
+      "Cloak of Shadows (1)",
+      "Fade (1) at 18",
+      "Lightning Sentry (1) at 24",
+      "Death Sentry (1) at 30"
+    ],
+    gearIntro: "A trapper's gear is two claws with +traps and anything with resistances. Spirit in a sword and shield is the cheaper version and reaches the same +skills.",
+    gear: [
+      {
+        slot: "Claws",
+        find: "Two claws with +traps or +lightning sentry. Shopped claws from Anya in Hell are a legitimate endgame base; Bartuc's Cut-Throat if one drops.",
+        why: "Trap damage is entirely +skills, and a claw with +3 traps is worth more than any rare with damage."
+      },
+      {
+        slot: "Weapon and shield (budget)",
+        find: "Spirit (Tal Thul Ort Amn) in a Crystal Sword plus Spirit in a Monarch — +4 skills for six runes.",
+        why: "The cheapest route to the same +skills, with FCR for Teleport if you ever get Enigma."
+      },
+      {
+        slot: "Helm",
+        find: "Lore (Ort Sol), then a +traps circlet or Harlequin Crest.",
+        why: "Every +skill point is trap damage on every sentry you own."
+      },
+      {
+        slot: "Body armour",
+        find: "Stealth (Tal Eth) while levelling, Treachery (Shael Thul Lem) once you can make it, Smoke (Nef Lum) if resistances are the problem.",
+        why: "Treachery's Fade proc is free resistance and damage reduction, and its IAS speeds up trap laying."
+      },
+      {
+        slot: "Rings and amulet",
+        find: "+traps or +skills amulet, resistance rings, and FCR if you are heading for Enigma.",
+        why: "There is no breakpoint to chase for traps; raw +skills and survivability are the whole slot."
+      },
+      {
+        slot: "Boots, belt, gloves",
+        find: "Any boots with resistances, a resistance belt, and gloves with IAS or +skills.",
+        why: "Trap laying is an animation modified by IAS, so gloves and belt IAS are real damage while levelling."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Defensive (Holy Freeze) with Insight (Ral Tir Tal Sol), then an Infinity if you ever build one.",
+        why: "Meditation pays for the sentries and Holy Freeze holds the pack still inside your trap field."
+      },
+      {
+        slot: "Charms",
+        find: "Trap skillers, a Gheed's, resistance small charms, and a Crack of the Heavens sunder for lightning immunes.",
+        why: "A sunder takes an immune monster to 95% resistance; you still need -% enemy resistance from Infinity or Crescent Moon to actually hurt it."
+      }
+    ],
+    avoid: [
+      {
+        name: "Splitting into martial arts",
+        why: "Traps and charges are two different characters. Ten points in Tiger Strike is ten points of trap damage you do not have."
+      },
+      {
+        name: "Maxing Fire Blast first",
+        why: "It is a single-target fallback, not the clear. Lightning Sentry and Death Sentry come first, every time."
+      },
+      {
+        name: "Points in Claw Mastery",
+        why: "A trapper holds claws for the +skills, not for the damage. Claw Mastery does nothing for a sentry."
+      },
+      {
+        name: "Mind Blast on everything",
+        why: "It converts monsters instead of killing them, and a trapper needs corpses. One point for emergencies, not a rotation."
+      }
+    ],
+    closing: "Take the Lightning Trapper first — she clears Hell on shopped claws and she is the character that finds the Mals for the Mosaic. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "trapper"
+  },
+  Barbarian: {
+    cls: "Barbarian",
+    eyebrow: "Start here · Barbarian",
+    title: "So you want to be a Barbarian",
+    hook: [
+      "Your first twenty levels are one weapon and a lot of walking. The Barbarian is the only class whose best defensive skill is also his best party skill, and the only one who cannot be killed by a mana burn.",
+      "He is the most forgiving melee class in the game and the most gear-dependent: Whirlwind with an elite weapon clears Hell, Whirlwind with a normal one clears the Blood Moor. He is also the best gold-finder in Resurrected by a wide margin, which is why so many solo players end up with one parked at Travincal."
+    ],
+    archetypeIntro: "Three builds that share almost nothing but the warcries. The first two are the ones this site would run solo; the third is for players who already have a weapon.",
+    archetypes: [
+      {
+        name: "The Whirlwind Barbarian",
+        tagline: "One spin and the pack is behind you.",
+        fit: "First character · needs one weapon · clears Hell",
+        body: "Whirlwind at 30 hits everything you pass through, with Battle Orders doubling your life and mana in the background. The build wants exactly one thing: a fast, high-damage elite weapon. Everything else — leech, resistances, Battle Orders — is findable.",
+        buildId: "whirlwind"
+      },
+      {
+        name: "The Travincal Gold Barb",
+        tagline: "Hork the council, buy the runes.",
+        fit: "Second character · solo gold and runes",
+        body: "A Whirlwind or Berserk variant built around Find Item, gold find and the Travincal council. It is not a Hell-clearing character, it is a money printer: three council members, a hork, and a gamble session that turns gold into a Stone of Jordan.",
+        buildId: "trav-barb"
+      },
+      {
+        name: "The Berserker",
+        tagline: "Magic damage in a melee body.",
+        fit: "Third character · wants to one-shot everything",
+        body: "Berserk converts your physical damage to magic, which ignores almost every immunity and most armour, at the cost of your defence while you swing. With Grief it deletes single targets faster than anything else a Barbarian has; without it, it is a slower Whirlwind that takes more damage.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on whirlwind",
+    focusIntro: "Whirlwind is a movement skill with a damage component. Once that clicks, the build explains itself.",
+    focus: [
+      {
+        head: "Battle Orders before damage",
+        body: "Twenty points in Battle Orders is 100% more life and mana for the whole party, and it is the single strongest skill on the class. A Barbarian with Battle Orders and a bad weapon survives Hell; the reverse does not."
+      },
+      {
+        head: "Only the weapon's speed counts",
+        body: "Whirlwind's breakpoint comes from your weapon, not from off-weapon IAS. Treachery, IAS jewels and Highlord's Wrath do nothing for the spin — a faster base or a Shael in the weapon does."
+      },
+      {
+        head: "Spin through packs, not at them",
+        body: "Whirlwind hits what you pass through on the way to the click. Click past the pack, not on it: two passes through the same group is double damage, and standing still after a spin is how a Barbarian dies."
+      },
+      {
+        head: "One mana leech ring is the whole mana pool",
+        body: "Whirlwind costs mana per hit and leeches it back. A single ring with 3–6% mana leech means you never think about mana again; without one, Battle Orders is a potion budget."
+      },
+      {
+        head: "Lawbringer is a second weapon, not a second build",
+        body: "In the off hand, Lawbringer (Amn Lem Ko) casts Decrepify and does triple damage to undead, which is most of Act 5 and every skeleton in the game. Dual-wield it with your damage weapon and Hell gets noticeably shorter."
+      },
+      {
+        head: "Find Item is free money",
+        body: "One point in Find Item plus Battle Orders prerequisites turns every champion corpse into a second roll. Even at low percentages it is the best return on a point that exists for a solo player."
+      }
+    ],
+    levelIntro: "110 points by the end. The Barbarian's first thirty levels are the hardest part of the character; this is the order that survives them.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Bash 1, your weapon mastery 1, Howl 1.",
+        skip: "Leap, Find Potion, Throwing Mastery, Double Swing.",
+        why: "Bash is the only attack that does anything before level 6, and the mastery multiplies every swing you will ever make."
+      },
+      {
+        band: "6–11",
+        take: "Shout 1 and Leap 1 at 6, then points into your mastery.",
+        skip: "Taunt, Double Throw, Increased Stamina.",
+        why: "Shout opens Battle Orders at 24 and Leap opens Leap Attack at 18, which is the Whirlwind prerequisite chain."
+      },
+      {
+        band: "12–17",
+        take: "Stun 1 at 12, then mastery and Bash.",
+        skip: "Double Swing, Find Item until 12 is spent, Iron Skin.",
+        why: "Stun opens Concentrate at 18; everything else in the combat tree leads somewhere you are not going."
+      },
+      {
+        band: "18–23",
+        take: "Concentrate 1 and Leap Attack 1 at 18, then save points for Battle Orders.",
+        skip: "Frenzy, Grim Ward, Natural Resistance.",
+        why: "These two are the Whirlwind prerequisites. Every point spent elsewhere delays the only skill that clears Hell."
+      },
+      {
+        band: "24–29",
+        take: "Battle Orders 1 at 24 and max it; Increased Speed 1 at 24.",
+        skip: "War Cry, Battle Command until 30, Find Item beyond one point.",
+        why: "Battle Orders is the build's defence, its mana pool and its party value all at once."
+      },
+      {
+        band: "30+",
+        take: "Whirlwind 1 at 30 and max it, then Battle Command 1, Natural Resistance 1, Iron Skin 1, Find Item 1, and spare points into your mastery.",
+        skip: "Berserk unless you are building the Berserker, Frenzy always.",
+        why: "Whirlwind is the damage; the one-pointers around it are the survivability that lets you use it."
+      }
+    ],
+    opening: [
+      "Bash (1)",
+      "Weapon mastery (1)",
+      "Howl (1)",
+      "Shout (1) at 6",
+      "Leap (1)",
+      "Stun (1) at 12",
+      "Concentrate (1) at 18",
+      "Leap Attack (1)",
+      "Battle Orders (1) at 24",
+      "Whirlwind (1) at 30"
+    ],
+    gearIntro: "One weapon and a leech ring is the build. Everything else is life, resistances and enough attack rating to not miss.",
+    gear: [
+      {
+        slot: "Weapon",
+        find: "The best fast elite two-hander you can find: an Oath (Shael Pul Mal Lum) in an ethereal base is the standard solo answer, Grief (Eth Tir Lo Mal Ral) in a Phase Blade is the endgame one.",
+        why: "Whirlwind's damage and speed both come from the weapon; there is no other slot that fixes a bad one."
+      },
+      {
+        slot: "Off hand",
+        find: "A second weapon — Lawbringer (Amn Lem Ko) in a one-hand sword for the Decrepify and the undead damage.",
+        why: "Dual-wield Whirlwind hits with both weapons, and Lawbringer's curse is a damage multiplier for the whole fight."
+      },
+      {
+        slot: "Helm",
+        find: "Arreat's Face when it drops, Lore (Ort Sol) or any +skills barb helm until then.",
+        why: "Arreat's is +2 skills, resistances, life leech and attack rating in one slot."
+      },
+      {
+        slot: "Body armour",
+        find: "Lionheart (Hel Lum Fal) or Smoke (Nef Lum); Duress (Shael Um Thul) once you have an Um.",
+        why: "Resistances and life. Do not build Treachery for the IAS — Whirlwind ignores off-weapon speed."
+      },
+      {
+        slot: "Rings and amulet",
+        find: "One mana leech ring, one life leech or resistance ring, and an Angelic ring and amulet for the attack rating set bonus.",
+        why: "Whirlwind still rolls to hit; missing half your spins is the most common quiet failure of the build."
+      },
+      {
+        slot: "Boots, belt, gloves",
+        find: "Gore Rider for Crushing Blow, String of Ears or a resistance belt, Laying of Hands or Bloodfist.",
+        why: "Crushing Blow is how a melee character kills a Hell boss before the potions run out."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Offensive (Might) with an Obedience or Insight polearm, then Treachery.",
+        why: "Might multiplies your weapon damage, which is the only damage stat a Whirlwind Barbarian has."
+      },
+      {
+        slot: "Charms",
+        find: "Combat skillers, a Gheed's, max damage and attack rating small charms, and a Bone Break sunder for physical immunes.",
+        why: "Physical immunes are the one wall the build cannot spin through without a sunder or a mercenary."
+      }
+    ],
+    avoid: [
+      {
+        name: "Off-weapon Increased Attack Speed",
+        why: "Treachery, IAS jewels and Highlord's do nothing for Whirlwind. The weapon's speed is the entire breakpoint."
+      },
+      {
+        name: "Building a shield Barbarian by accident",
+        why: "Whirlwind with a shield is a different, weaker character. If you want a shield, you want the Berserker or a Paladin."
+      },
+      {
+        name: "Splitting into Berserk and Whirlwind",
+        why: "They are two builds with two different weapons. Ten points in each is a Barbarian who does neither well."
+      },
+      {
+        name: "Points in Dexterity for attack rating",
+        why: "Angelic jewellery and a point in your mastery give far more attack rating per point than Dexterity does. Vitality keeps you alive."
+      }
+    ],
+    closing: "Take the Whirlwind Barbarian first — he is the character that finds the gold, the runes and the second weapon. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "whirlwind"
+  },
+  Druid: {
+    cls: "Druid",
+    eyebrow: "Start here · Druid",
+    title: "So you want to be a Druid",
+    hook: [
+      "You will become a wolf in the Blood Moor, and then you will discover that a wolf with a cracked axe is not a build. The Druid is three characters sharing one skill tree, and the first choice you make is which of the three you are.",
+      "He is the class with the most bodies and the fewest hit points to spare: spirits that die, wolves that die, a bear that dies, and a shape that has to be re-cast every time you are killed out of it. What he has that nobody else does is a full second health bar in wolf form and a free, permanent tank."
+    ],
+    archetypeIntro: "Shapeshifting, wind, or summons. The first is the one that works without gear, the second is the one that clears Hell, and the third is the one that needs the most patience.",
+    archetypes: [
+      {
+        name: "The Fury Druid",
+        tagline: "A wolf, five swings, and no mana.",
+        fit: "First character · no mana · clears Hell",
+        body: "Werewolf and Lycanthropy for life, Fury at 30 for the damage, and a fast two-hander to carry it. Fury hits five times a swing and leeches it all back, so the build has no mana problem and no potion habit. It is the cheapest melee character in the game to get into Hell.",
+        buildId: "fury-druid"
+      },
+      {
+        name: "The Wind Druid",
+        tagline: "Tornado is physical. Nobody expects that.",
+        fit: "Second character · casters who want to be safe",
+        body: "Tornado for damage, Hurricane for the slow and the area, Cyclone Armor for elemental absorption and Oak Sage for life. Tornado does physical damage, so the usual caster immunities do not apply — what does apply is that Tornado has to be aimed by walking, exactly like a hammer.",
+        buildId: "wind-druid"
+      },
+      {
+        name: "The Summoner",
+        tagline: "A bear, a pack, and two spirits.",
+        fit: "Third character · slow, safe, patient",
+        body: "Grizzly at 30, dire wolves behind it, Oak Sage and Heart of Wolverine on the ground. Nothing in the build needs a weapon and nothing in it is fast: the zoo kills at its own pace and you follow it around. It is the safest Druid and the slowest, and it falls off in Hell without +skills.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on shapeshifting",
+    focusIntro: "The wereform is a different character sheet: no mana, no casting, and a life pool that doubles. These are the rules it plays by.",
+    focus: [
+      {
+        head: "Werewolf or Werebear, never both",
+        body: "Werewolf leads to Feral Rage, Rabies and Fury; Werebear leads to Maul, Shock Wave and Fire Claws. They are two separate builds that share Lycanthropy. Pick one at level 1 and do not come back."
+      },
+      {
+        head: "Lycanthropy is your life bar",
+        body: "It multiplies the life you have in form, and that multiplier is the difference between a wolf that survives a Hell pack and a wolf that dies in one. Max it before you finish Fury's prerequisites."
+      },
+      {
+        head: "Only the weapon's speed counts",
+        body: "In wereform, Faster Hit Recovery and Increased Attack Speed on your armour are ignored — the weapon's own speed is the whole breakpoint. A fast base beats a higher-damage slow one, and Treachery's 45% IAS does nothing for you in form."
+      },
+      {
+        head: "Pick one spirit and expect to recast it",
+        body: "Oak Sage is life and Heart of Wolverine is damage; both die to the first fireball in the room. One point in the spirit and its prerequisite is enough — the points belong in the form, and the spirit is a buff you re-cast between packs."
+      },
+      {
+        head: "Feral Rage is your leech",
+        body: "Three charges of Feral Rage give you life steal and run speed, and Fury refreshes them. It is the reason the build needs no Life Tap, no Dracul's and no potions after level 30."
+      },
+      {
+        head: "One point in Cyclone Armor is real defence",
+        body: "It absorbs elemental damage in any form, and elemental damage is what kills melee in Hell. Arctic Blast is the tax; the point after it is the best single defensive point a Fury Druid can spend."
+      }
+    ],
+    levelIntro: "110 points by the end. This is the order a solo Fury Druid spends them, and the branches that look good at level 20 and are not.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Werewolf 1, Lycanthropy 1, then Lycanthropy every level.",
+        skip: "Raven, Poison Creeper, Firestorm, Oak Sage until 6.",
+        why: "The form plus the life multiplier is the only thing that makes a level-5 Druid able to fight; the elemental tree is a different character."
+      },
+      {
+        band: "6–11",
+        take: "Oak Sage 1 at 6, then Werewolf and Lycanthropy alternately.",
+        skip: "Werebear, Molten Boulder, Arctic Blast.",
+        why: "One spirit is a free buff for the whole game; a second point in it is a point Fury does not get."
+      },
+      {
+        band: "12–17",
+        take: "Feral Rage 1 at 12, then Lycanthropy to 20.",
+        skip: "Maul, Rabies until 18, Carrion Vine.",
+        why: "Feral Rage is your sustain from here on: three charges before every pack and you never need a potion again."
+      },
+      {
+        band: "18–23",
+        take: "Rabies 1 at 18 (Fury needs it), Werewolf to 10, spare points into Feral Rage.",
+        skip: "Fire Claws, Shock Wave, Hunger, Summon Dire Wolf.",
+        why: "Rabies is a prerequisite you will never cast; the points around it are what make Fury hit."
+      },
+      {
+        band: "24–29",
+        take: "Finish Lycanthropy, Arctic Blast 1 and Cyclone Armor 1 for the elemental absorb.",
+        skip: "Grizzly, Spirit of Barbs, Armageddon.",
+        why: "Hell is where elemental damage starts arriving in volleys, and Cyclone Armor is the cheapest answer in the class."
+      },
+      {
+        band: "30+",
+        take: "Fury 1 at 30, then Fury every level to 20; then Werewolf and Feral Rage to 20, and spare points into Oak Sage.",
+        skip: "Rabies beyond its single point, Fire Claws, the elemental tree.",
+        why: "Fury is five hits per swing and every point is all five of them."
+      }
+    ],
+    opening: [
+      "Werewolf (1)",
+      "Lycanthropy (1)",
+      "Lycanthropy to 5",
+      "Oak Sage (1) at 6",
+      "Feral Rage (1) at 12",
+      "Lycanthropy to 20",
+      "Rabies (1) at 18",
+      "Werewolf to 10",
+      "Cyclone Armor (1)",
+      "Fury (1) at 30"
+    ],
+    gearIntro: "The Fury Druid needs exactly one good item — a fast two-handed weapon — and everything else is life, resistances and leech.",
+    gear: [
+      {
+        slot: "Weapon",
+        find: "The fastest elite two-hander you can find: Ribcracker upgraded, a Tomb Reaver, or Oath (Shael Pul Mal Lum) in an ethereal base.",
+        why: "Fury's damage is five hits of your weapon damage, so base speed and average damage are the only two numbers that matter."
+      },
+      {
+        slot: "Helm",
+        find: "Jalal's Mane when it drops, Lore (Ort Sol) until then, or any +skills pelt.",
+        why: "Jalal's is +2 shapeshifting with resistances and Strength; nothing else in the slot comes close for the price."
+      },
+      {
+        slot: "Body armour",
+        find: "Lionheart (Hel Lum Fal) or Smoke (Nef Lum); Duress (Shael Um Thul) once you have an Um.",
+        why: "Resistances and life. Do not build Treachery for the IAS — it does nothing in wereform."
+      },
+      {
+        slot: "Gloves",
+        find: "Laying of Hands, Bloodfist, or any gloves with life leech and resistances.",
+        why: "The gloves slot cannot fix your weapon speed, so take survivability and demon damage instead."
+      },
+      {
+        slot: "Boots and belt",
+        find: "Gore Rider for Crushing Blow, or any boots with resistances; a String of Ears or a resistance belt.",
+        why: "Crushing Blow is the only way a Fury Druid kills a Hell boss in reasonable time."
+      },
+      {
+        slot: "Rings and amulet",
+        find: "Raven Frost for Cannot Be Frozen, plus leech, life and resistances. A +shapeshifting amulet is cheap.",
+        why: "Being frozen in wereform is a death sentence; Raven Frost is the cheapest fix in the game."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Offensive (Might) with Insight or an Obedience polearm, then Treachery.",
+        why: "Might multiplies your weapon damage, which is the only damage stat Fury has."
+      },
+      {
+        slot: "Charms",
+        find: "Shapeshifting skillers, a Gheed's, and life or resistance small charms. A Bone Break sunder if you meet a physical immune.",
+        why: "Physical immunes exist and Fury has no answer to them without a sunder or a mercenary."
+      }
+    ],
+    avoid: [
+      {
+        name: "Maxing the spirit",
+        why: "Oak Sage and Heart of Wolverine die to everything. Twenty points in a buff that is on the floor half the time is twenty points Fury does not have."
+      },
+      {
+        name: "Off-weapon IAS",
+        why: "Treachery, IAS jewels and Bloodfist do nothing for a wereform's attack speed. The weapon's base speed is the whole breakpoint."
+      },
+      {
+        name: "Werebear and Werewolf together",
+        why: "They are separate builds that share one prerequisite. A Druid with points in both is a Druid with a weaker version of each."
+      },
+      {
+        name: "Levelling in the elemental tree",
+        why: "Firestorm and Arctic Blast are slow, mana-hungry and do not become Tornado until 24. Take the wolf and respec later if you want wind."
+      }
+    ],
+    closing: "Take the Fury Druid first — he needs one weapon, no mana and no trades, and he is the character that finds the gear for the Wind Druid. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "fury-druid"
+  },
   Necromancer: {
     cls: "Necromancer",
     eyebrow: "Start here · Necromancer",
@@ -2277,7 +2977,533 @@ const CLASS_STARTERS = {
     ],
     closing: "Take the summoner first even if you want the poisoner later — he is the character that finds the gear for the other one. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
     primaryBuild: "summoner"
+  },
+  Paladin: {
+    cls: "Paladin",
+    eyebrow: "Start here · Paladin",
+    title: "So you want to be a Paladin",
+    hook: [
+      "You will spend your first seventeen levels hitting things with a scepter and wondering why everyone calls this the strongest class in the game. Then Blessed Hammer unlocks at 18 and the answer arrives all at once.",
+      "The Paladin is the class with the fewest dead ends. His best build needs no weapon, his auras make a bad character survivable, and he has an answer for almost every immunity in the game. He is also the slowest to start and the most dependent on one skill being at the right level at the right time."
+    ],
+    archetypeIntro: "Three builds, and the first two are the only ones this site would recommend to someone with no gear and no trades. Pick the hammer if you want to clear Hell; pick the smiter if you already have a Grief or a taste for Ubers.",
+    archetypes: [
+      {
+        name: "The Hammerdin",
+        tagline: "A spiral of hammers and no weapon.",
+        fit: "First character · clears Hell · no weapon needed",
+        body: "Blessed Hammer at 18, Concentration behind it, and two Spirits in your hands. Magic damage skips almost every immunity in the game and the hammers are an area attack, so the build clears rooms it never has to aim at. It is the most reliable solo character in Resurrected and the least interesting to play for exactly that reason.",
+        buildId: "hammerdin"
+      },
+      {
+        name: "The Smiter",
+        tagline: "Crushing Blow, and it cannot miss.",
+        fit: "Second character · Uber Tristram",
+        body: "Smite always hits and carries Crushing Blow, so the damage comes from the shield and the boots rather than the weapon. Black in a club is enough to start; Grief and Exile finish it. This is the character that kills the Ubers, and it is cheap to build badly and well.",
+        buildId: "smiter"
+      },
+      {
+        name: "The Zealot",
+        tagline: "Five swings and Fanaticism.",
+        fit: "Third character · wants a real weapon",
+        body: "Zeal with Fanaticism and Sacrifice behind it: the highest single-target melee damage a Paladin has, and the most gear-hungry. Without a good weapon it is a worse Hammerdin; with Grief it deletes bosses faster than anything else here.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on hammers",
+    focusIntro: "The Hammerdin is a positioning build pretending to be a damage build. These are the things that actually decide whether it works.",
+    focus: [
+      {
+        head: "Concentration is the damage aura",
+        body: "Blessed Hammer scales with Concentration while it is active and with Blessed Aim and Vigor as synergies. Fanaticism does nothing for it. The aura is not a buff you keep up out of habit — it is half the build."
+      },
+      {
+        head: "Aiming is walking",
+        body: "Hammers leave you on a spiral rather than flying where you look. Walk so the pack sits on the arc instead of chasing it with the mouse — a Hammerdin who runs at the monster is a Hammerdin doing no damage."
+      },
+      {
+        head: "Holy Shield is one point and it is mandatory",
+        body: "Block chance and defence from a single point, refreshed every few minutes. A Paladin without Holy Shield is a caster with no shield; with it, he is the only caster who can stand in a pack."
+      },
+      {
+        head: "Faster Cast Rate, not attack speed",
+        body: "75% is the point where the build stops feeling sluggish and 125% is what a finished Hammerdin wears. Two Spirits, a Vipermagi and a couple of FCR rings get you most of the way there with no trade at all."
+      },
+      {
+        head: "Redemption is your potion belt",
+        body: "One point at 30 eats the corpses around you and refills life and mana from them. It is the reason a Hammerdin can clear a room and walk into the next one without drinking anything."
+      },
+      {
+        head: "The mercenary is your mana battery",
+        body: "Act 2 Nightmare Defensive with Insight. Holy Freeze keeps the pack off your back and Meditation means you never stop casting — and a Hammerdin who stops casting is a Hammerdin doing nothing."
+      }
+    ],
+    levelIntro: "110 points by the end. The first seventeen levels are the hard part; this is the order that gets through them and then turns into a Hammerdin.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Might 1, Sacrifice 1, then save points for Holy Fire at 6.",
+        skip: "Prayer, Resist Fire, Defiance, Smite beyond one point.",
+        why: "Holy Fire at level 6 is the only thing that makes the early acts tolerable, and it needs Might as a prerequisite anyway."
+      },
+      {
+        band: "6–11",
+        take: "Holy Fire 1, Holy Bolt 1 (the hammer prerequisite), then points into Holy Fire.",
+        skip: "Thorns, Charge, Blessed Aim until 12.",
+        why: "Holy Fire plus Sacrifice carries you to 18 faster than any other Paladin opening; Holy Bolt is a tax you pay now and never use."
+      },
+      {
+        band: "12–17",
+        take: "Zeal 1, Blessed Aim 1, then keep Holy Fire alive with spare points.",
+        skip: "Vengeance, Conversion, Meditation.",
+        why: "Blessed Aim opens Concentration at 18, which is the aura the entire build stands on."
+      },
+      {
+        band: "18–23",
+        take: "Blessed Hammer 1 and Concentration 1 at 18, then Blessed Hammer every level.",
+        skip: "Holy Freeze, Sanctuary, Fist of the Heavens.",
+        why: "This is the moment the character starts working; every point not in the hammer from here is a point of damage you do not have."
+      },
+      {
+        band: "24–29",
+        take: "Holy Shield 1 at 24, Prayer 1 and Cleansing 1 and Vigor 1 as the path to Redemption, then back to the hammer.",
+        skip: "Conviction, Fanaticism, Conversion.",
+        why: "Holy Shield is survivability for one point and Vigor is the only movement speed a Paladin gets before Enigma."
+      },
+      {
+        band: "30+",
+        take: "Redemption 1 at 30, then finish Blessed Hammer, Blessed Aim and Vigor to 20, then Concentration.",
+        skip: "Fanaticism unless you are building the Zealot, Conviction always.",
+        why: "The two synergies multiply the hammer and Redemption removes the need to carry potions."
+      }
+    ],
+    opening: [
+      "Might (1)",
+      "Sacrifice (1)",
+      "Holy Fire (1) at 6",
+      "Holy Bolt (1 — the hammer prerequisite)",
+      "Zeal (1) at 12",
+      "Blessed Aim (1)",
+      "Blessed Hammer (1) at 18",
+      "Concentration (1)",
+      "Holy Shield (1) at 24",
+      "Blessed Hammer to 20"
+    ],
+    gearIntro: "A Hammerdin can shop most of his gear. Two Spirits, a Lore and a handful of Faster Cast Rate rings is a Hell-viable character, and none of it needs a trade.",
+    gear: [
+      {
+        slot: "Weapon",
+        find: "Spirit (Tal Thul Ort Amn) in a four-socket Crystal Sword. A white one from Normal cows plus Larzuk is the standard base.",
+        why: "+2 skills and 25–35% FCR, and the hammer does not care about weapon damage at all."
+      },
+      {
+        slot: "Shield",
+        find: "Spirit in a Monarch (156 Strength) as soon as you can wear it; Ancient's Pledge before that.",
+        why: "The second Spirit is another +2 skills and brings you to the 75% FCR breakpoint on its own."
+      },
+      {
+        slot: "Helm",
+        find: "Lore (Ort Sol), then a Harlequin Crest or a +2 paladin skill circlet.",
+        why: "Cheap skills; Shako is the best generic helm in the game and it drops from Nightmare Mephisto."
+      },
+      {
+        slot: "Body armour",
+        find: "Stealth (Tal Eth) until Skin of the Vipermagi, then Smoke (Nef Lum) for Hell resistances.",
+        why: "Stealth's FCR stacks with the Spirits; Vipermagi is +1 skills, 30–50% resistance and more FCR."
+      },
+      {
+        slot: "Rings and amulet",
+        find: "FCR rings and an FCR amulet to 75%, then push for 125%. Add resistances and life where you can.",
+        why: "The 125% breakpoint is nine frames; the difference is felt in every single pack."
+      },
+      {
+        slot: "Boots, belt, gloves",
+        find: "War Traveler or any boots with life and resistance, a resistance belt, Magefist or Bloodfist.",
+        why: "None of these slots do damage for a Hammerdin, so every affix is survivability or FCR."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Defensive (Holy Freeze) with Insight (Ral Tir Tal Sol), then Treachery.",
+        why: "Meditation pays for the hammers and Holy Freeze keeps monsters out of the spiral."
+      },
+      {
+        slot: "Charms",
+        find: "Combat skillers, a Gheed's, resistance and life small charms. A Black Cleft sunder is optional — hammers rarely need it.",
+        why: "Magic damage is the least resisted damage type in the game, which is why the build has no immunity problem."
+      }
+    ],
+    avoid: [
+      {
+        name: "Fanaticism on a Hammerdin",
+        why: "It is the best aura in the game for a Zealot and completely useless for Blessed Hammer. Concentration is the damage aura."
+      },
+      {
+        name: "Splitting points into Zeal",
+        why: "Zeal without Fanaticism and a real weapon is a slower hammer with a smaller area. One build at a time."
+      },
+      {
+        name: "Conviction",
+        why: "It lowers fire, cold and lightning resistance. A Hammerdin does magic damage; there is nothing to lower."
+      },
+      {
+        name: "Levelling with hammers before 18",
+        why: "You cannot. Holy Fire and Sacrifice are the bridge, and the Akara respec in Nightmare is there for whatever you spent to cross it."
+      }
+    ],
+    closing: "Start with the Hammerdin even if you want the Smiter later — he is the character that finds the Grief. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "hammerdin"
+  },
+  Sorceress: {
+    cls: "Sorceress",
+    eyebrow: "Start here · Sorceress",
+    title: "So you want to be a Sorceress",
+    hook: [
+      "You will die to a Fallen with a stick, because you put every point into Energy and nothing into life. No class punishes that harder, and none rewards planning more.",
+      "She is also the best first character in the game. Teleport skips content, Static Field takes a percentage of a boss rather than a number, and three elements mean there is always an answer to an immunity. The catch is that she has no life, no armour and no way to take a hit — everything she does has to happen before the monster arrives."
+    ],
+    archetypeIntro: "Three elements, three characters. Cold is the safe solo pick, lightning is the fast one once it has the runes, and fire is the one that teaches you to aim.",
+    archetypes: [
+      {
+        name: "The Blizzard Sorceress",
+        tagline: "The safest Hell clear in the game.",
+        fit: "First character · fewest immunities",
+        body: "Blizzard at 24 with Cold Mastery behind it. Cold has the fewest immunes in Hell, the damage is area-wide and it never checks attack rating, and the whole build runs on Spirit, Lore and two FCR rings. She is slower than lightning and she is the character that finds the gear the others need.",
+        buildId: "blizzard"
+      },
+      {
+        name: "The Nova Sorceress",
+        tagline: "Everything in the room, at once.",
+        fit: "Second character · wants one runeword",
+        body: "Nova around you, Energy Shield on you, and Infinity on the mercenary to strip lightning resistance. Once those exist it clears faster than anything else in the game; before them it is miserable, because without -% enemy lightning resistance the immune monsters simply stand in the nova.",
+        buildId: "nova"
+      },
+      {
+        name: "The Fire Sorceress",
+        tagline: "Meteor, and a corridor.",
+        fit: "Third character · you like big numbers",
+        body: "Fire Ball for the small things, Meteor for the doorway, Fire Wall for anything that walks at you in a line. Fire has the highest damage in the tree and the most blocked — Act 4 is full of fire immunes — but with a Flame Rift sunder it farms areas the cold build cannot.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on cold",
+    focusIntro: "Cold is the recommended start. These are the things that decide whether the character walks into Hell or feeds the Blood Moor.",
+    focus: [
+      {
+        head: "One element until you have gear",
+        body: "A Sorceress who splits fire and cold has two weak spells and no mastery. Pick one tree, take its mastery, and let the mercenary and a sunder charm handle whatever is immune to you."
+      },
+      {
+        head: "Cold Mastery is damage, not utility",
+        body: "It lowers enemy cold resistance, which is the only stat that still matters once Blizzard is maxed. Points here beat points in Ice Bolt, and a sunder charm does not replace it — a sunder only takes an immune monster down to 95%."
+      },
+      {
+        head: "Faster Cast Rate is your attack speed",
+        body: "Blizzard has a cast delay, so FCR buys you Teleport and the spells between casts. 63% is the first stop where the character stops feeling slow; 105% is where a finished Sorceress lives."
+      },
+      {
+        head: "Static Field is the boss button",
+        body: "It takes a percentage of a monster's life instead of a flat number, so a handful of casts at the start of a fight does more than the next twenty Blizzards. It stops at a floor, which is what the mercenary and the last few casts are for."
+      },
+      {
+        head: "Teleport is the build",
+        body: "It is a defensive spell, not a travel spell: cast, look, cast again. A Sorceress who walks is a Sorceress who dies in a corridor in Act 3 with a pack behind her."
+      },
+      {
+        head: "The mercenary is the front line",
+        body: "Act 2 Nightmare Defensive with Insight ends your mana problem and slows whatever is chasing you. Treachery later, because a dead mercenary is a dead Sorceress ten seconds afterwards."
+      }
+    ],
+    levelIntro: "110 points by the end. This is the order a solo cold Sorceress spends them, and the tempting branches to leave alone.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Fire Bolt 1, Warmth 1, then Ice Bolt 1 for a cold spell to grow into.",
+        skip: "Charged Bolt, Inferno, Frozen Armor beyond one point.",
+        why: "Warmth at one point pays for itself by level 10, and Fire Bolt is the only thing that kills anything before the cold tree opens."
+      },
+      {
+        band: "6–11",
+        take: "Frost Nova 1, Ice Blast 1 at 6, then Ice Blast and Ice Bolt as your damage.",
+        skip: "Shiver Armor, Static Field beyond one point, Glacial Spike until 18.",
+        why: "Ice Blast is the spell that carries you from the Jail to the Arcane Sanctuary; Frost Nova is its prerequisite and a panic button."
+      },
+      {
+        band: "12–17",
+        take: "Ice Blast every level, Static Field 1 when you have a spare point.",
+        skip: "Blaze, Fire Wall, Enchant, Energy Shield.",
+        why: "Static Field is the only lightning a cold Sorceress ever needs, and it halves boss fights."
+      },
+      {
+        band: "18–23",
+        take: "Glacial Spike 1 for the prerequisite, Teleport 1 at 18, then back into Ice Blast.",
+        skip: "Fire Ball, Meteor, Thunder Storm, Chilling Armor.",
+        why: "Teleport at 18 changes how the rest of the game is played; the mana cost is a problem Insight solves three acts later."
+      },
+      {
+        band: "24–29",
+        take: "Blizzard 1 at 24, then Blizzard every level. Shiver Armor 1 for the defence.",
+        skip: "Chilling Armor until Cold Mastery is done, Frozen Orb while Blizzard is unfinished.",
+        why: "Blizzard is the build. Nothing else in the tree competes for a point until it is maxed."
+      },
+      {
+        band: "30+",
+        take: "Cold Mastery to 10–12, then Ice Bolt, Ice Blast and Glacial Spike to 20 as Blizzard synergies, then spare points into Cold Mastery and Shiver Armor.",
+        skip: "Frozen Orb, Energy Shield — those belong to other characters.",
+        why: "Cold Mastery multiplies every point of Blizzard damage; the synergies are the second multiplier and they come after it."
+      }
+    ],
+    opening: [
+      "Fire Bolt (1)",
+      "Warmth (1)",
+      "Ice Bolt (1)",
+      "Frost Nova (1) at 6",
+      "Ice Blast (1)",
+      "Static Field (1)",
+      "Teleport (1) at 18",
+      "Blizzard (1) at 24",
+      "Blizzard to 20",
+      "Cold Mastery to 10"
+    ],
+    gearIntro: "Three things and you are a working Sorceress: a Spirit sword, a Lore helm, and enough Faster Cast Rate to stop feeling slow. All three are shoppable or two runes deep.",
+    gear: [
+      {
+        slot: "Weapon",
+        find: "Spirit (Tal Thul Ort Amn) in a four-socket Crystal Sword. Any white Crystal Sword from Normal cows, socketed at Larzuk, is the base.",
+        why: "+2 skills and 25–35% FCR for four runes you will have before Act 5 ends."
+      },
+      {
+        slot: "Shield",
+        find: "Any +skills shield first, then Spirit in a Monarch (156 Strength). Rhyme and Ancient's Pledge carry you until then.",
+        why: "Spirit in the shield stacks with Spirit in the sword: +4 skills and 50–70% FCR from two items."
+      },
+      {
+        slot: "Helm",
+        find: "Lore (Ort Sol), then a Harlequin Crest when one drops.",
+        why: "+1 skills for two runes; Shako is +2 with life and mana on top."
+      },
+      {
+        slot: "Body armour",
+        find: "Stealth (Tal Eth) until Skin of the Vipermagi, then Smoke (Nef Lum) when Act 4 resistances start hurting.",
+        why: "Stealth is 25% FCR for two runes; Vipermagi is +1 skills and up to 50% all resistance."
+      },
+      {
+        slot: "Rings and amulet",
+        find: "FCR rings and an FCR or +skills amulet until you hit 63%, then keep going toward 105%.",
+        why: "Breakpoints, not affixes. Two 10% FCR rings are worth more than any single rare."
+      },
+      {
+        slot: "Boots, belt, gloves",
+        find: "Life and resistances. Frostburn or Magefist if you find them; any belt with resistances is a belt.",
+        why: "The slots have no class item to chase, so they are pure survivability."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Defensive (Holy Freeze) with Insight (Ral Tir Tal Sol), then Treachery (Shael Thul Lem).",
+        why: "Meditation ends your mana problem and Holy Freeze is crowd control the Sorceress does not otherwise have."
+      },
+      {
+        slot: "Charms",
+        find: "Cold skillers, a Gheed's, resistance small charms. A Cold Rupture sunder once the resistance hit is affordable.",
+        why: "A sunder takes an immune monster to 95% resistance, so Cold Mastery still has work to do afterwards."
+      }
+    ],
+    avoid: [
+      {
+        name: "Energy Shield on a cold build",
+        why: "It turns damage into mana, and a Blizzard Sorceress has neither the pool nor the points for it. It belongs to the Nova character."
+      },
+      {
+        name: "Splitting fire and cold",
+        why: "Ten points in Fire Ball is a worse Fire Bolt. One element, one mastery, one sunder charm."
+      },
+      {
+        name: "Frozen Orb and Blizzard together",
+        why: "They share a cast delay and neither gets enough points. Pick the one you will actually finish."
+      },
+      {
+        name: "Points in Energy",
+        why: "Two hundred extra mana and 300 life is a character that dies to one archer volley. Vitality, and let Insight pay for the spells."
+      }
+    ],
+    closing: "Take Blizzard first even if you want the Nova Sorceress later — she is the character that finds the Infinity. The finished spread is on the build page, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "blizzard"
+  },
+  Warlock: {
+    cls: "Warlock",
+    eyebrow: "Start here · Warlock",
+    title: "So you want to be a Warlock",
+    hook: [
+      "He has the life of a Barbarian, the mana of a Sorceress, and not one instant spell. Everything the Warlock does has a wind-up, and the wind-up is the fight.",
+      "Three trees, three different characters: a binder who fights behind three demons, a blade caster who blinks into packs with two weapons, and a chaos caster who covers the floor in fire and rot. The demon tree is the one that works with no gear at all, because the goatman is a level-1 summon and nothing he owns scales off a weapon you do not have."
+    ],
+    archetypeIntro: "Three paths, and they share almost nothing. The first is the safe one — it is also the only one this site can promise works without a single trade.",
+    archetypes: [
+      {
+        name: "The Demon binder",
+        tagline: "Three demons and a contract.",
+        fit: "First character · no gear · no weapon",
+        body: "Summon Goatman at level 1, a tainted at 12, a defiler at 18, and Bind Demon at 30 turns the best monster in the room into the fourth. Demonic Mastery and Blood Oath are the multipliers, Death Mark and Blood Boil are where the damage starts. Nothing in the tree asks for a good weapon.",
+        buildId: ""
+      },
+      {
+        name: "The Eldritch blade",
+        tagline: "Two blades and a hex.",
+        fit: "Second character · wants to be in melee",
+        body: "Cleave and Echoing Strike with Psychic Ward to survive the gap, Blade Warp to leave when the ward is not enough, and Mirrored Blades at 30. It is a melee character with a caster's life pool: the ward and the warp are the build, not the utility.",
+        buildId: ""
+      },
+      {
+        name: "The Chaos caster",
+        tagline: "The floor is the spell.",
+        fit: "Third character · you like area denial",
+        body: "Miasma Bolt into Miasma Chain, Ring of Fire into Flame Wave, with Sigils layered underneath it all. Apocalypse at 30 is the payoff. It comes online last and clears a marked room better than anything else in the class.",
+        buildId: ""
+      }
+    ],
+    focusTitle: "If you want to focus on demons",
+    focusIntro: "The demon tree is a ladder, not a menu. You do not pick one summon — you build up to all three, and then you make them hit harder.",
+    focus: [
+      {
+        head: "Each summon sits behind the last",
+        body: "Goatman at 1, tainted at 12 (behind goatman), defiler at 18 (behind tainted). Bind Demon at 30 needs Engorge and the defiler. That is the whole spine of the tree and it is not optional — the points are the price of the third body."
+      },
+      {
+        head: "Mastery before a second summon",
+        body: "Demonic Mastery and Blood Oath multiply the demons you already have. A second goatman is one more body; a point in Mastery is every body hitting harder. Take the mastery first and the new summon when it unlocks, not before."
+      },
+      {
+        head: "Death Mark is where damage starts",
+        body: "Mark the pack, then hit it: Blood Boil and Engorge both pay off on a marked target, and a marked kill is what turns a single fight into a chain. A Warlock who skips the mark is doing half of his damage and wondering why the pets feel weak."
+      },
+      {
+        head: "Your life is the upkeep",
+        body: "Blood Oath and Consume are paid for out of your own globe. Watch the red bar, not the cooldowns — a Warlock at half life with three demons up is one archer volley from a corpse run, and the corpse run is longer than the fight."
+      },
+      {
+        head: "Stand behind the sigils, not in them",
+        body: "The chaos tree's sigils and waves are ground effects with a delay. Put them in front of the pack and let the demons walk in. Placing them under your own feet is how Warlocks die to their own clear."
+      },
+      {
+        head: "There is no settled meta yet",
+        body: "The Warlock is the newest class in Resurrected and the least written about. That is an advantage: nobody will tell you your plan is wrong. It also means the demon tree is the only path with an obvious safe shape — start there."
+      }
+    ],
+    levelIntro: "110 points by the end. The Warlock spreads them wider than most classes because every summon has a mastery behind it; this is the order a demon binder spends them.",
+    levels: [
+      {
+        band: "1–5",
+        take: "Summon Goatman 1, Demonic Mastery 1, then Goatman to 5.",
+        skip: "Miasma Bolt, Hex: Bane, Levitation Mastery, Cleave.",
+        why: "The goatman is your only damage at level 1 and Mastery is the reason it is worth having."
+      },
+      {
+        band: "6–11",
+        take: "Death Mark 1, Blood Oath 1 at 6, then Demonic Mastery toward 10.",
+        skip: "Ring of Fire, Sigil: Lethargy, Summon Tainted until 12.",
+        why: "Mark and Oath are the two multipliers the tree is built around; a second body before them is a body that hits for nothing."
+      },
+      {
+        band: "12–17",
+        take: "Summon Tainted 1 at 12, then alternate Mastery and Goatman.",
+        skip: "Echoing Strike, Miasma Chain, Hex: Purge.",
+        why: "The tainted is the point where the pack stops dying to every archer in the room."
+      },
+      {
+        band: "18–23",
+        take: "Summon Defiler 1 and Blood Boil 1 at 18, then finish Demonic Mastery.",
+        skip: "Psychic Ward, Blade Warp, Flame Wave, Sigil: Death.",
+        why: "Defiler completes the three-summon core and Blood Boil is the first real damage spike you control."
+      },
+      {
+        band: "24–29",
+        take: "Engorge 1 at 24, then Blood Oath and Death Mark toward 20.",
+        skip: "Enhanced Entropy, Cleave, the entire chaos tree.",
+        why: "Engorge is the sustain that lets the pack hold a doorway while you re-mark from behind it."
+      },
+      {
+        band: "30+",
+        take: "Bind Demon 1 and Consume 1 at 30, then max Summon Goatman and Demonic Mastery; spare points into Blood Oath and Engorge.",
+        skip: "Apocalypse, Mirrored Blades — those are the other two characters.",
+        why: "Bind Demon is the payoff for the whole tree: the best monster in the room becomes the fourth summon, and it is free."
+      }
+    ],
+    opening: [
+      "Summon Goatman (1)",
+      "Demonic Mastery (1)",
+      "Summon Goatman to 5",
+      "Death Mark (1) at 6",
+      "Blood Oath (1)",
+      "Summon Tainted (1) at 12",
+      "Demonic Mastery to 10",
+      "Summon Defiler (1) at 18",
+      "Blood Boil (1)",
+      "Bind Demon (1) at 30"
+    ],
+    gearIntro: "This is the one path on the site where the weapon genuinely does not matter. Take life, resistances and +skills, in that order.",
+    gear: [
+      {
+        slot: "Weapon",
+        find: "Any wand, staff or sword with +skills. A Lore-tier caster weapon is enough for Hell.",
+        why: "The demons do the damage and nothing in the tree scales off your weapon's base damage."
+      },
+      {
+        slot: "Off-hand",
+        find: "A shield with resistances first, then Spirit (Tal Thul Ort Amn) in a Monarch once the Strength is there.",
+        why: "+2 skills applies to every summon, every mastery and every mark at once."
+      },
+      {
+        slot: "Helm",
+        find: "Lore (Ort Sol), then anything with +skills or life — a peasant crown with a good roll is a real helm here.",
+        why: "+1 all skills is a point in three summons and two masteries simultaneously."
+      },
+      {
+        slot: "Body armour",
+        find: "Stealth (Tal Eth) while levelling, Smoke (Nef Lum) when Act 4 resistances start hurting, Treachery (Shael Thul Lem) if you move to the blade tree.",
+        why: "He has Barbarian life but not Barbarian resistances, and the resistance gap is what kills him in Hell."
+      },
+      {
+        slot: "Amulet and rings",
+        find: "+skills first, then life, mana and resistances. Faster Cast Rate on the ring slots is worth more than it looks.",
+        why: "Everything the Warlock casts has a wind-up; FCR is the only way to shorten it."
+      },
+      {
+        slot: "Gloves, belt, boots",
+        find: "Life, resistances, and Strength for a Monarch. Bloodfist or Magefist early, any 20+ Strength boots later.",
+        why: "There is no class-specific armour to chase, so the slots are pure survivability."
+      },
+      {
+        slot: "Mercenary",
+        find: "Act 2 Nightmare Defensive (Holy Freeze) with Insight (Ral Tir Tal Sol), then Treachery.",
+        why: "Holy Freeze slows the pack your demons are chewing on, and Meditation pays for the re-summons."
+      },
+      {
+        slot: "Charms",
+        find: "Any +skills grand charm, then resistance and life small charms. A Black Cleft or Rotting Fissure sunder if you move to chaos.",
+        why: "A sunder fixes the one thing the demon tree cannot: the immune monster your pets cannot hurt."
+      }
+    ],
+    avoid: [
+      {
+        name: "Splitting three trees",
+        why: "The demon tree wants thirty points before it is a build. Ten in demons and ten in chaos is a character with neither an army nor a spell."
+      },
+      {
+        name: "Treating him as a Necromancer",
+        why: "No skeletons, no Corpse Explosion, no curse doing the work for you. The demons are the damage and you are expected to mark targets yourself."
+      },
+      {
+        name: "Levelling in the chaos tree",
+        why: "Miasma Bolt at level 1 is a slow single-target spell with nothing in front of it. Take the goatman and come back to chaos on the next character."
+      },
+      {
+        name: "Ignoring the life cost",
+        why: "Blood Oath and Consume are paid out of your globe. The most common dead Warlock is one who spent his own life to keep pets alive that were about to be resummoned anyway."
+      }
+    ],
+    closing: "There is no finished Warlock build page yet — the class is newer than the rest of this site — so the skill tree builder is where this plan continues: thirty skills, their real levels, and the prerequisites the table above walks through.",
+    primaryBuild: ""
   }
+
 };
 
 /* Base attributes and growth, from charstats.txt: level-1 life is hpadd + base vitality,

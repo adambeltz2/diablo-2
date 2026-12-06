@@ -1438,11 +1438,59 @@
 
   /* ---------------- class starter path ---------------- */
 
+  const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", "Paladin", "Sorceress", "Warlock"];
+
+  function renderClassPicker(body) {
+    const eyebrow = $("#start-eyebrow");
+    const title = $("#start-title");
+    const hook = $("#start-hook");
+    const art = $("#start-art");
+    document.title = "Start a class — Meta Moo";
+    if (eyebrow) eyebrow.textContent = "Start here · Class paths";
+    if (title) title.textContent = "So you want to be a…";
+    if (hook) {
+      hook.innerHTML =
+        "<p>Eight classes, eight solo paths. Each one has three builds, the levels to take and the ones to leave, " +
+        "and the gear you can actually find before Act 5 — no trades, no ladder-only gear, Resurrected only.</p>";
+    }
+    if (art) {
+      art.hidden = true;
+      art.innerHTML = "";
+    }
+    body.innerHTML =
+      '<section class="section"><div class="wrap">' +
+      '<div class="section-head"><div><span class="kicker">Pick a class</span><h2>Where do you want to start?</h2>' +
+      "<p>If this is a first character, the Necromancer, Hammerdin, Javazon and Lightning Trapper are the four " +
+      "that reach Hell on shopped gear.</p></div></div>" +
+      '<div class="grid grid-3">' +
+      CLASS_ORDER.filter((c) => CLASS_STARTERS[c])
+        .map((c) => {
+          const d = CLASS_STARTERS[c];
+          return (
+            '<article class="start-card panel">' +
+            '<span class="start-tag">' + esc(c) + "</span>" +
+            '<h3><a href="start.html?c=' + c + '">' + esc(d.title) + "</a></h3>" +
+            '<p class="start-tagline">' +
+            d.archetypes.map((a) => esc(a.name.replace(/^The /, ""))).join(" · ") +
+            "</p>" +
+            '<p class="muted">' + esc(d.archetypeIntro) + "</p>" +
+            '<p class="start-link"><a class="head-action" href="start.html?c=' + c + '">Open the path →</a></p>' +
+            "</article>"
+          );
+        })
+        .join("") +
+      "</div></div></section>";
+  }
+
   function renderStart() {
     const body = $("#start-body");
+    if (!body) return;
     const qs = new URLSearchParams(location.search);
-    const data = CLASS_STARTERS[qs.get("c")] || CLASS_STARTERS.Necromancer;
-    if (!body || !data) return;
+    const data = CLASS_STARTERS[qs.get("c")];
+    if (!data) {
+      renderClassPicker(body);
+      return;
+    }
 
     document.title = data.title + " — Meta Moo";
     const eyebrow = $("#start-eyebrow");
@@ -1454,9 +1502,9 @@
 
     const startArt = $("#start-art");
     if (startArt) {
-      const key = CLASS_STARTERS[qs.get("c")] ? qs.get("c") : "Necromancer";
+      startArt.hidden = false;
       startArt.innerHTML =
-        '<img src="' + artFor({ class: key }) + '" alt="' + esc(key) + ' illustration" width="880" height="1184">';
+        '<img src="' + artFor({ class: data.cls }) + '" alt="' + esc(data.cls) + ' illustration" width="880" height="1184">';
     }
 
     function card(a) {
@@ -1476,7 +1524,7 @@
     body.innerHTML =
       '<section class="section">' +
       '<div class="wrap">' +
-      '<div class="section-head"><div><span class="kicker">Pick a path</span><h2>Three ways to play him</h2>' +
+      '<div class="section-head"><div><span class="kicker">Pick a path</span><h2>Three ways to play</h2>' +
       "<p>" + esc(data.archetypeIntro) + "</p></div></div>" +
       '<div class="grid grid-3">' + data.archetypes.map(card).join("") + "</div>" +
       "</div></section>" +
@@ -1516,7 +1564,9 @@
       "</ul></div></div></section>" +
       '<section class="section">' +
       '<div class="wrap"><div class="callout start-close"><p>' + esc(data.closing) + "</p><p>" +
-      '<a class="btn btn-sm" href="build.html?b=' + esc(data.primaryBuild) + '">Read the finished build</a> ' +
+      (data.primaryBuild
+        ? '<a class="btn btn-sm" href="build.html?b=' + esc(data.primaryBuild) + '">Read the finished build</a> '
+        : "") +
       '<a class="btn btn-sm btn-ghost" href="skill-tree.html">Open the skill tree builder</a>' +
       "</p></div></div></section>";
   }

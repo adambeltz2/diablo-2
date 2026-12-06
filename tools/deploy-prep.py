@@ -64,6 +64,7 @@ JS_LINK_REWRITES = [
     (r"chronicle\.html\?", "/chronicle?"),
     (r"build-planner\.html#", "/build-planner#"),
     (r"plan\.html\?", "/plan?"),
+    (r"start\.html\?", "/start?"),
 ]
 
 ASSET_DIRS = ["assets/css", "assets/js", "assets/img"]
@@ -78,6 +79,8 @@ CLASS_ART = [
     "sorceress",
     "warlock",
 ]
+
+CLASS_NAMES = [name[:1].upper() + name[1:] for name in CLASS_ART]
 
 REMOTE_PREFIXES = ("http://", "https://", "//", "mailto:", "tel:", "data:", "#")
 
@@ -235,6 +238,8 @@ def check(out: Path, builds: list[str], guides: list[str], chronicles: list[str]
                     problems.append("%s links unknown guide %r" % (file.name, params["g"]))
                 if "id" in params and url.startswith("/chronicle") and params["id"] not in chronicle_ids:
                     problems.append("%s links unknown chronicle %r" % (file.name, params["id"]))
+                if "c" in params and url.startswith("/start") and params["c"] not in CLASS_NAMES:
+                    problems.append("%s links unknown class path %r" % (file.name, params["c"]))
         if re.search(r'(?:href|src)="[^"]*\.html(?:[?#][^"]*)?"', text):
             problems.append("%s still links a .html URL: %s" % (file.name, re.search(r'(?:href|src)="[^"]*\.html(?:[?#][^"]*)?"', text).group(0)))
 
