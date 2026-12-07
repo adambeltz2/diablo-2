@@ -1,0 +1,77 @@
+# Meta Moo
+
+Unofficial fan reference for Diablo II: Resurrected, written for solo self-found
+play: builds with minimal/medium/high gear, guides, breakpoint tables, a skill
+tree and stat planner, and per-class "So you want to be a…" starting paths.
+
+Static site — plain HTML, one stylesheet, three scripts. No build step, no
+dependencies, no package manager. Edit a file and reload.
+
+Repo: `github.com/adambeltz2/diablo-2`, branch `main`. Deploy target: Cloudflare
+Pages on a subdomain of solorpgdungeon.com. `DEPLOY.md` is the full runbook.
+
+## Preview locally
+
+```bash
+python3 -m http.server 3000 --bind 0.0.0.0
+# http://localhost:3000/
+```
+
+Serve from the repo root. The source tree links `.html` files on purpose; Pages
+serves extensionless URLs and redirects `.html` to them, so the links are
+rewritten during the deploy build, not in the source.
+
+## Build the deploy folder
+
+```bash
+python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
+```
+
+- `--origin` is required: the real host, `https://` only, no path, no trailing
+  slash. It is stamped into canonical tags, Open Graph tags, `sitemap.xml` and
+  `robots.txt`. The hostname is deliberately not committed, so every build
+  passes it.
+- Output goes to `dist/` (`--out` to change it), which is disposable and
+  gitignored. Nothing writes to the source tree.
+- The script exits non-zero if a link, image, build/guide/chronicle id, class
+  path name, canonical or `og:image` fails to resolve. Fix the source and
+  rebuild; never hand-edit `dist/`.
+- Deploy by uploading `dist/` as-is: static output, no build command, no
+  framework. `_headers` and `404.html` are part of the output.
+
+## Content lives in `assets/js/data.js`
+
+All copy and data are top-level `const` declarations in `assets/js/data.js`. The
+`.html` files are shells with `data-page="start"`-style attributes; `app.js`
+dispatches on that attribute and renders the page body.
+
+- `BUILDS`, `GUIDES`, `CHRONICLES` are arrays of 4-space-indented objects: the
+  `id:` line sits at four spaces, values are double-quoted. Match the
+  surrounding shape exactly.
+- A build object carries `id`, `name`, `class`, `archetype`, `damage[]`,
+  `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
+  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `playstyle[]`,
+  `pros[]`, `cons[]`, `tips[]`.
+- Ids are cross-referenced (`chronicle.build`, `CLASS_STARTERS[…].archetypes[].buildId`,
+  `primaryBuild`, guide bodies) and validated at build time. Renaming an id
+  means grepping for it.
+- `CLASS_STARTERS` is the class onboarding path: one entry per class in
+  `CLASS_ORDER`, alphabetical, each with `archetypes` (3), `focus` (6),
+  `levels` (6 bands: take / skip / why), `opening` (10 points), `gear` (8
+  slots), `avoid` (4). `primaryBuild: ""` is valid and hides the build button —
+  use it when a class has no build page yet (the Warlock).
+- Reference data: `FCR_TABLES`, `FHR_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
+  `RUNE_FARMING`, `SUNDERS`, `AREAS`. The skill tree and planner read
+  `SKILL_TREES`, `SKILL_SLOTS` and `CLASS_STATS`.
+- Class names are the eight in `CLASS_ORDER`; art is
+  `assets/img/classes/<class lowercase>.jpg`. Images are original
+  illustrations, not Blizzard assets, and the cards rely on their `width` and
+  `height` attributes.
+
+Planner state is stored in `localStorage` under `hcodex.*`. The site was renamed
+after those keys shipped and they are what keep returning visitors' plans alive
+— do not rename them.
+
+Scope rules for content: D2R only (never classic Diablo II or mods), solo
+self-found advice, no ladder-only gear assumed unless stated, and runeword
+suggestions must say where the runes come from.

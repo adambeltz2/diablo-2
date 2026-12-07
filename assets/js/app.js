@@ -1438,8 +1438,6 @@
 
   /* ---------------- class starter path ---------------- */
 
-  const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", "Paladin", "Sorceress", "Warlock"];
-
   function renderClassPicker(body) {
     const eyebrow = $("#start-eyebrow");
     const title = $("#start-title");

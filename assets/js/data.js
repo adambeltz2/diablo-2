@@ -1644,7 +1644,7 @@ const AREAS = [
   { act: "V", name: "Throne of Destruction", from: "Worldstone Keep Level 3", note: "Baal runs" }
 ];
 
-const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", "Paladin", "Sorceress"];
+const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", "Paladin", "Sorceress", "Warlock"];
 
 /* ============================================================
    CHRONICLES — first-person memoirs, written years after the run.
