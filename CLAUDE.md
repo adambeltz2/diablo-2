@@ -71,6 +71,14 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   That downloads the two OFL fonts once into `.cache/og-fonts/` (gitignored), draws
   every card, deletes cards whose build or guide no longer exists, and reports the
   total size. It is the only step that needs Pillow or a network connection.
+- Every indexable page carries JSON-LD: a `BreadcrumbList` built from `PAGE_TRAILS`
+  (home → section → the page itself) and, on every guide, an `Article` with the
+  guide's headline, summary, share card, category and publisher. The check fails if
+  a page loses its breadcrumb, if an item does not resolve or the trail does not end
+  on the page, or if a guide's `Article` disagrees with its head tags. Adding a
+  static page means adding it to `PAGE_FILES` **and** `PAGE_TRAILS`. `404.html` and
+  the `build.html` / `guide.html` shells carry none; the `Article` has no
+  `datePublished` because nothing in `data.js` dates a guide.
 
 ## Content lives in `assets/js/data.js`
 

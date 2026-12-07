@@ -44,6 +44,10 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
   the name, summary and gear/power/read-time line on the left, in the site's gold on
   charcoal. They are committed art the build only checks, so a preview never crops a
   portrait.
+- Every indexable page carries JSON-LD: a `BreadcrumbList` of the trail it sits on,
+  and an `Article` on every guide. The build checks them with the rest of the metadata
+  — a page that loses its breadcrumb, or a guide whose `Article` disagrees with its
+  title, card or URL, fails the build.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 
 ## Inputs the deploy needs
@@ -74,7 +78,7 @@ data:     16 builds, 10 guides, 3 chronicles
 cards:    26 share cards, 1200x630
 detail:   16 build pages, 10 guide pages
 size:     ~3.9 MiB
-checks:   links, images, ids, canonical, og tags and per-page titles all resolve
+checks:   links, images, ids, canonical, og tags, structured data and per-page titles all resolve
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
@@ -140,6 +144,7 @@ curl -sSI https://metamoo.solorpgdungeon.com/build?b=summoner        # 200, old 
 curl -sSI https://metamoo.solorpgdungeon.com/start                   # 200
 curl -sSI https://metamoo.solorpgdungeon.com/nope                    # 404, styled 404 page
 curl -sS  https://metamoo.solorpgdungeon.com/build/summoner | grep -i '<title>'   # names the build
+curl -sS  https://metamoo.solorpgdungeon.com/guide/magic-find | grep -c 'application/ld+json'   # 2: breadcrumb + article
 curl -sS  https://metamoo.solorpgdungeon.com/sitemap.xml | head -5
 curl -sS  https://metamoo.solorpgdungeon.com/robots.txt
 curl -sSI https://metamoo.solorpgdungeon.com/assets/css/styles.css | grep -i cache
@@ -195,7 +200,8 @@ Also confirm:
 - **No analytics.** Add a privacy-friendly counter after launch if you want to know
   whether people use the planner or the tables.
 - **No CSP.** The site uses inline `style` attributes for class accents and Google
-  Fonts; a content-security-policy needs a pass of its own or it will break the theme.
+  Fonts; a content-security-policy needs a pass of its own or it will break the theme,
+  and it has to allow the inline `application/ld+json` blocks the build writes.
 - **Fonts come from Google Fonts.** Self-hosting them is a small follow-up win.
 
 ## Rollback

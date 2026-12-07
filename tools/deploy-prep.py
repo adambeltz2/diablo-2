@@ -13,6 +13,8 @@ local static server. This script produces the folder Cloudflare actually serves:
   * a composed 1200x630 share card per build and per guide (assets/img/og/,
     committed; --og-cards redraws them), so a link preview shows a card rather
     than a crop of portrait artwork
+  * JSON-LD on every page a crawler can index: a BreadcrumbList for the trail it
+    sits on, and an Article on every guide
   * page links rewritten to the URLs Workers serves (/builds.html is
     307-redirected to /builds, so we link the final URL; build and guide links
     point at their own pages)
@@ -31,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import shutil
 import sys
@@ -69,6 +72,23 @@ DETAIL_PAGES = {"build.html", "guide.html", "chronicle.html"}
 SHELL_PAGES = {"build.html", "guide.html"}
 
 PAGE_URLS = {p: ("/" if p == "index.html" else "/" + p[: -len(".html")]) for p in PAGE_FILES}
+
+# Structured data: the trail each page sits on, home first and the page itself
+# last. Every indexable page carries a BreadcrumbList built from this, and every
+# guide also carries an Article. `404.html` and the `build.html` / `guide.html`
+# fallback shells describe no page of their own and carry neither.
+PAGE_TRAILS = {
+    "/": [("/", "Home")],
+    "/builds": [("/", "Home"), ("/builds", "Builds")],
+    "/guides": [("/", "Home"), ("/guides", "Guides")],
+    "/skill-tree": [("/", "Home"), ("/skill-tree", "Skill tree")],
+    "/metrics": [("/", "Home"), ("/metrics", "Metrics")],
+    "/chronicles": [("/", "Home"), ("/chronicles", "Chronicles")],
+    "/chronicle": [("/", "Home"), ("/chronicles", "Chronicles"), ("/chronicle", "Chronicle")],
+    "/start": [("/", "Home"), ("/start", "Start a class")],
+    "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
+    "/plan": [("/", "Home"), ("/build-planner", "Build planner"), ("/plan", "Character guide")],
+}
 
 # Internal links built in JavaScript (app.js) and inside guide bodies (data.js).
 # The id-capturing rules come first: those links now have a page of their own.
@@ -301,6 +321,55 @@ def meta_block(
     return "\n".join(lines)
 
 
+def json_ld(*payloads: dict) -> str:
+    """Script tags for structured data.
+
+    `<`, `>` and `&` are escaped: a guide title must never be able to close the
+    script element early.
+    """
+    tags = []
+    for payload in payloads:
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        tags.append('<script type="application/ld+json">%s</script>' % text)
+    return "\n".join(tags)
+
+
+def breadcrumb(origin: str, trail: list[tuple[str, str]]) -> dict:
+    """A BreadcrumbList for one trail of (path, name), home first."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": name, "item": origin + path}
+            for position, (path, name) in enumerate(trail, 1)
+        ],
+    }
+
+
+def article(origin: str, meta: dict[str, str], fields: dict[str, str]) -> dict:
+    """The Article for one guide, matching what its head already says.
+
+    No datePublished: nothing in data.js dates a guide, and an invented date is
+    worse than none. Add it here once the content carries real dates.
+    """
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": meta["name"],
+        "description": meta["desc"],
+        "image": origin + meta["og_image"],
+        "url": origin + meta["path"],
+        "mainEntityOfPage": {"@type": "WebPage", "@id": origin + meta["path"]},
+        "inLanguage": "en",
+        "author": {"@type": "Organization", "name": SITE_NAME},
+        "publisher": {"@type": "Organization", "name": SITE_NAME, "url": origin + "/"},
+    }
+    if fields.get("category"):
+        data["articleSection"] = fields["category"]
+    return data
+
+
 ATTR_RE = re.compile(r'(?P<attr>\b(?:href|src)=\")(?P<url>[^\"]*)\"')
 
 DETAIL_ATTR_RE = re.compile(r"^(build|guide)\.html\?(?:b|g)=([A-Za-z0-9_-]+)$")
@@ -343,6 +412,9 @@ def rewrite_page(text: str, page: str, origin: str) -> str:
         desc,
         canonical=page not in DETAIL_PAGES,
     )
+    if page not in SHELL_PAGES:
+        # The fallback shells have no page of their own to describe.
+        block += "\n" + json_ld(breadcrumb(origin, PAGE_TRAILS[PAGE_URLS[page]]))
     if "</head>" not in text:
         raise SystemExit("%s has no </head>" % page)
     text = text.replace("</head>", block + "\n</head>", 1)
@@ -470,7 +542,11 @@ def build_detail_page(shell: str, kind: str, entry_id: str, fields: dict[str, st
         card="summary_large_image",
         og_type="article",
     )
-    text = text.replace("</head>", block + "\n</head>", 1)
+    section = ("/builds", "Builds") if kind == "build" else ("/guides", "Guides")
+    structured = [breadcrumb(origin, [("/", "Home"), section, (meta["path"], meta["name"])])]
+    if kind == "guide":
+        structured.append(article(origin, meta, fields))
+    text = text.replace("</head>", block + "\n" + json_ld(*structured) + "\n</head>", 1)
     text = text.replace(
         '<div id="%s-detail"></div>' % kind,
         static_summary(kind, meta, fields),
@@ -783,6 +859,19 @@ def build_robots(origin: str) -> str:
     return "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % origin
 
 
+JSON_LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+
+def json_ld_scripts(text: str) -> list[dict]:
+    """Every JSON-LD block on one page, parsed."""
+    return [json.loads(m.group(1)) for m in JSON_LD_RE.finditer(text)]
+
+
+def page_path(rel: str) -> str:
+    """The URL Workers serves for one file in the output folder."""
+    return "/" if rel == "index.html" else "/" + rel[: -len(".html")]
+
+
 def local_target(url: str) -> str:
     """Map a root-relative URL from the built site to its file on disk."""
     path = url.split("?")[0].split("#")[0]
@@ -935,6 +1024,74 @@ def check(
             elif heading and heading not in text:
                 problems.append("%s is missing its guide body (no %r)" % (rel, heading))
 
+    # structured data: the trail on every indexable page, the article on guides
+    for file in all_pages:
+        rel = file.relative_to(out).as_posix()
+        text = read(file)
+        if rel == "404.html" or rel in SHELL_PAGES:
+            if JSON_LD_RE.search(text):
+                problems.append("%s is noindex and should not carry structured data" % rel)
+            continue
+        path = page_path(rel)
+        try:
+            blocks = json_ld_scripts(text)
+        except ValueError as exc:
+            problems.append("%s has JSON-LD that does not parse (%s)" % (rel, exc))
+            continue
+        crumbs = [block for block in blocks if block.get("@type") == "BreadcrumbList"]
+        articles = [block for block in blocks if block.get("@type") == "Article"]
+        if len(crumbs) != 1:
+            problems.append("%s should carry one BreadcrumbList, found %d" % (rel, len(crumbs)))
+            continue
+        crumb = crumbs[0]
+        items = crumb.get("itemListElement") or []
+        if crumb.get("@context") != "https://schema.org":
+            problems.append("%s BreadcrumbList has no schema.org context" % rel)
+        if not items:
+            problems.append("%s BreadcrumbList is empty" % rel)
+            continue
+        for position, item in enumerate(items, 1):
+            if item.get("@type") != "ListItem" or item.get("position") != position:
+                problems.append("%s BreadcrumbList item %d is out of order" % (rel, position))
+            if not (item.get("name") or "").strip():
+                problems.append("%s BreadcrumbList item %d has no name" % (rel, position))
+            item_url = item.get("item") or ""
+            if not item_url.startswith(origin + "/"):
+                problems.append("%s BreadcrumbList item %d is off-site (%s)" % (rel, position, item_url))
+                continue
+            target = local_target(item_url[len(origin):])
+            if not (out / target).exists():
+                problems.append("%s BreadcrumbList item %d points at missing %s" % (rel, position, target))
+        if items[0].get("item") != origin + "/":
+            problems.append("%s BreadcrumbList does not start at the home page" % rel)
+        if items[-1].get("item") != origin + path:
+            problems.append(
+                "%s BreadcrumbList ends at %r, not %s%s" % (rel, items[-1].get("item"), origin, path)
+            )
+
+        if rel.startswith("guide/"):
+            entry_id = rel.rsplit("/", 1)[-1][: -len(".html")]
+            guide = guide_fields.get(entry_id, {})
+            expected = {
+                "headline": guide.get("title") or guide.get("name") or entry_id,
+                "description": clamp(guide.get("summary", "")),
+                "image": origin + card_url("guide", entry_id),
+                "url": origin + path,
+            }
+            if len(articles) != 1:
+                problems.append("%s should carry one Article, found %d" % (rel, len(articles)))
+            else:
+                data = articles[0]
+                for key, want in expected.items():
+                    if data.get(key) != want:
+                        problems.append("%s Article %s is %r, not %r" % (rel, key, data.get(key), want))
+                if (data.get("publisher") or {}).get("@type") != "Organization":
+                    problems.append("%s Article has no publisher organization" % rel)
+                if (data.get("mainEntityOfPage") or {}).get("@id") != origin + path:
+                    problems.append("%s Article does not name the page it is on" % rel)
+        elif articles:
+            problems.append("%s carries an Article but is not a guide" % rel)
+
     # a card left behind by a renamed or deleted build or guide
     for file in sorted((out / CARD_DIR).glob("*.jpg")):
         url = "/" + file.relative_to(out).as_posix()
@@ -1028,7 +1185,7 @@ def main() -> int:
         for problem in problems:
             print("  - %s" % problem, file=sys.stderr)
         return 1
-    print("checks:   links, images, ids, canonical, og tags and per-page titles all resolve")
+    print("checks:   links, images, ids, canonical, og tags, structured data and per-page titles all resolve")
     return 0
 
 
