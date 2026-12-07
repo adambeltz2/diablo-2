@@ -8,7 +8,8 @@ local static server. This script produces the folder Cloudflare actually serves:
   * one real page per build and per guide — /build/<id> and /guide/<id> — each
     with its own title, description, canonical and Open Graph tags, plus a
     summary in the HTML itself, so search results and link previews show that
-    build or guide instead of the generic shell
+    build or guide instead of the generic shell; a guide's whole body is in the
+    file too, because it is already finished HTML in data.js
   * a composed 1200x630 share card per build and per guide (assets/img/og/,
     committed; --og-cards redraws them), so a link preview shows a card rather
     than a crop of portrait artwork
@@ -235,6 +236,10 @@ def section_fields(source: str, name: str, next_names: list[str]) -> dict[str, d
         m = re.search(r"^    solo: \{ rating: (\d+)", chunk, re.M)
         if m:
             values["solo"] = m.group(1)
+        # A guide's body is a multi-line template literal of finished HTML.
+        m = re.search(r"^    body: `\n(.*?)^    `$", chunk, re.M | re.S)
+        if m:
+            values["body"] = m.group(1).strip("\n")
         fields[entry_id] = values
     return fields
 
@@ -246,6 +251,12 @@ def head_of(text: str) -> tuple[str, str]:
         html.escape(title.group(1).strip()) if title else SITE_NAME,
         html.escape(desc.group(1).strip()) if desc else "",
     )
+
+
+def first_heading(body: str) -> str:
+    """The first <h2> of a guide body, used to prove the body reached the page."""
+    m = re.search(r"<h2[^>]*>(.*?)</h2>", body or "", re.S)
+    return m.group(1).strip() if m else ""
 
 
 def clamp(text: str, limit: int = 158) -> str:
@@ -417,8 +428,11 @@ def static_summary(kind: str, meta: dict[str, str], fields: dict[str, str]) -> s
         '<p class="lead">%s</p>'
         '<p class="muted mono">%s</p>'
         '<figure class="guide-art"><img src="%s" alt="%s illustration" width="%d" height="%d"></figure>'
-        '<p class="muted">The guide itself is laid out by the browser. <a href="/guides">Every guide</a>, '
-        '<a href="/builds">every build</a>, or <a href="/metrics">the tables behind them</a>.</p>'
+        # The body is finished HTML in data.js, so the whole guide is in the file:
+        # a reader without JavaScript gets the article, not just the summary.
+        "%s"
+        '<p class="muted">Keep reading: <a href="/guides">every guide</a> · '
+        '<a href="/builds">every build</a> · <a href="/metrics">the tables behind them</a>.</p>'
         "</article></div>"
     ) % (
         html.escape(category),
@@ -429,6 +443,7 @@ def static_summary(kind: str, meta: dict[str, str], fields: dict[str, str]) -> s
         html.escape(category),
         width,
         height,
+        fields.get("body", ""),
     )
     return '<div id="guide-detail">' + body + "</div>"
 
@@ -781,7 +796,15 @@ def local_target(url: str) -> str:
     return path + ".html"
 
 
-def check(out: Path, origin: str, builds: list[str], guides: list[str], chronicles: list[str], titles: dict[str, str]) -> list[str]:
+def check(
+    out: Path,
+    origin: str,
+    builds: list[str],
+    guides: list[str],
+    chronicles: list[str],
+    titles: dict[str, str],
+    guide_fields: dict[str, dict[str, str]],
+) -> list[str]:
     problems: list[str] = []
     build_ids, guide_ids, chronicle_ids = set(builds), set(guides), set(chronicles)
 
@@ -903,6 +926,15 @@ def check(out: Path, origin: str, builds: list[str], guides: list[str], chronicl
             problems.append("%s and %s share the title %r" % (seen[expected], rel, expected))
         seen[expected] = rel
 
+        # the guide body itself has to be in the file, not only in data.js
+        if path.startswith("/guide/"):
+            body = guide_fields.get(path.rsplit("/", 1)[-1], {}).get("body", "")
+            heading = first_heading(body)
+            if not body:
+                problems.append("%s has no body in data.js" % rel)
+            elif heading and heading not in text:
+                problems.append("%s is missing its guide body (no %r)" % (rel, heading))
+
     # a card left behind by a renamed or deleted build or guide
     for file in sorted((out / CARD_DIR).glob("*.jpg")):
         url = "/" + file.relative_to(out).as_posix()
@@ -982,7 +1014,7 @@ def main() -> int:
     (out / "robots.txt").write_text(build_robots(origin), encoding="utf-8")
     shutil.copyfile(ROOT / "_headers", out / "_headers")
 
-    problems = check(out, origin, builds, guides, chronicles, titles)
+    problems = check(out, origin, builds, guides, chronicles, titles, guide_fields)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)
     print("output:   %s" % out)

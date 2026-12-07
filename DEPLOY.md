@@ -36,7 +36,9 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
 - Internal links use the extensionless URLs Cloudflare serves.
 - Every build and every guide has its own page (`/build/<id>`, `/guide/<id>`) with its
   own title, description, canonical and Open Graph tags, generated from `data.js` by
-  the build.
+  the build. A guide's whole article is in the HTML — `body` is already finished HTML
+  in `data.js` — so it reads with JavaScript off; the build fails if any guide page is
+  missing its body.
 - Each of those pages shares a composed 1200×630 card of its own
   (`assets/img/og/build-<id>.jpg`, `guide-<id>.jpg`): the illustration on the right,
   the name, summary and gear/power/read-time line on the left, in the site's gold on
@@ -176,11 +178,12 @@ Also confirm:
 
 ## Known gaps (deliberate, documented so nobody hunts for them)
 
-- **Guide bodies are still rendered by `app.js`.** Each guide has its own page, title,
-  description and OG tags, and the page carries the summary in its HTML, but the body
-  text arrives with the JavaScript. Google renders JS, so this ranks; a reader with
-  JavaScript off gets the summary and links. Build pages are the same: the plan renders
-  in the browser, the name, class, summary and overview are in the file.
+- **Build pages still render their plan in the browser.** The name, class, summary and
+  overview are in `/build/<id>`, and guides now carry their full body, but a build's
+  skill point allocation, gear tiers, breakpoints and field notes arrive with `app.js`.
+  A reader with JavaScript off gets the article around it. Fixing it means porting those
+  renderers to the build script, or sharing one template between Python and JS — the
+  guide bodies were free because the HTML already existed.
 - **Share cards are baked images.** They are drawn from `data.js` when a build or guide
   is added, so editing a summary or swapping class art does not change its card until
   someone reruns `python3 tools/deploy-prep.py --origin … --og-cards` and commits the

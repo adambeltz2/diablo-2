@@ -47,9 +47,13 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   committed. `_headers` and `404.html` are part of the output.
 - Every build and guide gets its own page in the output — `/build/<id>`,
   `/guide/<id>` — with its own title, description, canonical, Open Graph tags and
-  a no-JavaScript summary, all generated from `data.js`. `app.js` reads the id
-  from the path and falls back to `?b=` / `?g=` for old links. Adding a build or
-  guide needs no new HTML file; the page exists on the next build. The old
+  a no-JavaScript summary, all generated from `data.js`. A guide's whole article
+  is in the file as well: `body` is already finished HTML, so the build lifts it
+  into the page verbatim. Build pages carry name, class, summary and overview;
+  their skill plan, gear tiers and breakpoints still render in the browser.
+  `app.js` reads the id from the path and falls back to `?b=` / `?g=` for old
+  links. Adding a build or guide needs no new HTML file; the page exists on the
+  next build. The old
   `build.html` / `guide.html` shells stay as fallbacks and are `noindex`.
 - Each of those pages points `og:image` (and `twitter:image`) at its own composed
   1200×630 card — `assets/img/og/build-<id>.jpg` / `guide-<id>.jpg` — with the
@@ -81,6 +85,11 @@ dispatches on that attribute and renders the page body.
   `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
   `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `playstyle[]`,
   `pros[]`, `cons[]`, `tips[]`.
+- A guide's `body` is a backtick template literal of finished HTML, indented six
+  spaces and closed by a line with four spaces and a backtick. The build copies it
+  into `/guide/<id>` unchanged and rewrites its links like any other, so links
+  inside a body are written `build.html?b=<id>` here and become `/build/<id>` in
+  the output. Never put a backtick inside a body.
 - Ids are cross-referenced (`chronicle.build`, `CLASS_STARTERS[…].archetypes[].buildId`,
   `primaryBuild`, guide bodies) and validated at build time. Renaming an id
   means grepping for it.
