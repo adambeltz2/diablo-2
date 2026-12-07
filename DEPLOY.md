@@ -34,6 +34,9 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
   canonical/Open Graph tags are generated per deploy. Workers reads `_headers` from
   the uploaded folder, same syntax as Pages.
 - Internal links use the extensionless URLs Cloudflare serves.
+- Every build and every guide has its own page (`/build/<id>`, `/guide/<id>`) with its
+  own title, description, canonical and Open Graph tags, generated from `data.js` by
+  the build.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 
 ## Inputs the deploy needs
@@ -58,18 +61,20 @@ Expected output:
 ```
 origin:   https://metamoo.solorpgdungeon.com
 output:   .../dist
-pages:    13 html files
+pages:    39 html files
 data:     16 builds, 10 guides, 3 chronicles
-size:     ~1.8 MiB
-checks:   links, images, ids, canonical and og tags all resolve
+detail:   16 build pages, 10 guide pages
+size:     ~2.0 MiB
+checks:   links, images, ids, canonical, og tags and per-page titles all resolve
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
-id, guide id, class path name or canonical is wrong. Treat a non-zero exit as "do not
-deploy" — in CI that failure stops the deploy too.
+id, guide id, class path name, canonical, per-page title or `og:image` is wrong. Treat
+a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
-`dist/` contains only `*.html`, `assets/`, `sitemap.xml`, `robots.txt`, `_headers`
-and `404.html`. Screenshots, tooling and this document are deliberately excluded.
+`dist/` contains only `*.html`, `build/`, `guide/`, `assets/`, `sitemap.xml`,
+`robots.txt`, `_headers` and `404.html`. Screenshots, tooling and this document are
+deliberately excluded.
 
 To see the built folder exactly as Workers will route it:
 
@@ -117,11 +122,14 @@ Run these against the real hostname. Status codes are the point, not the HTML.
 ```bash
 curl -sSI https://metamoo.solorpgdungeon.com/                        # 200
 curl -sSI https://metamoo.solorpgdungeon.com/builds                  # 200
-curl -sSI https://metamoo.solorpgdungeon.com/build?b=summoner        # 200
-curl -sSI https://metamoo.solorpgdungeon.com/build?b=demon-binder    # 200
-curl -sSI https://metamoo.solorpgdungeon.com/guide?g=magic-find      # 200
+curl -sSI https://metamoo.solorpgdungeon.com/build/summoner          # 200, its own page
+curl -sSI https://metamoo.solorpgdungeon.com/build/demon-binder      # 200, its own page
+curl -sSI https://metamoo.solorpgdungeon.com/guide/magic-find        # 200, its own page
+curl -sSI https://metamoo.solorpgdungeon.com/build/summoner/         # 307 to /build/summoner
+curl -sSI https://metamoo.solorpgdungeon.com/build?b=summoner        # 200, old link still works
 curl -sSI https://metamoo.solorpgdungeon.com/start                   # 200
 curl -sSI https://metamoo.solorpgdungeon.com/nope                    # 404, styled 404 page
+curl -sS  https://metamoo.solorpgdungeon.com/build/summoner | grep -i '<title>'   # names the build
 curl -sS  https://metamoo.solorpgdungeon.com/sitemap.xml | head -5
 curl -sS  https://metamoo.solorpgdungeon.com/robots.txt
 curl -sSI https://metamoo.solorpgdungeon.com/assets/css/styles.css | grep -i cache
@@ -138,7 +146,7 @@ Also confirm:
   must-revalidate` — one value, not a merged list. If the headers are missing,
   `_headers` did not reach the assets directory; if `cache-control` appears twice, a
   second rule is matching and needs to be folded into the single `/*` block.
-- Open the home page, one build (`/build?b=summoner`), the class path `/start`, the
+- Open the home page, one build (`/build/summoner`), the class path `/start`, the
   planner and the skill tree in a browser: art loads, the nav marks the current page,
   the skill tree and planner keep state after a reload, and a bad URL lands on the
   404 page.
@@ -154,18 +162,22 @@ Also confirm:
   `https://metamoo.solorpgdungeon.com/sitemap.xml`. If the existing property is a URL
   prefix instead, add a new **URL prefix** property for
   `https://metamoo.solorpgdungeon.com/` and submit the sitemap in that one.
-- Paste a build URL into Discord or a share-preview tool once. It should show the
-  Meta Moo card and the hero image.
+- Paste a build URL (`https://metamoo.solorpgdungeon.com/build/summoner`) into Discord
+  or a share-preview tool once. It should show that build's name, summary and class
+  illustration — not the generic Meta Moo card.
 
 ## Known gaps (deliberate, documented so nobody hunts for them)
 
-- **Build and guide links unfurl as the generic site card.** Those pages are rendered
-  by `app.js` from the query string, so there is no per-page HTML for a crawler or an
-  unfurler to read. Prerendering each build and guide into its own file — and giving it
-  its own OG image — is the next planned step, and it is what will make those pages
-  rank individually. Until then the sitemap lists them and Google renders the JS.
-- **URLs are query strings** (`/build?b=summoner`) rather than paths
-  (`/build/summoner`). Changing that belongs with the prerender step, not before it.
+- **Guide bodies are still rendered by `app.js`.** Each guide has its own page, title,
+  description and OG tags, and the page carries the summary in its HTML, but the body
+  text arrives with the JavaScript. Google renders JS, so this ranks; a reader with
+  JavaScript off gets the summary and links. Build pages are the same: the plan renders
+  in the browser, the name, class, summary and overview are in the file.
+- **Per-page OG images are still the shared illustrations.** Cards use the class
+  illustration for builds and the category banner for guides, which is accurate but not
+  a composed 1200×630 card per build. That is the next step if the shares matter.
+- **Chronicles keep the query-string URL** (`/chronicle?id=last-light`) and have no
+  page of their own yet. Same treatment as builds and guides when someone asks.
 - **No analytics.** Add a privacy-friendly counter after launch if you want to know
   whether people use the planner or the tables.
 - **No CSP.** The site uses inline `style` attributes for class accents and Google

@@ -82,6 +82,18 @@
     return last === "" ? "index" : last;
   }
 
+  /* A build or guide id: /build/<id> (the prerendered page) or ?b=<id> (old links). */
+  function detailId(param, prefix) {
+    const fromQuery = new URLSearchParams(location.search).get(param);
+    if (fromQuery) return fromQuery;
+    const parts = String(location.pathname || "")
+      .split("/")
+      .filter(Boolean)
+      .map((part) => part.replace(/\.html$/, ""));
+    const at = parts.indexOf(prefix);
+    return at !== -1 && parts[at + 1] ? parts[at + 1] : "";
+  }
+
   function initNav() {
     const toggle = $(".nav-toggle");
     const nav = $("#site-nav");
@@ -276,7 +288,7 @@
     const root = $("#build-detail");
     if (!root) return;
 
-    const id = new URLSearchParams(location.search).get("b");
+    const id = detailId("b", "build");
     const b = BUILDS.find((x) => x.id === id);
 
     if (!b) {
@@ -408,7 +420,7 @@
   function renderGuideDetail() {
     const root = $("#guide-detail");
     if (!root) return;
-    const id = new URLSearchParams(location.search).get("g");
+    const id = detailId("g", "guide");
     const g = GUIDES.find((x) => x.id === id);
 
     if (!g) {

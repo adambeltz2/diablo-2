@@ -21,7 +21,9 @@ python3 -m http.server 3000 --bind 0.0.0.0
 
 Serve from the repo root. The source tree links `.html` files on purpose; Workers
 serves extensionless URLs (`auto-trailing-slash`) and redirects `.html` to them,
-so the links are rewritten during the deploy build, not in the source.
+so the links are rewritten during the deploy build, not in the source. Build and
+guide links keep their `build.html?b=<id>` / `guide.html?g=<id>` form here and
+become `/build/<id>` / `/guide/<id>` in the output.
 
 ## Build the deploy folder
 
@@ -42,6 +44,12 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
   committed. `_headers` and `404.html` are part of the output.
+- Every build and guide gets its own page in the output — `/build/<id>`,
+  `/guide/<id>` — with its own title, description, canonical, Open Graph tags and
+  a no-JavaScript summary, all generated from `data.js`. `app.js` reads the id
+  from the path and falls back to `?b=` / `?g=` for old links. Adding a build or
+  guide needs no new HTML file; the page exists on the next build. The old
+  `build.html` / `guide.html` shells stay as fallbacks and are `noindex`.
 
 ## Content lives in `assets/js/data.js`
 
