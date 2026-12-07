@@ -43,7 +43,7 @@ Expected output:
 origin:   https://metamoo.solorpgdungeon.com
 output:   .../dist
 pages:    13 html files
-data:     14 builds, 10 guides, 3 chronicles
+data:     16 builds, 10 guides, 3 chronicles
 size:     ~1.8 MiB
 checks:   links, images, ids, canonical and og tags all resolve
 ```

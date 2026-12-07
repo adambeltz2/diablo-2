@@ -59,7 +59,7 @@ dispatches on that attribute and renders the page body.
   `CLASS_ORDER`, alphabetical, each with `archetypes` (3), `focus` (6),
   `levels` (6 bands: take / skip / why), `opening` (10 points), `gear` (8
   slots), `avoid` (4). `primaryBuild: ""` is valid and hides the build button —
-  use it when a class has no build page yet (the Warlock).
+  use it when that path has no finished build page.
 - Reference data: `FCR_TABLES`, `FHR_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
   `RUNE_FARMING`, `SUNDERS`, `AREAS`. The skill tree and planner read
   `SKILL_TREES`, `SKILL_SLOTS` and `CLASS_STATS`.

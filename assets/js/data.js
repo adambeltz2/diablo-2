@@ -919,6 +919,155 @@ const BUILDS = [
     pros: ["The best Uber killer in the game", "Needs very little to function", "Always hits"],
     cons: ["Slow at farming", "Short range", "Useless without Crushing Blow"],
     tips: ["Black in a club is the cheapest 40% Crushing Blow in the game.", "A Life Tap wand on swap is a cheap alternative to Dracul's."]
+  },
+  {
+    id: "demon-binder",
+    name: "Demon Binder Warlock",
+    class: "Warlock",
+    archetype: "Summoner",
+    damage: ["Physical"],
+    power: 4,
+    gearNeed: 2,
+    onlineBy: 24,
+    solo: { rating: 4, note: "Three summons by level 18 and no weapon needed; the cheapest way to play the class solo." },
+    summary:
+      "A goatman, a tainted and a defiler do the fighting while you mark the pack and pay the upkeep out of your own life.",
+    overview:
+      "The demon tree is a ladder, not a menu: goatman at 1, tainted at 12, defiler at 18, and Bind Demon at 30 turns the toughest monster in the room into the fourth. Demonic Mastery and Blood Oath multiply everything you have standing, Death Mark makes a target worth hitting, and Blood Boil and Engorge turn a marked kill into sustain. Nothing in the tree scales off your weapon, which is why this is the Warlock build to take into a fresh ladder.",
+    skills: [
+      { name: "Summon Goatman", pts: "20", note: "Your first summon and your main damage — every point is another body's worth of damage." },
+      { name: "Demonic Mastery", pts: "20", note: "The multiplier on every summon. Take it before a second goatman, every time." },
+      { name: "Death Mark", pts: "20", note: "Marks what the demons should be hitting; Blood Boil and Engorge both pay off on a marked target." },
+      { name: "Blood Oath", pts: "20", note: "The second multiplier, paid for out of your life. Watch the red globe." },
+      { name: "Summon Tainted", pts: "10", note: "The second body at 12; ten points is enough once the masteries are up." },
+      { name: "Blood Boil", pts: "5", note: "The first damage spike you control — spend it on marked targets, not trash." },
+      { name: "Summon Defiler", pts: "1", note: "Completes the three-summon core and is the door to Bind Demon." },
+      { name: "Engorge", pts: "1", note: "Sustain in a doorway, where the pack has to come to you." },
+      { name: "Bind Demon", pts: "1", note: "The payoff: charm the toughest monster in the room and let it tank for the three you already have." },
+      { name: "Consume", pts: "1", note: "Pays back the life you spent keeping the others alive." }
+    ],
+    gear: {
+      starter: [
+        "Any weapon with +skills — the demons do the damage, not the weapon",
+        "Ancient's Pledge (Ral Ort Tal) in any shield",
+        "Lore (Ort Sol) in a 2-socket helm",
+        "Stealth (Tal Eth) for movement and cast rate",
+        "Act 2 Nightmare Defensive mercenary with Insight (Ral Tir Tal Sol)"
+      ],
+      mid: [
+        "Spirit (Tal Thul Ort Amn) sword, and a Spirit shield if your gear reaches a Monarch",
+        "Smoke (Nef Lum) once Hell resistances start hurting",
+        "A +skills amulet and resistance rings",
+        "Treachery (Shael Thul Lem) on the mercenary"
+      ],
+      endgame: [
+        "Heart of the Oak (Ko Vex Pul Thul)",
+        "Spirit Monarch with 35% FCR",
+        "Harlequin Crest, Arachnid Mesh, Mara's Kaleidoscope",
+        "Two Stone of Jordan",
+        "Call to Arms (Amn Ral Mal Ist Ohm) on swap",
+        "Black Cleft or Rotting Fissure sunder if you move points into chaos",
+        "Any +skills grand charms you find"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength and Dexterity for your gear, everything else into Vitality.",
+      note: "Energy is a trap: the summon tree is cheap to cast, and Blood Oath's cost is paid in life, not mana."
+    },
+    breakpoints: [
+      { label: "FCR", value: "No Warlock table on the metrics page yet — stack it for faster re-summons and marks" },
+      { label: "FHR", value: "86% is the caster target; Spirit covers most of it" },
+      { label: "Resistances", value: "75% all in Hell, overstacked for Conviction" },
+      { label: "Skill budget", value: "99 of 110 points — the rest into Blood Boil" }
+    ],
+    playstyle: [
+      "Summon all three before you leave town and re-summon after every death; the pack is the build.",
+      "Mark the pack first, then let the demons work — an unmarked fight is half your damage.",
+      "Stand behind the goats, not in front: you have a Barbarian's life and none of his mitigation.",
+      "Bind Demon on the monster you least want to fight, then pull the rest into it.",
+      "Keep an eye on the red globe while Blood Oath is up; Consume is the refund."
+    ],
+    pros: [
+      "No weapon needed, so the cheapest Warlock start",
+      "Three bodies means you are rarely the one taking hits",
+      "Self-contained tree: no points outside it are required"
+    ],
+    cons: ["Damage is spread across pets, so it ramps slowly", "Upkeep is paid in life", "No published breakpoint tables for the class yet"],
+    tips: [
+      "Bind Demon is a charm, not a kill: pick the monster you would least like to fight.",
+      "There is no settled Warlock meta yet — this is the shape that works with no gear, and the one to experiment from."
+    ]
+  },
+  {
+    id: "eldritch-blade",
+    name: "Eldritch Blade Warlock",
+    class: "Warlock",
+    archetype: "Melee caster",
+    damage: ["Physical", "Magic"],
+    power: 4,
+    gearNeed: 3,
+    onlineBy: 30,
+    solo: { rating: 3, note: "Wants a real weapon and the ward kept up; the harder of the two Warlock builds to run solo." },
+    summary:
+      "Cleave and Echoing Strike in melee, Psychic Ward to survive the gap, and Blade Warp to leave when the ward is not enough.",
+    overview:
+      "The Eldritch tree is the Warlock's melee tree: Cleave at 6, Echoing Strike at 12, Psychic Ward at 18 and Eldritch Blast at 24, with Mirrored Blades at 30 as the payoff. It plays like a melee character with a caster's life pool — the ward is your armour and Blade Warp is your escape, and both belong in the rotation rather than on the utility bar. It wants a fast weapon, and it is the Warlock build that scales with gear.",
+    skills: [
+      { name: "Cleave", pts: "20", note: "Your filler and your area — everything in front of you." },
+      { name: "Echoing Strike", pts: "20", note: "Single target. The echo is why you do not need a second attack skill." },
+      { name: "Psychic Ward", pts: "20", note: "Your armour. Refresh it before a pack, not after." },
+      { name: "Eldritch Blast", pts: "20", note: "The ranged answer for anything you do not want to walk into." },
+      { name: "Mirrored Blades", pts: "20", note: "The level-30 payoff: both blades hit." },
+      { name: "Blade Warp", pts: "1", note: "The escape. One point is a reposition; twenty is a crutch." },
+      { name: "Hex: Bane", pts: "1", note: "Opens the hex line and softens a pack before you commit." },
+      { name: "Hex: Siphon", pts: "1", note: "Sustain between potions." }
+    ],
+    gear: {
+      starter: [
+        "The fastest one-hander you can equip — base speed before damage",
+        "Ancient's Pledge (Ral Ort Tal) in any shield",
+        "Lore (Ort Sol) in a 2-socket helm",
+        "Stealth (Tal Eth) for movement",
+        "Any ring with life leech and resistances"
+      ],
+      mid: [
+        "Spirit (Tal Thul Ort Amn) sword for the +skills, or an elite fast base",
+        "Smoke (Nef Lum) or Treachery (Shael Thul Lem)",
+        "Raven Frost and Gore Rider",
+        "Laying of Hands or Bloodfist"
+      ],
+      endgame: [
+        "Grief (Eth Tir Lo Mal Ral) in a Phase Blade if your class can hold a sword, otherwise the fastest elite one-hander you find",
+        "Fortitude (El Sol Dol Lo)",
+        "Chains of Honor (Dol Um Ber Ist)",
+        "Andariel's Visage or Harlequin Crest",
+        "Dracul's Grasp, Gore Rider, Highlord's Wrath",
+        "Call to Arms (Amn Ral Mal Ist Ohm) on swap",
+        "Bone Break sunder for physical immunes"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength and Dexterity for the weapon and shield, rest Vitality.",
+      note: "The ward scales with points, not attributes. Every point in Energy is a point of life you will spend in melee."
+    },
+    breakpoints: [
+      { label: "Attack speed", value: "Weapon base first — off-weapon IAS is a bonus, not the breakpoint" },
+      { label: "FCR", value: "Only for re-warding and hexes; no Warlock table published yet" },
+      { label: "FHR", value: "86% keeps you out of stun-lock inside a pack" },
+      { label: "Block", value: "75% if you run a shield" }
+    ],
+    playstyle: [
+      "Ward first, then Cleave — the ward is the only armour the class has.",
+      "Echoing Strike on the target in front of you, Cleave when they surround you.",
+      "Blade Warp out of the middle of a pack, never into it: it is a reset, not an engage.",
+      "Hex the pack before you commit; a softened pack is a shorter fight."
+    ],
+    pros: ["Real single-target damage", "Scales with a good weapon", "Blade Warp is an escape most melee builds do not get"],
+    cons: ["Fragile with the ward down", "Wants a weapon the demon build does not", "Melee without published breakpoint tables for the class"],
+    tips: [
+      "Refresh Psychic Ward between packs; it is cheap, and it is the difference between a fight and a corpse run.",
+      "If you cannot keep the ward up, the Demon Binder is the better solo character."
+    ]
   }
 ];
 
@@ -3343,14 +3492,14 @@ const CLASS_STARTERS = {
         tagline: "Three demons and a contract.",
         fit: "First character · no gear · no weapon",
         body: "Summon Goatman at level 1, a tainted at 12, a defiler at 18, and Bind Demon at 30 turns the best monster in the room into the fourth. Demonic Mastery and Blood Oath are the multipliers, Death Mark and Blood Boil are where the damage starts. Nothing in the tree asks for a good weapon.",
-        buildId: ""
+        buildId: "demon-binder"
       },
       {
         name: "The Eldritch blade",
         tagline: "Two blades and a hex.",
         fit: "Second character · wants to be in melee",
         body: "Cleave and Echoing Strike with Psychic Ward to survive the gap, Blade Warp to leave when the ward is not enough, and Mirrored Blades at 30. It is a melee character with a caster's life pool: the ward and the warp are the build, not the utility.",
-        buildId: ""
+        buildId: "eldritch-blade"
       },
       {
         name: "The Chaos caster",
@@ -3500,8 +3649,8 @@ const CLASS_STARTERS = {
         why: "Blood Oath and Consume are paid out of your globe. The most common dead Warlock is one who spent his own life to keep pets alive that were about to be resummoned anyway."
       }
     ],
-    closing: "There is no finished Warlock build page yet — the class is newer than the rest of this site — so the skill tree builder is where this plan continues: thirty skills, their real levels, and the prerequisites the table above walks through.",
-    primaryBuild: ""
+    closing: "Take the Demon Binder first — he clears Hell without a weapon and he is the character that finds the gear the blade build wants. Both finished spreads are on their build pages, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    primaryBuild: "demon-binder"
   }
 
 };
