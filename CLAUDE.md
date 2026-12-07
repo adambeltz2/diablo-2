@@ -8,7 +8,9 @@ Static site — plain HTML, one stylesheet, three scripts. No build step, no
 dependencies, no package manager. Edit a file and reload.
 
 Repo: `github.com/adambeltz2/diablo-2`, branch `main`. Deploy target: Cloudflare
-Pages on a subdomain of solorpgdungeon.com. `DEPLOY.md` is the full runbook.
+Workers static assets on `metamoo.solorpgdungeon.com`, configured by
+`wrangler.jsonc` and deployed automatically by Workers Builds on every push to
+`main`. `DEPLOY.md` is the full runbook.
 
 ## Preview locally
 
@@ -17,9 +19,9 @@ python3 -m http.server 3000 --bind 0.0.0.0
 # http://localhost:3000/
 ```
 
-Serve from the repo root. The source tree links `.html` files on purpose; Pages
-serves extensionless URLs and redirects `.html` to them, so the links are
-rewritten during the deploy build, not in the source.
+Serve from the repo root. The source tree links `.html` files on purpose; Workers
+serves extensionless URLs (`auto-trailing-slash`) and redirects `.html` to them,
+so the links are rewritten during the deploy build, not in the source.
 
 ## Build the deploy folder
 
@@ -36,8 +38,10 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
 - The script exits non-zero if a link, image, build/guide/chronicle id, class
   path name, canonical or `og:image` fails to resolve. Fix the source and
   rebuild; never hand-edit `dist/`.
-- Deploy by uploading `dist/` as-is: static output, no build command, no
-  framework. `_headers` and `404.html` are part of the output.
+- `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
+  script: `npx wrangler deploy`. Workers Builds runs the build command above and
+  then that deploy command on every push to `main`, so `dist/` is never
+  committed. `_headers` and `404.html` are part of the output.
 
 ## Content lives in `assets/js/data.js`
 

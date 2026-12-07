@@ -1,0 +1,15 @@
+{
+  // Meta Moo is pure static output: Workers serves the built folder and no
+  // Worker script runs. `name` must match the Worker created in the dashboard.
+  "name": "metamoo",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    // tools/deploy-prep.py writes this folder; it is never committed.
+    "directory": "./dist",
+    // /builds serves builds.html, and /builds.html redirects to /builds — the
+    // same clean URLs the deploy script rewrites links and canonicals to.
+    "html_handling": "auto-trailing-slash",
+    // Serve dist/404.html with a real 404 status for anything unmatched.
+    "not_found_handling": "404-page"
+  }
+}

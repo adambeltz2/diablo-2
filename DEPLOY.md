@@ -1,9 +1,9 @@
 # Deploying Meta Moo to Cloudflare
 
 Meta Moo is a static site: plain HTML, CSS and JavaScript with no build step and no
-dependencies. This document is the handoff for putting it on
-`<subdomain>.solorpgdungeon.com` through Cloudflare. The repository is the source of
-truth; `dist/` is generated and disposable.
+dependencies. Cloudflare serves the generated folder as **Workers static assets**, and
+**Workers Builds** runs the build and deploy on every push to `main`. The repository is
+the source of truth; `dist/` is generated, disposable and never committed.
 
 ## Why a subdomain and not a folder
 
@@ -12,26 +12,42 @@ would be inside that scope and inherit it. A separate hostname is a separate ori
 its own service worker scope, its own storage, its own analytics and DNS record. Keep
 the two sites linked but independent — no shared assets, cookies or scripts.
 
+## How the deploy works
+
+`wrangler.jsonc` at the repo root describes the whole deployment:
+
+- no `main` — there is no Worker script, Cloudflare only serves files;
+- `assets.directory: "./dist"` — the folder `tools/deploy-prep.py` writes;
+- `html_handling: "auto-trailing-slash"` — `/builds` serves `builds.html`, and
+  `/builds.html` is redirected to `/builds`;
+- `not_found_handling: "404-page"` — unmatched URLs get `dist/404.html` with a real
+  404 status.
+
+On every push to `main`, Workers Builds runs the build command and then the deploy
+command (`npx wrangler deploy`). There is nothing to upload by hand.
+
 ## What is already done
 
-- All pages, assets and data are committed on this branch.
+- All pages, assets and data are committed, and `wrangler.jsonc` is committed.
 - `tools/deploy-prep.py` builds the upload folder and checks it.
 - `_headers` (security + cache rules), `404.html`, `robots.txt`, `sitemap.xml` and
-  canonical/Open Graph tags are generated per deploy.
-- Internal links use the extensionless URLs Cloudflare serves. (Pages answers
-  `/builds.html` with a `308` to `/builds`, so the site never links the `.html` form.)
+  canonical/Open Graph tags are generated per deploy. Workers reads `_headers` from
+  the uploaded folder, same syntax as Pages.
+- Internal links use the extensionless URLs Cloudflare serves.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 
 ## Inputs the deploy needs
 
 1. The **exact hostname**, e.g. `metamoo.solorpgdungeon.com`. It goes into every
    canonical URL, the Open Graph tags, `robots.txt` and `sitemap.xml`, so it must be
-   final before the build runs. No `www`, no trailing slash, HTTPS only.
+   final before the build runs. No `www`, no trailing slash, HTTPS only. It lives in
+   the Workers Builds **build command**, not in the repository.
 2. Access to the Cloudflare account that holds the `solorpgdungeon.com` zone.
-3. Python 3.8+ locally (standard library only). Node is only needed if you deploy
-   with Wrangler instead of the dashboard.
+3. Python 3.8+ (standard library only). The Workers Builds image ships Python 3.14,
+   so the build command works in CI as-is. Node is only needed for manual Wrangler
+   commands on your own machine.
 
-## 1. Build the upload folder
+## 1. Check the build locally
 
 ```bash
 python3 tools/deploy-prep.py --origin https://metamoo.solorpgdungeon.com
@@ -49,52 +65,63 @@ checks:   links, images, ids, canonical and og tags all resolve
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
-id, guide id or canonical is wrong. Treat a non-zero exit as "do not deploy".
+id, guide id, class path name or canonical is wrong. Treat a non-zero exit as "do not
+deploy" — in CI that failure stops the deploy too.
 
 `dist/` contains only `*.html`, `assets/`, `sitemap.xml`, `robots.txt`, `_headers`
 and `404.html`. Screenshots, tooling and this document are deliberately excluded.
 
-## 2. Create the Pages project and upload
-
-Either route works; both deploy the same folder.
-
-**Dashboard (direct upload):** Cloudflare dashboard → Workers & Pages → Create →
-Pages → Upload assets → project name `meta-moo` → drag `dist/` in.
-
-**Wrangler:**
+To see the built folder exactly as Workers will route it:
 
 ```bash
-npx wrangler pages deploy dist --project-name meta-moo
+npx wrangler dev
 ```
 
-The first deploy gives a `<hash>.meta-moo.pages.dev` URL. Check the site there before
-attaching the domain.
+## 2. Connect the repository (Workers Builds)
+
+Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** →
+`adambeltz2/diablo-2`, then:
+
+| Setting | Value |
+| --- | --- |
+| Name | `metamoo` — must match `name` in `wrangler.jsonc`, or the deploy fails |
+| Build command | `python3 tools/deploy-prep.py --origin https://metamoo.solorpgdungeon.com` |
+| Deploy command | `npx wrangler deploy` |
+| Production branch | `main` |
+
+Save and Deploy. The first build gives a `metamoo.<account>.workers.dev` address —
+check the site there before attaching the domain. Every later push to `main`
+redeploys; pushes to other branches produce preview versions.
+
+If the hostname ever changes, change it in the build command **and** rebuild: the
+canonical tags, sitemap and robots file are stamped at build time.
 
 ## 3. Attach the subdomain
 
-Pages project → **Custom domains** → *Set up a custom domain* →
-`metamoo.solorpgdungeon.com`.
+The `metamoo` Worker → **Settings** → **Domains & Routes** → **Add** →
+**Custom domain** → `metamoo.solorpgdungeon.com`.
 
-- If `solorpgdungeon.com` is a zone in the same Cloudflare account, Pages offers to
-  create the CNAME automatically. Accept it; keep it **proxied** (orange cloud).
-- If DNS is hosted elsewhere, create `CNAME metamoo → meta-moo.pages.dev` at that
-  provider, then add the custom domain in Pages.
-- Wait for the certificate to show **Active** (usually minutes). HTTPS is enforced by
-  Pages; no separate redirect rule is needed.
-
-Do not point the subdomain at the parent site's host or add a Worker/Pages Function.
-The site is static and needs neither.
+- `solorpgdungeon.com` must be a zone in the same Cloudflare account. Cloudflare
+  creates the DNS record and the certificate itself; wait for the domain to show
+  **Active** (usually minutes).
+- If DNS for the parent domain is hosted elsewhere, create `CNAME metamoo →
+  metamoo.<account>.workers.dev` at that provider (proxied), then add the custom
+  domain in Cloudflare.
+- Do not point the subdomain at the parent site's host, and do not add a Worker script.
+  The site is static and needs neither.
 
 ## 4. Verify the live site
 
 Run these against the real hostname. Status codes are the point, not the HTML.
 
 ```bash
-curl -sSI https://metamoo.solorpgdungeon.com/            # 200
-curl -sSI https://metamoo.solorpgdungeon.com/builds      # 200
-curl -sSI https://metamoo.solorpgdungeon.com/build?b=summoner   # 200
-curl -sSI https://metamoo.solorpgdungeon.com/guide?g=magic-find # 200
-curl -sSI https://metamoo.solorpgdungeon.com/nope        # 404, styled 404 page
+curl -sSI https://metamoo.solorpgdungeon.com/                        # 200
+curl -sSI https://metamoo.solorpgdungeon.com/builds                  # 200
+curl -sSI https://metamoo.solorpgdungeon.com/build?b=summoner        # 200
+curl -sSI https://metamoo.solorpgdungeon.com/build?b=demon-binder    # 200
+curl -sSI https://metamoo.solorpgdungeon.com/guide?g=magic-find      # 200
+curl -sSI https://metamoo.solorpgdungeon.com/start                   # 200
+curl -sSI https://metamoo.solorpgdungeon.com/nope                    # 404, styled 404 page
 curl -sS  https://metamoo.solorpgdungeon.com/sitemap.xml | head -5
 curl -sS  https://metamoo.solorpgdungeon.com/robots.txt
 curl -sSI https://metamoo.solorpgdungeon.com/assets/css/styles.css | grep -i cache
@@ -102,23 +129,31 @@ curl -sSI https://metamoo.solorpgdungeon.com/assets/css/styles.css | grep -i cac
 
 Also confirm:
 
-- `curl -sSI https://metamoo.solorpgdungeon.com/builds.html` returns **308** to
-  `/builds`. That is Pages' own normalisation and is expected, not a bug.
+- `curl -sSI https://metamoo.solorpgdungeon.com/builds.html` returns **307** to
+  `/builds`. That is Workers' own HTML normalisation and is expected, not a bug.
 - `curl -sS https://metamoo.solorpgdungeon.com/ | grep canonical` shows the exact
   hostname used in the build.
-- The response headers include `x-content-type-options: nosniff` and
-  `referrer-policy`, and HTML is `cache-control: public, max-age=0, must-revalidate`.
-- Open the home page, one build (`/build?b=summoner`), one guide, the planner and the
-  skill tree in a browser: art loads, the nav marks the current page, the skill tree
-  and planner keep state after a reload, and a bad URL lands on the 404 page.
+- Response headers include `x-content-type-options: nosniff` and `referrer-policy`,
+  and every HTML and asset response is `cache-control: public, max-age=0,
+  must-revalidate` — one value, not a merged list. If the headers are missing,
+  `_headers` did not reach the assets directory; if `cache-control` appears twice, a
+  second rule is matching and needs to be folded into the single `/*` block.
+- Open the home page, one build (`/build?b=summoner`), the class path `/start`, the
+  planner and the skill tree in a browser: art loads, the nav marks the current page,
+  the skill tree and planner keep state after a reload, and a bad URL lands on the
+  404 page.
 - In the browser console there are no 404s for `assets/…`.
 
 ## 5. After launch
 
 - Link the two sites: a "Meta Moo" link in the parent site's navigation or footer, and
   a "solorpgdungeon.com" link in Meta Moo's footer. One link each way, nothing shared.
-- Add `https://metamoo.solorpgdungeon.com/sitemap.xml` in Google Search Console (and
-  Bing) if the parent site already has those properties set up.
+- Tell Google. With no inbound links, the sitemap is how it gets discovered: in Search
+  Console, a **Domain** property for `solorpgdungeon.com` already includes subdomains —
+  open **Sitemaps** there and submit
+  `https://metamoo.solorpgdungeon.com/sitemap.xml`. If the existing property is a URL
+  prefix instead, add a new **URL prefix** property for
+  `https://metamoo.solorpgdungeon.com/` and submit the sitemap in that one.
 - Paste a build URL into Discord or a share-preview tool once. It should show the
   Meta Moo card and the hero image.
 
@@ -139,14 +174,21 @@ Also confirm:
 
 ## Rollback
 
-Pages keeps every deployment: project → **Deployments** → pick the previous one →
-*Rollback*. The domain and certificates are untouched. To take the subdomain offline
-without deleting anything, remove the custom domain (or pause the project) — the
-`solorpgdungeon.com` zone and the parent site are unaffected either way.
+The Worker → **Deployments** (or **Version History**) → pick the previous version →
+roll back. The domain, DNS record and certificate are untouched. From a terminal:
 
-## Local preview of the exact upload folder
+```bash
+npx wrangler rollback
+```
 
-`dist/` is written for Pages' routing (`/builds` served from `builds.html`, custom
-404), so a plain `python3 -m http.server` inside it will 404 on the extensionless
-links. Preview the source tree instead (`python3 -m http.server 3000` from the
-repository root); it is identical except that links keep their `.html` form.
+To take the subdomain offline without deleting anything, remove the custom domain —
+the `solorpgdungeon.com` zone and the parent site are unaffected. Deleting the Worker
+removes the site and its domain; the repository is unaffected either way.
+
+## Local preview
+
+- **Source tree**: `python3 -m http.server 3000` from the repository root. This is the
+  working copy; links keep their `.html` form, so it is not a routing test.
+- **Built folder**: build `dist/`, then `npx wrangler dev`. This serves exactly what
+  Cloudflare will serve — extensionless URLs, the 307 from `.html`, the custom 404 and
+  the `_headers` rules — without a Cloudflare account.

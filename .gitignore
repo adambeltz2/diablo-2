@@ -7,3 +7,6 @@ screenshots/
 # python/tooling noise
 __pycache__/
 .DS_Store
+
+# wrangler dev cache
+.wrangler/
