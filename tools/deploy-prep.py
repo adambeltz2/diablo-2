@@ -1071,12 +1071,14 @@ def check(
 
         if rel.startswith("guide/"):
             entry_id = rel.rsplit("/", 1)[-1][: -len(".html")]
-            guide = guide_fields.get(entry_id, {})
+            # Compare against what the page was built from, not a fresh guess:
+            # one rule for the headline, summary and card, in one place.
+            page_meta = detail_meta("guide", entry_id, guide_fields.get(entry_id, {}))
             expected = {
-                "headline": guide.get("title") or guide.get("name") or entry_id,
-                "description": clamp(guide.get("summary", "")),
-                "image": origin + card_url("guide", entry_id),
-                "url": origin + path,
+                "headline": page_meta["name"],
+                "description": page_meta["desc"],
+                "image": origin + page_meta["og_image"],
+                "url": origin + page_meta["path"],
             }
             if len(articles) != 1:
                 problems.append("%s should carry one Article, found %d" % (rel, len(articles)))
