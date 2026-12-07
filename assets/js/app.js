@@ -287,6 +287,8 @@
   function renderBuildDetail() {
     const root = $("#build-detail");
     if (!root) return;
+    /* The build script wrote the whole page; only the old ?b= shell needs us. */
+    if (root.hasAttribute("data-static")) return;
 
     const id = detailId("b", "build");
     const b = BUILDS.find((x) => x.id === id);
@@ -420,6 +422,7 @@
   function renderGuideDetail() {
     const root = $("#guide-detail");
     if (!root) return;
+    if (root.hasAttribute("data-static")) return;
     const id = detailId("g", "guide");
     const g = GUIDES.find((x) => x.id === id);
 
@@ -452,8 +455,9 @@
   function renderChronicleDetail() {
     const root = $("#chronicle-detail");
     if (!root) return;
+    if (root.hasAttribute("data-static")) return;
 
-    const id = new URLSearchParams(location.search).get("id");
+    const id = detailId("id", "chronicle");
     const c = CHRONICLES.find((x) => x.id === id);
 
     if (!c) {

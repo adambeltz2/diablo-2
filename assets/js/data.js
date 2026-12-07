@@ -6,6 +6,7 @@
 const BUILDS = [
   {
     id: "hammerdin",
+    updated: "2026-12-06",
     name: "Hammerdin",
     class: "Paladin",
     archetype: "Magic caster",
@@ -76,6 +77,7 @@ const BUILDS = [
   },
   {
     id: "blizzard",
+    updated: "2026-12-06",
     name: "Blizzard Sorceress",
     class: "Sorceress",
     archetype: "Cold caster",
@@ -142,6 +144,7 @@ const BUILDS = [
   },
   {
     id: "nova",
+    updated: "2026-12-06",
     name: "Nova Sorceress",
     class: "Sorceress",
     archetype: "Lightning brawler",
@@ -208,6 +211,7 @@ const BUILDS = [
   },
   {
     id: "summoner",
+    updated: "2026-12-06",
     name: "Summoner Necromancer",
     class: "Necromancer",
     archetype: "Army commander",
@@ -273,6 +277,7 @@ const BUILDS = [
   },
   {
     id: "poison-nova",
+    updated: "2026-12-06",
     name: "Poison Nova Necromancer",
     class: "Necromancer",
     archetype: "Poison caster",
@@ -336,6 +341,7 @@ const BUILDS = [
   },
   {
     id: "whirlwind",
+    updated: "2026-12-06",
     name: "Whirlwind Barbarian",
     class: "Barbarian",
     archetype: "Melee blender",
@@ -401,6 +407,7 @@ const BUILDS = [
   },
   {
     id: "trav-barb",
+    updated: "2026-12-06",
     name: "Travincal Gold Barb",
     class: "Barbarian",
     archetype: "Target farmer",
@@ -465,6 +472,7 @@ const BUILDS = [
   },
   {
     id: "javazon",
+    updated: "2026-12-06",
     name: "Lightning Javazon",
     class: "Amazon",
     archetype: "Lightning ranged",
@@ -532,6 +540,7 @@ const BUILDS = [
   },
   {
     id: "bowazon",
+    updated: "2026-12-06",
     name: "Physical Bowazon",
     class: "Amazon",
     archetype: "Physical ranged",
@@ -597,6 +606,7 @@ const BUILDS = [
   },
   {
     id: "trapper",
+    updated: "2026-12-06",
     name: "Lightning Trapper",
     class: "Assassin",
     archetype: "Trap layer",
@@ -662,6 +672,7 @@ const BUILDS = [
   },
   {
     id: "mosaic",
+    updated: "2026-12-06",
     name: "Mosaic Assassin",
     class: "Assassin",
     archetype: "Elemental melee",
@@ -727,6 +738,7 @@ const BUILDS = [
   },
   {
     id: "fury-druid",
+    updated: "2026-12-06",
     name: "Fury Druid",
     class: "Druid",
     archetype: "Werewolf melee",
@@ -792,6 +804,7 @@ const BUILDS = [
   },
   {
     id: "wind-druid",
+    updated: "2026-12-06",
     name: "Wind Druid",
     class: "Druid",
     archetype: "Elemental caster",
@@ -857,6 +870,7 @@ const BUILDS = [
   },
   {
     id: "smiter",
+    updated: "2026-12-07",
     name: "Smiter",
     class: "Paladin",
     archetype: "Boss killer",
@@ -922,6 +936,7 @@ const BUILDS = [
   },
   {
     id: "demon-binder",
+    updated: "2026-12-07",
     name: "Demon Binder Warlock",
     class: "Warlock",
     archetype: "Summoner",
@@ -1000,6 +1015,7 @@ const BUILDS = [
   },
   {
     id: "eldritch-blade",
+    updated: "2026-12-07",
     name: "Eldritch Blade Warlock",
     class: "Warlock",
     archetype: "Melee caster",
@@ -1078,6 +1094,8 @@ const BUILDS = [
 const GUIDES = [
   {
     id: "difficulty-gates",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Normal, Nightmare, Hell: when to move",
     category: "Progression",
     readTime: 7,
@@ -1175,6 +1193,8 @@ const GUIDES = [
   },
   {
     id: "levelling",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "From Rogue Encampment to Hell",
     category: "Progression",
     readTime: 8,
@@ -1211,6 +1231,8 @@ const GUIDES = [
   },
   {
     id: "sunders",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Immunities and Sunder Charms",
     category: "Mechanics",
     readTime: 6,
@@ -1245,6 +1267,8 @@ const GUIDES = [
   },
   {
     id: "ladder-runewords",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "The Ladder-Start Runeword Shortlist",
     category: "Gear",
     readTime: 7,
@@ -1286,6 +1310,8 @@ const GUIDES = [
   },
   {
     id: "mercenaries",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "The Mercenary Handbook",
     category: "Gear",
     readTime: 6,
@@ -1328,6 +1354,8 @@ const GUIDES = [
   },
   {
     id: "magic-find",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Magic Find, Player Counts and Terror Zones",
     category: "Farming",
     readTime: 10,
@@ -1429,6 +1457,8 @@ const GUIDES = [
   },
   {
     id: "rune-farming",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Rune Farming: How and Where",
     category: "Farming",
     readTime: 9,
@@ -1493,6 +1523,8 @@ const GUIDES = [
   },
   {
     id: "ubers",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Uber Tristram, Start to Finish",
     category: "Endgame",
     readTime: 8,
@@ -1538,6 +1570,8 @@ const GUIDES = [
   },
   {
     id: "crafting",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Crafting and Reroll Recipes Worth Your Time",
     category: "Gear",
     readTime: 5,
@@ -1570,6 +1604,8 @@ const GUIDES = [
   },
   {
     id: "solo",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "Solo Self-Found: No Trade, No Shortcuts",
     category: "Solo play",
     readTime: 7,
@@ -1803,6 +1839,8 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
 const CHRONICLES = [
   {
     id: "last-light",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "The Last Light of the Rogue Encampment",
     character: "Cael",
     className: "Paladin",
@@ -1847,6 +1885,8 @@ const CHRONICLES = [
   },
   {
     id: "cold-remembers",
+    published: "2026-12-06",
+    updated: "2026-12-06",
     title: "What the Cold Remembers",
     character: "Ilsa",
     className: "Sorceress",
@@ -1889,6 +1929,8 @@ const CHRONICLES = [
   },
   {
     id: "bone-orchard",
+    published: "2026-12-07",
+    updated: "2026-12-07",
     title: "The Bone Orchard",
     character: "Ovid",
     className: "Necromancer",

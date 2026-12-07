@@ -45,20 +45,23 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
   committed. `_headers` and `404.html` are part of the output.
-- Every build and guide gets its own page in the output — `/build/<id>`,
-  `/guide/<id>` — with its own title, description, canonical, Open Graph tags and
-  a no-JavaScript summary, all generated from `data.js`. A guide's whole article
-  is in the file as well: `body` is already finished HTML, so the build lifts it
-  into the page verbatim. Build pages carry name, class, summary and overview;
-  their skill plan, gear tiers and breakpoints still render in the browser.
-  `app.js` reads the id from the path and falls back to `?b=` / `?g=` for old
-  links. Adding a build or guide needs no new HTML file; the page exists on the
-  next build. The old
-  `build.html` / `guide.html` shells stay as fallbacks and are `noindex`.
+- Every build, guide and chronicle gets its own page in the output —
+  `/build/<id>`, `/guide/<id>`, `/chronicle/<id>` — with its own title,
+  description, canonical, Open Graph tags and full content, all generated from
+  `data.js`. Guides carry their whole article (`body` is already finished HTML);
+  builds carry the skill table, gear tiers, playstyle, strengths, weaknesses,
+  stat plan, breakpoints and field notes; chronicles carry the sheet, every
+  chapter and the closing. Each of those pages is marked `data-static="1"`, so
+  `app.js` stands down and the browser does not re-render what is already in the
+  file. `app.js` still reads the id from the path and falls back to `?b=` / `?g=`
+  / `?id=` for old links. Adding an entry needs no new HTML file; the page exists
+  on the next build. The old `build.html` / `guide.html` / `chronicle.html`
+  shells stay as fallbacks: no canonical, `noindex`, out of the sitemap.
 - Each of those pages points `og:image` (and `twitter:image`) at its own composed
-  1200×630 card — `assets/img/og/build-<id>.jpg` / `guide-<id>.jpg` — with the
-  illustration on the right and the name, summary and gear/power/read-time line on
-  the left, in Cinzel gold on the site's charcoal. The cards are committed art: the
+  1200×630 card — `assets/img/og/build-<id>.jpg`, `guide-<id>.jpg`,
+  `chronicle-<id>.jpg` — with the illustration on the right and the name, summary
+  and gear/power/read-time (or character/era) line on the left, in Cinzel gold on
+  the site's charcoal. The cards are committed art: the
   deploy build never draws them, it only checks that each exists, is 1200×630, and
   is claimed by exactly one page. Adding or renaming a build or guide, or rewriting
   its summary, means redrawing the cards:
@@ -69,16 +72,26 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   ```
 
   That downloads the two OFL fonts once into `.cache/og-fonts/` (gitignored), draws
-  every card, deletes cards whose build or guide no longer exists, and reports the
-  total size. It is the only step that needs Pillow or a network connection.
+  every card, deletes cards whose entry no longer exists, and reports the total
+  size. It is the only step that needs Pillow or a network connection, and it is
+  never part of a deploy.
 - Every indexable page carries JSON-LD: a `BreadcrumbList` built from `PAGE_TRAILS`
-  (home → section → the page itself) and, on every guide, an `Article` with the
-  guide's headline, summary, share card, category and publisher. The check fails if
-  a page loses its breadcrumb, if an item does not resolve or the trail does not end
-  on the page, or if a guide's `Article` disagrees with its head tags. Adding a
-  static page means adding it to `PAGE_FILES` **and** `PAGE_TRAILS`. `404.html` and
-  the `build.html` / `guide.html` shells carry none; the `Article` has no
-  `datePublished` because nothing in `data.js` dates a guide.
+  (home → section → the page itself); an `Article` on every guide and chronicle with
+  its headline, summary, share card, section, `datePublished` / `dateModified` and
+  the game it is `about`; an `ItemList` on `/builds`, `/guides` and `/chronicles`
+  with the count those pages actually list; and a `WebSite` entity on the home page.
+  The check fails if a page loses its breadcrumb, if an item does not resolve or the
+  trail does not end on the page, if an `Article` disagrees with its head tags or has
+  no dates, if a hub `ItemList` has the wrong count, or if home loses its `WebSite`.
+  Adding a static page means adding it to `PAGE_FILES` **and** `PAGE_TRAILS`.
+  `404.html` and the three fallback shells carry none.
+- `sitemap.xml` and `llms.txt` are written from the same data. Each `<url>` takes
+  the entry's own `updated` date as `lastmod` — never the build date — and there is
+  no `<priority>`. `llms.txt` is a plain-text map of every page for assistants and
+  crawlers that read one; the build checks that every entry is in it.
+- Fonts are self-hosted: two variable woff2 files in `assets/fonts/`, declared in
+  `@font-face` rules at the top of `styles.css` and preloaded in every page head.
+  Do not add a Google Fonts link back — the build fails if a page loads one.
 
 ## Content lives in `assets/js/data.js`
 
@@ -89,6 +102,11 @@ dispatches on that attribute and renders the page body.
 - `BUILDS`, `GUIDES`, `CHRONICLES` are arrays of 4-space-indented objects: the
   `id:` line sits at four spaces, values are double-quoted. Match the
   surrounding shape exactly.
+- Every entry carries `updated: "YYYY-MM-DD"`, and guides and chronicles also carry
+  `published`. These are real content dates: they feed the guide's "Updated" line,
+  the `Article`'s `datePublished` / `dateModified` and the sitemap's `lastmod`. Bump
+  `updated` when you change an entry. The build fails on a missing, malformed or
+  future date, and it must never be the build date.
 - A build object carries `id`, `name`, `class`, `archetype`, `damage[]`,
   `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
   `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `playstyle[]`,

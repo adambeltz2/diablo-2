@@ -1,0 +1,19 @@
+name: build
+
+# The deploy build is the only thing that checks links, share cards, canonicals
+# and structured data. Workers Builds runs it after a push, so run it before one
+# too: a broken trail or a missing card fails here instead of in production.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and check the deploy folder
+        run: python3 tools/deploy-prep.py --origin https://metamoo.solorpgdungeon.com

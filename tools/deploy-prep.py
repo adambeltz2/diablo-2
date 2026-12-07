@@ -67,9 +67,10 @@ PAGE_FILES = [
 # at all rather than one that would collapse every build onto one URL.
 DETAIL_PAGES = {"build.html", "guide.html", "chronicle.html"}
 
-# Builds and guides get a prerendered page each, so the shells are only a
-# fallback for old ?b= / ?g= links: out of the sitemap, and noindex.
-SHELL_PAGES = {"build.html", "guide.html"}
+# Builds, guides and chronicles get a prerendered page each, so their shells
+# are only a fallback for old ?b= / ?g= / ?id= links: no canonical, out of the
+# sitemap, and noindex.
+SHELL_PAGES = {"build.html", "guide.html", "chronicle.html"}
 
 PAGE_URLS = {p: ("/" if p == "index.html" else "/" + p[: -len(".html")]) for p in PAGE_FILES}
 
@@ -84,10 +85,27 @@ PAGE_TRAILS = {
     "/skill-tree": [("/", "Home"), ("/skill-tree", "Skill tree")],
     "/metrics": [("/", "Home"), ("/metrics", "Metrics")],
     "/chronicles": [("/", "Home"), ("/chronicles", "Chronicles")],
-    "/chronicle": [("/", "Home"), ("/chronicles", "Chronicles"), ("/chronicle", "Chronicle")],
     "/start": [("/", "Home"), ("/start", "Start a class")],
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
     "/plan": [("/", "Home"), ("/build-planner", "Build planner"), ("/plan", "Character guide")],
+}
+
+# The one game these pages are about, as a schema.org thing. The guides and
+# chronicles name it in `about`, which states the topic instead of hoping the
+# body text does it.
+VIDEOGAME = {"@type": "VideoGame", "name": "Diablo II: Resurrected"}
+
+# The class accents app.js paints the detail pages with, mirrored so the
+# prerendered page and the browser do not disagree about the colour.
+ACCENTS = {
+    "Amazon": "#7ea55f",
+    "Assassin": "#9b6fb0",
+    "Barbarian": "#b4503c",
+    "Druid": "#b5793a",
+    "Necromancer": "#5f9b8f",
+    "Paladin": "#c9a45f",
+    "Sorceress": "#5f88c0",
+    "Warlock": "#8a76c0",
 }
 
 # Internal links built in JavaScript (app.js) and inside guide bodies (data.js).
@@ -100,13 +118,14 @@ JS_LINK_REWRITES = [
     (r"guide\.html\?g=", "/guide/"),
     (r"build\.html\?", "/build?"),
     (r"guide\.html\?", "/guide?"),
+    (r"chronicle\.html\?id=([A-Za-z0-9_-]+)", r"/chronicle/\1"),
     (r"chronicle\.html\?", "/chronicle?"),
     (r"build-planner\.html#", "/build-planner#"),
     (r"plan\.html\?", "/plan?"),
     (r"start\.html\?", "/start?"),
 ]
 
-ASSET_DIRS = ["assets/css", "assets/js", "assets/img"]
+ASSET_DIRS = ["assets/css", "assets/js", "assets/img", "assets/fonts"]
 
 CLASS_ART = [
     "amazon",
@@ -175,6 +194,11 @@ STRING_FIELDS = (
     "title",
     "category",
     "tagline",
+    "character",
+    "className",
+    "era",
+    "quote",
+    "build",
 )
 
 
@@ -256,12 +280,112 @@ def section_fields(source: str, name: str, next_names: list[str]) -> dict[str, d
         m = re.search(r"^    solo: \{ rating: (\d+)", chunk, re.M)
         if m:
             values["solo"] = m.group(1)
+        # Every entry says when it last changed; guides also say when they
+        # first appeared. Both are real dates from the content, never the
+        # build date, and the sitemap reuses them.
+        for key in ("published", "updated"):
+            m = re.search(r"^    %s: \"([0-9-]{10})\"" % key, chunk, re.M)
+            if m:
+                values[key] = m.group(1)
         # A guide's body is a multi-line template literal of finished HTML.
         m = re.search(r"^    body: `\n(.*?)^    `$", chunk, re.M | re.S)
         if m:
             values["body"] = m.group(1).strip("\n")
         fields[entry_id] = values
     return fields
+
+
+def entry_blocks(source: str, name: str, next_names: list[str]) -> dict[str, str]:
+    """id -> the raw source of one entry, for the structured fields."""
+    start = source.index("const %s = [" % name)
+    ends = [source.find("const %s =" % n, start + 1) for n in next_names]
+    end = min([e for e in ends if e != -1], default=len(source))
+    body = source[start:end]
+    marks = [(m.group(1), m.start()) for m in re.finditer(r'^    id: "([^"]+)"', body, re.M)]
+    return {
+        entry_id: body[at : marks[i + 1][1] if i + 1 < len(marks) else len(body)]
+        for i, (entry_id, at) in enumerate(marks)
+    }
+
+
+def field_block(chunk: str, key: str) -> str:
+    """The source of one `    key:` field, up to the next field at that indent."""
+    m = re.search(r"^    %s:[ \t]" % re.escape(key), chunk, re.M)
+    if not m:
+        return ""
+    rest = chunk[m.end() :]
+    nxt = re.search(r"^    [a-zA-Z]+:", rest, re.M)
+    return rest[: nxt.start()] if nxt else rest
+
+
+def js_strings(block: str) -> list[str]:
+    """The double-quoted strings of one array, in order."""
+    return [m.replace('\\"', '"') for m in re.findall(r'"((?:[^"\\]|\\.)*)"', block)]
+
+
+def build_rows(source: str) -> dict[str, dict]:
+    """The structured half of each build: skills, gear tiers, breakpoints.
+
+    The build pages are prerendered from this, so every field here is checked
+    to be non-empty rather than silently rendering a shorter page.
+    """
+    rows: dict[str, dict] = {}
+    for entry_id, chunk in entry_blocks(source, "BUILDS", ["GUIDES"]).items():
+        gear_block = field_block(chunk, "gear")
+        tiers: dict[str, list[str]] = {}
+        marks = list(re.finditer(r"(starter|mid|endgame): \[", gear_block))
+        for i, mark in enumerate(marks):
+            end = marks[i + 1].start() if i + 1 < len(marks) else len(gear_block)
+            tiers[mark.group(1)] = js_strings(gear_block[mark.end() : end])
+        solo = re.search(r'rating: (\d+), note: "([^"]*)"', field_block(chunk, "solo"))
+        rows[entry_id] = {
+            "damage": js_strings(field_block(chunk, "damage")),
+            "skills": [
+                {"name": a, "pts": b, "note": c}
+                for a, b, c in re.findall(
+                    r'\{\s*name: "([^"]*)",\s*pts: "([^"]*)",\s*note: "([^"]*)"\s*\}',
+                    field_block(chunk, "skills"),
+                )
+            ],
+            "gear": tiers,
+            "stats": {
+                "plan": (re.search(r'plan: "([^"]*)"', field_block(chunk, "stats")) or [None, ""])[1],
+                "note": (re.search(r'note: "([^"]*)"', field_block(chunk, "stats")) or [None, ""])[1],
+            },
+            "breakpoints": [
+                {"label": a, "value": b}
+                for a, b in re.findall(
+                    r'\{\s*label: "([^"]*)",\s*value: "([^"]*)"\s*\}',
+                    field_block(chunk, "breakpoints"),
+                )
+            ],
+            "playstyle": js_strings(field_block(chunk, "playstyle")),
+            "pros": js_strings(field_block(chunk, "pros")),
+            "cons": js_strings(field_block(chunk, "cons")),
+            "tips": js_strings(field_block(chunk, "tips")),
+            "solo_note": solo.group(2) if solo else "",
+        }
+    return rows
+
+
+def chronicle_rows(source: str) -> dict[str, dict]:
+    """Sheet rows, chapters and closing of each chronicle."""
+    rows: dict[str, dict] = {}
+    for entry_id, chunk in entry_blocks(source, "CHRONICLES", ["CLASS_STARTERS"]).items():
+        closing = re.search(r"closing: `(.*?)`\s*\n", chunk, re.S)
+        rows[entry_id] = {
+            "sheet": re.findall(r'\[\s*"([^"]*)",\s*"([^"]*)"\s*\]', field_block(chunk, "sheet")),
+            "chapters": [
+                {"title": title, "body": body.strip()}
+                for title, body in re.findall(
+                    r'\{\s*title: "([^"]*)",\s*body: `(.*?)`\s*\}',
+                    field_block(chunk, "chapters"),
+                    re.S,
+                )
+            ],
+            "closing": closing.group(1).strip() if closing else "",
+        }
+    return rows
 
 
 def head_of(text: str) -> tuple[str, str]:
@@ -321,6 +445,34 @@ def meta_block(
     return "\n".join(lines)
 
 
+def item_list(origin: str, entries: list[tuple[str, str]]) -> dict:
+    """The ordered list a hub page shows, as an ItemList."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": len(entries),
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "url": origin + path, "name": name}
+            for position, (path, name) in enumerate(entries, 1)
+        ],
+    }
+
+
+def website(origin: str) -> dict:
+    """The site itself: one entity for crawlers and assistants to attach to."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": SITE_NAME,
+        "url": origin + "/",
+        "inLanguage": "en",
+        "description": "An unofficial solo self-found reference for Diablo II: Resurrected.",
+        "about": VIDEOGAME,
+        "publisher": {"@type": "Organization", "name": SITE_NAME, "url": origin + "/"},
+    }
+
+
 def json_ld(*payloads: dict) -> str:
     """Script tags for structured data.
 
@@ -347,11 +499,12 @@ def breadcrumb(origin: str, trail: list[tuple[str, str]]) -> dict:
     }
 
 
-def article(origin: str, meta: dict[str, str], fields: dict[str, str]) -> dict:
-    """The Article for one guide, matching what its head already says.
+def article(origin: str, meta: dict[str, str], fields: dict[str, str], kind: str = "guide") -> dict:
+    """The Article for one guide or chronicle, matching what its head says.
 
-    No datePublished: nothing in data.js dates a guide, and an invented date is
-    worse than none. Add it here once the content carries real dates.
+    The dates are the entry's own `published` / `updated` from data.js — real
+    content dates, not the build date — which is what an Article rich result
+    needs and what the sitemap's lastmod repeats.
     """
     data = {
         "@context": "https://schema.org",
@@ -361,12 +514,19 @@ def article(origin: str, meta: dict[str, str], fields: dict[str, str]) -> dict:
         "image": origin + meta["og_image"],
         "url": origin + meta["path"],
         "mainEntityOfPage": {"@type": "WebPage", "@id": origin + meta["path"]},
+        "isPartOf": {"@type": "WebSite", "@id": origin + "/"},
+        "about": VIDEOGAME,
         "inLanguage": "en",
         "author": {"@type": "Organization", "name": SITE_NAME},
         "publisher": {"@type": "Organization", "name": SITE_NAME, "url": origin + "/"},
     }
-    if fields.get("category"):
-        data["articleSection"] = fields["category"]
+    section = fields.get("category") or fields.get("className") if kind == "guide" else "Chronicle"
+    if section:
+        data["articleSection"] = section
+    if fields.get("published"):
+        data["datePublished"] = fields["published"]
+    if fields.get("updated"):
+        data["dateModified"] = fields["updated"]
     return data
 
 
@@ -403,18 +563,25 @@ def rewrite_attr(match: re.Match) -> str:
     return match.group(0)
 
 
-def rewrite_page(text: str, page: str, origin: str) -> str:
+def rewrite_page(text: str, page: str, origin: str, catalog: dict[str, list[tuple[str, str]]]) -> str:
     title, desc = head_of(text)
+    path = PAGE_URLS[page]
     block = meta_block(
         origin,
-        PAGE_URLS[page],
+        path,
         title,
         desc,
         canonical=page not in DETAIL_PAGES,
     )
     if page not in SHELL_PAGES:
         # The fallback shells have no page of their own to describe.
-        block += "\n" + json_ld(breadcrumb(origin, PAGE_TRAILS[PAGE_URLS[page]]))
+        structured = [breadcrumb(origin, PAGE_TRAILS[path])]
+        if path in catalog:
+            # The hub pages already list these in order; saying so is free.
+            structured.append(item_list(origin, catalog[path]))
+        if path == "/":
+            structured.append(website(origin))
+        block += "\n" + json_ld(*structured)
     if "</head>" not in text:
         raise SystemExit("%s has no </head>" % page)
     text = text.replace("</head>", block + "\n</head>", 1)
@@ -432,11 +599,13 @@ def detail_meta(kind: str, entry_id: str, fields: dict[str, str]) -> dict[str, s
     name = fields.get("name") or fields.get("title") or entry_id
     if kind == "build":
         image = CLASS_IMAGES.get(fields.get("class", ""), OG_IMAGE)
+    elif kind == "chronicle":
+        image = CLASS_IMAGES.get(fields.get("className", ""), OG_IMAGE)
     else:
         image = GUIDE_IMAGES.get(fields.get("category", ""), OG_IMAGE)
     return {
         "title": "%s — Diablo II: Resurrected — Meta Moo" % name,
-        "desc": clamp(fields.get("summary", "")),
+        "desc": clamp(fields.get("summary") or fields.get("tagline", "")),
         "path": "/%s/%s" % (kind, entry_id),
         # image is the illustration the page itself shows; og_image is the
         # composed landscape card a chat client can crop safely.
@@ -446,82 +615,252 @@ def detail_meta(kind: str, entry_id: str, fields: dict[str, str]) -> dict[str, s
     }
 
 
-def static_summary(kind: str, meta: dict[str, str], fields: dict[str, str]) -> str:
-    """The part of the page that exists without JavaScript.
+def pretty_date(value: str) -> str:
+    """`2026-12-06` as `6 Dec 2026`, without depending on the C locale."""
+    parts = (value or "").split("-")
+    if len(parts) != 3 or not all(part.isdigit() for part in parts):
+        return value
+    year, month, day = (int(part) for part in parts)
+    months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    if not 1 <= month <= 12:
+        return value
+    return "%d %s %d" % (day, months[month - 1], year)
 
-    app.js replaces this block on load, so readers get the full page; search
-    engines and text browsers still get the name, the summary and the context.
+
+def online_label(level: int) -> str:
+    """The same wording app.js uses for onlineBy."""
+    return "Online at level 1" if level <= 1 else "Online by level %d" % level
+
+
+def related_block(entries: list[tuple[str, str, str]]) -> str:
+    """`(href, label, context)` rows as a "Keep reading" list."""
+    if not entries:
+        return ""
+    items = "".join(
+        '<li><a href="%s">%s</a> <span class="muted">%s</span></li>'
+        % (html.escape(href), html.escape(label), html.escape(context))
+        for href, label, context in entries
+    )
+    return '<div class="detail-block"><h2>Keep reading</h2><ul class="plain-list">' + items + "</ul></div>"
+
+
+def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, related: list, run: dict | None) -> str:
+    """The whole build page, without JavaScript.
+
+    This mirrors renderBuildDetail in app.js: the same sections, the same class
+    names, so the stylesheet needs no page-specific rules. app.js stands down on
+    this page (data-static) and only renders the old ?b= fallback.
     """
     image = meta["image"]
     width, height = image_size(image)
-    summary = html.escape(meta["desc"])
-    name = html.escape(meta["name"])
+    cls = fields.get("class", "")
+    arch = fields.get("archetype", "")
+    accent = ACCENTS.get(cls, "#c9a45f")
+    chips = []
+    for damage in rows.get("damage", []):
+        chips.append('<span class="chip" data-dmg="%s">%s damage</span>' % (html.escape(damage), html.escape(damage)))
+    if fields.get("gearNeed"):
+        chips.append('<span class="chip">%s</span>' % html.escape(gear_label(int(fields["gearNeed"]))))
+    if fields.get("power"):
+        chips.append('<span class="chip">Power %s/5</span>' % html.escape(fields["power"]))
+    if fields.get("solo"):
+        chips.append('<span class="chip chip-solo">Solo %s/5</span>' % html.escape(fields["solo"]))
+    if fields.get("onlineBy"):
+        chips.append('<span class="chip">%s</span>' % html.escape(online_label(int(fields["onlineBy"]))))
 
-    if kind == "build":
-        cls = fields.get("class", "")
-        arch = fields.get("archetype", "")
-        kicker = cls + (" · " + arch if arch else "")
-        overview = fields.get("overview", "")
-        body = (
-            '<section class="detail-hero"><div class="wrap">'
-            '<p class="breadcrumb"><a href="/builds">Builds</a><span>/</span>%s</p>'
-            '<figure class="detail-art"><img src="%s" alt="%s illustration" width="%d" height="%d"></figure>'
-            '<span class="class-tag">%s</span>'
-            "<h1>%s</h1>"
-            '<p class="lead">%s</p>'
-            "</div></section>"
-            '<div class="wrap"><div class="article">'
-            "%s"
-            '<p class="muted">The skill plan, gear tiers, breakpoints and field notes for this build are '
-            'put together by the browser. <a href="/builds">Browse every build</a>, '
-            '<a href="/start">start from a class path</a>, or <a href="/guide/rune-farming">see where the '
-            "runes come from</a>.</p>"
-            "</div></div>"
-        ) % (
-            html.escape(cls),
-            image,
-            html.escape(cls),
-            width,
-            height,
-            html.escape(kicker),
-            name,
-            summary,
-            "<p>%s</p>" % html.escape(overview) if overview else "",
+    skills = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (html.escape(skill["name"]), html.escape(skill["pts"]), html.escape(skill["note"]))
+        for skill in rows.get("skills", [])
+    )
+    tiers = "".join(
+        '<div class="gear-tier"><h4>%s</h4><p class="tier-note">%s</p><ul>%s</ul></div>'
+        % (label, note, "".join("<li>%s</li>" % html.escape(item) for item in rows.get("gear", {}).get(key, [])))
+        for key, label, note in (
+            ("starter", "Minimal", "Functional. Enough to start farming."),
+            ("mid", "Medium", "Comfortable in Hell."),
+            ("endgame", "High", "The finished character."),
         )
-        return '<div id="build-detail">' + body + "</div>"
+    )
+    steps = "".join("<li>%s</li>" % html.escape(step) for step in rows.get("playstyle", []))
+    pros = "".join("<li>%s</li>" % html.escape(item) for item in rows.get("pros", []))
+    cons = "".join("<li>%s</li>" % html.escape(item) for item in rows.get("cons", []))
+    tips = "".join("<li>%s</li>" % html.escape(item) for item in rows.get("tips", []))
+    breakpoints = "".join(
+        '<div class="stat-row"><span>%s</span><strong>%s</strong></div>'
+        % (html.escape(bp["label"]), html.escape(bp["value"]))
+        for bp in rows.get("breakpoints", [])
+    )
+    stats = rows.get("stats", {})
+    run_panel = ""
+    if run:
+        run_panel = (
+            '<div class="panel panel-stack run-panel"><span class="hub-label">The run behind it</span>'
+            '<p class="muted" style="margin:10px 0 12px">%s played this build through %s.</p>'
+            '<p class="run-quote">“%s”</p>'
+            '<p style="margin:14px 0 0"><a class="head-action" href="/chronicle/%s">Read %s →</a></p></div>'
+        ) % (
+            html.escape(run.get("character", "")),
+            html.escape(run.get("era", "")),
+            html.escape(run.get("quote", "")),
+            html.escape(run["id"]),
+            html.escape(run.get("title", "")),
+        )
 
+    body = (
+        '<section class="detail-hero"><div class="wrap">'
+        '<p class="breadcrumb"><a href="/builds">Builds</a><span>/</span>' + html.escape(cls) + "</p>"
+        '<figure class="detail-art"><img src="' + image + '" alt="' + html.escape(cls)
+        + ' illustration" width="' + str(width) + '" height="' + str(height) + '"></figure>'
+        '<span class="class-tag" style="--accent:' + accent + '">'
+        + html.escape(cls + (" · " + arch if arch else "")) + "</span>"
+        "<h1>" + html.escape(meta["name"]) + "</h1>"
+        '<p class="lead">' + html.escape(fields.get("summary", "")) + "</p>"
+        '<div class="detail-meta">' + "".join(chips) + "</div>"
+        "</div></section>"
+        '<div class="wrap"><div class="detail-grid"><div>'
+        '<div class="detail-block"><h2>Overview</h2><p>' + html.escape(fields.get("overview", "")) + "</p></div>"
+        '<div class="detail-block"><h2>Skill plan</h2>'
+        '<table class="skill-table"><thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead>'
+        "<tbody>" + skills + "</tbody></table></div>"
+        '<div class="detail-block"><h2>Gear by tier</h2>'
+        '<p class="tier-lede">Minimal is what the build needs to function. Medium is comfortable Hell farming. '
+        "High is the finished character — the version you are working toward. "
+        '<a href="/guide/rune-farming">Where to farm the runes in each tier →</a></p>'
+        '<div class="gear-tiers">' + tiers + "</div></div>"
+        '<div class="detail-block"><h2>How to play it</h2><ol class="steps">' + steps + "</ol></div>"
+        '<div class="detail-block"><h2>Strengths &amp; weaknesses</h2><div class="pros-cons">'
+        '<div><h4>Strengths</h4><ul class="plain-list plus">' + pros + "</ul></div>"
+        '<div><h4>Weaknesses</h4><ul class="plain-list minus">' + cons + "</ul></div>"
+        "</div></div>" + related_block(related) +
+        "</div>"
+        '<aside><div class="panel panel-stack"><h3>Plan it</h3>'
+        '<p class="muted" style="margin:0 0 14px">Take this build into the planner: spend the 505 stat points '
+        "against the real class values and tick off the gear as you find it.</p>"
+        '<a class="btn btn-sm" href="/build-planner#c=' + html.escape(cls) + "&amp;b="
+        + html.escape(meta["path"].rsplit("/", 1)[-1]) + '">Open the build planner</a></div>'
+        '<div class="panel panel-stack"><h3>Solo &amp; early game</h3>'
+        '<div class="stat-row"><span>Comes online</span><strong>Level '
+        + html.escape(fields.get("onlineBy", "")) + "</strong></div>"
+        '<div class="stat-row"><span>Solo self-found</span><strong>'
+        + html.escape(fields.get("solo", "")) + " / 5</strong></div>"
+        '<p class="muted" style="margin:14px 0 0">' + html.escape(rows.get("solo_note", "")) + "</p></div>"
+        + run_panel +
+        '<div class="panel panel-stack"><h3>Stat points</h3><p class="muted">'
+        + html.escape(stats.get("plan", "")) + "</p>"
+        '<div class="stat-row"><span>Note</span><strong>' + html.escape(stats.get("note", "")) + "</strong></div></div>"
+        '<div class="panel panel-stack"><h3>Breakpoints</h3>' + breakpoints + "</div>"
+        '<div class="panel panel-stack"><h3>Field notes</h3><ul class="plain-list">' + tips + "</ul></div>"
+        "</aside></div></div>"
+    )
+    return '<div id="build-detail" data-static="1">' + body + "</div>"
+
+
+def guide_static(meta: dict[str, str], fields: dict[str, str], related: list) -> str:
+    """The whole guide page: head, banner, the article body from data.js."""
+    image = meta["image"]
+    width, height = image_size(image)
     category = fields.get("category", "")
-    read_time = fields.get("readTime", "")
-    tail = category + (" · %s minute read" % read_time if read_time else "")
+    tail = category
+    if fields.get("readTime"):
+        tail += " · %s minute read" % fields["readTime"]
+    if fields.get("updated"):
+        tail += " · Updated " + pretty_date(fields["updated"])
     body = (
         '<div class="wrap"><article class="article">'
-        '<p class="breadcrumb"><a href="/guides">Guides</a><span>/</span>%s</p>'
-        "<h1>%s</h1>"
-        '<p class="lead">%s</p>'
-        '<p class="muted mono">%s</p>'
-        '<figure class="guide-art"><img src="%s" alt="%s illustration" width="%d" height="%d"></figure>'
-        # The body is finished HTML in data.js, so the whole guide is in the file:
-        # a reader without JavaScript gets the article, not just the summary.
-        "%s"
+        '<p class="breadcrumb"><a href="/guides">Guides</a><span>/</span>' + html.escape(category) + "</p>"
+        "<h1>" + html.escape(meta["name"]) + "</h1>"
+        '<p class="lead">' + html.escape(fields.get("summary", "")) + "</p>"
+        '<p class="muted mono">' + html.escape(tail) + "</p>"
+        '<figure class="guide-art"><img src="' + image + '" alt="' + html.escape(category)
+        + ' illustration" width="' + str(width) + '" height="' + str(height) + '"></figure>'
+        + fields.get("body", "")
+        + related_block(related) +
         '<p class="muted">Keep reading: <a href="/guides">every guide</a> · '
         '<a href="/builds">every build</a> · <a href="/metrics">the tables behind them</a>.</p>'
         "</article></div>"
-    ) % (
-        html.escape(category),
-        name,
-        summary,
-        html.escape(tail),
-        image,
-        html.escape(category),
-        width,
-        height,
-        fields.get("body", ""),
     )
-    return '<div id="guide-detail">' + body + "</div>"
+    return '<div id="guide-detail" data-static="1">' + body + "</div>"
 
 
-def build_detail_page(shell: str, kind: str, entry_id: str, fields: dict[str, str], origin: str) -> tuple[str, dict[str, str]]:
-    """A copy of the detail shell with its own head and its own first paint."""
+def chronicle_static(meta: dict[str, str], fields: dict[str, str], rows: dict, related: list) -> str:
+    """The whole chronicle page: hero sheet, chapters, closing, other runs."""
+    image = meta["image"]
+    width, height = image_size(image)
+    cls = fields.get("className", "")
+    sheet = "".join(
+        "<div><dt>%s</dt><dd>%s</dd></div>" % (html.escape(label), html.escape(value))
+        for label, value in rows.get("sheet", [])
+    )
+    chapters = "".join(
+        '<section class="chapter"><h2>%s</h2>%s</section>' % (html.escape(chapter["title"]), chapter["body"])
+        for chapter in rows.get("chapters", [])
+    )
+    others = "".join(
+        '<a class="guide-mini" href="%s"><span class="cat">%s</span><strong>%s</strong></a>'
+        % (html.escape(href), html.escape(context), html.escape(label))
+        for href, label, context in related
+    )
+    build_link = ""
+    if fields.get("build"):
+        build_link = '<a class="head-action" href="/build/%s">Play the build →</a>' % html.escape(fields["build"])
+    body = (
+        '<section class="page-head"><div class="wrap">'
+        '<p class="breadcrumb"><a href="/chronicles">Chronicles</a><span>/</span>' + html.escape(cls) + "</p>"
+        '<figure class="chronicle-art"><img src="' + image + '" alt="' + html.escape(cls)
+        + ' illustration" width="' + str(width) + '" height="' + str(height) + '"></figure>'
+        '<p class="eyebrow">Diablo II: Resurrected · Chronicle</p>'
+        "<h1>" + html.escape(meta["name"]) + "</h1>"
+        '<p class="lead">' + html.escape(fields.get("tagline", "")) + "</p>"
+        '<dl class="sheet">' + sheet + "</dl>"
+        "</div></section>"
+        '<div class="wrap"><div class="chronicle-layout">'
+        '<article class="prose">'
+        '<blockquote class="epigraph">“' + html.escape(fields.get("quote", "")) + "”</blockquote>"
+        + chapters +
+        '<div class="chronicle-closing">' + rows.get("closing", "") + "</div>"
+        '<p class="muted" style="margin-top:34px">' + build_link +
+        '<a class="head-action" href="/chronicles" style="margin-left:18px">All chronicles →</a></p>'
+        "</article>"
+        "<aside>"
+        '<div class="panel panel-stack"><h3>Character</h3>'
+        '<div class="stat-row"><span>Name</span><strong>' + html.escape(fields.get("character", "")) + "</strong></div>"
+        '<div class="stat-row"><span>Class</span><strong>' + html.escape(cls) + "</strong></div>"
+        '<div class="stat-row"><span>Run</span><strong>' + html.escape(fields.get("era", "")) + "</strong></div>"
+        "</div>"
+        '<div class="panel panel-stack"><h3>Write your own</h3><ul class="plain-list">'
+        "<li>Write in first person, years after the run — let the character know how it ends.</li>"
+        "<li>Keep one concrete detail per entry: a rune, a name, a doorway.</li>"
+        "<li>End on a cost, not a victory.</li>"
+        "</ul>"
+        '<p style="margin:14px 0 0"><a class="head-action" href="/chronicles#prompt-stage">Draw a scene →</a></p>'
+        "</div>"
+        '<div class="panel panel-stack"><h3>Other chronicles</h3>' + others + "</div>"
+        "</aside></div></div>"
+    )
+    return '<div id="chronicle-detail" data-static="1">' + body + "</div>"
+
+
+def static_page(kind: str, meta: dict[str, str], fields: dict[str, str], rows: dict, related: list, run: dict | None = None) -> str:
+    """The first paint of one detail page, chosen by kind."""
+    if kind == "build":
+        return build_static(meta, fields, rows, related, run)
+    if kind == "chronicle":
+        return chronicle_static(meta, fields, rows, related)
+    return guide_static(meta, fields, related)
+
+
+def detail_page(
+    shell: str,
+    kind: str,
+    entry_id: str,
+    fields: dict[str, str],
+    rows: dict,
+    origin: str,
+    related: list,
+    run: dict | None = None,
+) -> tuple[str, dict[str, str]]:
+    """A copy of the detail shell with its own head, structured data and page."""
     meta = detail_meta(kind, entry_id, fields)
     title = html.escape(meta["title"])
     desc = html.escape(meta["desc"])
@@ -542,14 +881,18 @@ def build_detail_page(shell: str, kind: str, entry_id: str, fields: dict[str, st
         card="summary_large_image",
         og_type="article",
     )
-    section = ("/builds", "Builds") if kind == "build" else ("/guides", "Guides")
+    section = {
+        "build": ("/builds", "Builds"),
+        "guide": ("/guides", "Guides"),
+        "chronicle": ("/chronicles", "Chronicles"),
+    }[kind]
     structured = [breadcrumb(origin, [("/", "Home"), section, (meta["path"], meta["name"])])]
-    if kind == "guide":
-        structured.append(article(origin, meta, fields))
+    if kind in ("guide", "chronicle"):
+        structured.append(article(origin, meta, fields, kind))
     text = text.replace("</head>", block + "\n" + json_ld(*structured) + "\n</head>", 1)
     text = text.replace(
         '<div id="%s-detail"></div>' % kind,
-        static_summary(kind, meta, fields),
+        static_page(kind, meta, fields, rows, related, run),
         1,
     )
     return ATTR_RE.sub(rewrite_attr, text), meta
@@ -692,7 +1035,12 @@ def og_card(kind: str, entry_id: str, fields: dict[str, str], art_file: Path, ho
     draw = ImageDraw.Draw(card)
     pad, text_w = 72, 512
 
-    if kind == "build":
+    if kind == "chronicle":
+        kicker = "CHRONICLE \u00b7 %s" % fields.get("className", "").upper()
+        title = fields.get("title") or entry_id
+        summary = fields.get("tagline", "")
+        meta = (fields.get("era") or "SOLO SELF-FOUND").upper()
+    elif kind == "build":
         kicker = "%s · SOLO SELF-FOUND" % fields.get("class", "").upper()
         title = fields.get("name") or entry_id
         summary = fields.get("summary", "")
@@ -791,6 +1139,8 @@ def write_og_cards(
     build_fields: dict[str, dict[str, str]],
     guides: list[str],
     guide_fields: dict[str, dict[str, str]],
+    chronicles: list[str],
+    chronicle_fields: dict[str, dict[str, str]],
 ) -> int:
     """Redraw every share card into the source tree and report what changed."""
     og_fonts()
@@ -799,11 +1149,17 @@ def write_og_cards(
     out.mkdir(parents=True, exist_ok=True)
 
     written: list[Path] = []
-    for kind, ids, fields in (("build", builds, build_fields), ("guide", guides, guide_fields)):
+    for kind, ids, fields in (
+        ("build", builds, build_fields),
+        ("guide", guides, guide_fields),
+        ("chronicle", chronicles, chronicle_fields),
+    ):
         for entry_id in ids:
             values = fields.get(entry_id, {})
             if kind == "build":
                 art_url = CLASS_IMAGES.get(values.get("class", ""), OG_IMAGE)
+            elif kind == "chronicle":
+                art_url = CLASS_IMAGES.get(values.get("className", ""), OG_IMAGE)
             else:
                 art_url = GUIDE_IMAGES.get(values.get("category", ""), OG_IMAGE)
             art = ROOT / art_url.lstrip("/")
@@ -831,28 +1187,105 @@ def write_og_cards(
     return 0
 
 
-def build_sitemap(origin: str, builds: list[str], guides: list[str], chronicles: list[str]) -> str:
-    today = date.today().isoformat()
-    urls: list[tuple[str, str]] = [("/", "1.0")]
-    for page in PAGE_FILES:
-        if page == "index.html" or page in SHELL_PAGES:
-            continue
-        urls.append((PAGE_URLS[page], "0.8"))
-    urls += [("/build/" + b, "0.9") for b in builds]
-    urls += [("/guide/" + g, "0.8") for g in guides]
-    urls += [("/chronicle?id=" + c, "0.7") for c in chronicles]
+def build_sitemap(origin: str, urls: list[tuple[str, str]]) -> str:
+    """One entry per page, each with the date its content last changed.
 
+    There is no <priority>: Google has ignored it for years. A lastmod that
+    reset to the build date on every deploy taught crawlers to distrust it, so
+    every date here comes from the content itself.
+    """
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for path, priority in urls:
+    for path, lastmod in urls:
         out.append(
-            "  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>"
-            % (html.escape(origin + path), today, priority)
+            "  <url><loc>%s</loc><lastmod>%s</lastmod></url>"
+            % (html.escape(origin + path), html.escape(lastmod))
         )
     out.append("</urlset>")
     return "\n".join(out) + "\n"
+
+
+def one_line(text: str, limit: int = 200) -> str:
+    """One paragraph line for llms.txt."""
+    flat = " ".join((text or "").split())
+    return flat if len(flat) <= limit else flat[: limit - 1].rstrip(" ,.;:") + "\u2026"
+
+
+def build_llms(
+    origin: str,
+    builds: list[str],
+    build_fields: dict[str, dict[str, str]],
+    guides: list[str],
+    guide_fields: dict[str, dict[str, str]],
+    chronicles: list[str],
+    chronicle_fields: dict[str, dict[str, str]],
+) -> str:
+    """A plain-text map of the site for assistants and crawlers that read one.
+
+    Every URL here is also in sitemap.xml; this file only adds one sentence per
+    page so a reader can tell which page answers which question.
+    """
+    lines = [
+        "# Meta Moo",
+        "",
+        "> An unofficial solo self-found reference for Diablo II: Resurrected: "
+        "builds with gear tiers and breakpoints, progression guides, and character chronicles.",
+        "",
+        "Meta Moo covers Diablo II: Resurrected only, written for solo self-found play: no trading, "
+        "no ladder-only gear assumed, and every runeword says where its runes come from. Build, guide "
+        "and chronicle pages are complete in the HTML. The hub lists, the breakpoint tables, the class "
+        "paths and the planner, skill tree and character sheet reader are drawn in the browser.",
+        "",
+        "## Sections",
+        "",
+        "- [Every build](%s/builds): all %d endgame builds, each with skill plan, gear tiers and breakpoints."
+        % (origin, len(builds)),
+        "- [Every guide](%s/guides): progression, mechanics, gear, farming and endgame." % origin,
+        "- [Every chronicle](%s/chronicles): first-person character memoirs from completed runs." % origin,
+        "",
+        "## Builds",
+        "",
+    ]
+    for entry_id in builds:
+        values = build_fields.get(entry_id, {})
+        lines.append(
+            "- [%s](%s/build/%s): %s"
+            % (values.get("name", entry_id), origin, entry_id, one_line(values.get("summary", "")))
+        )
+    lines += ["", "## Guides", ""]
+    for entry_id in guides:
+        values = guide_fields.get(entry_id, {})
+        lines.append(
+            "- [%s](%s/guide/%s): %s"
+            % (values.get("title", entry_id), origin, entry_id, one_line(values.get("summary", "")))
+        )
+    lines += ["", "## Chronicles", ""]
+    for entry_id in chronicles:
+        values = chronicle_fields.get(entry_id, {})
+        lines.append(
+            "- [%s](%s/chronicle/%s): %s"
+            % (values.get("title", entry_id), origin, entry_id, one_line(values.get("tagline", "")))
+        )
+    lines += [
+        "",
+        "## Reference tables",
+        "",
+        "- [Breakpoints, runewords and area levels](%s/metrics): the FCR and FHR tables, rune upgrades and farming spots." % origin,
+        "- [Skill tree](%s/skill-tree): every class tree with prerequisites and a point budget." % origin,
+        "- [Build planner](%s/build-planner): spend stat points and plan gear in the browser, saved in localStorage." % origin,
+        "- [Character guide](%s/plan): the saved plan written up as a document, downloadable as Markdown or printable; "
+        "it is assembled in the browser from your own saved plan, so the page itself is a shell." % origin,
+        "- [Start a class](%s/start): the first ten points and the levelling route for all %d classes."
+        % (origin, len(CLASS_ART)),
+        "",
+        "## About",
+        "",
+        "Unofficial fan work, not affiliated with Blizzard. Illustrations are original. "
+        "Content dates are published and updated per page and repeated in the sitemap.",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def build_robots(origin: str) -> str:
@@ -893,7 +1326,17 @@ def check(
     chronicles: list[str],
     titles: dict[str, str],
     guide_fields: dict[str, dict[str, str]],
+    build_fields: dict[str, dict[str, str]] | None = None,
+    chronicle_fields: dict[str, dict[str, str]] | None = None,
+    build_data: dict[str, dict] | None = None,
+    chronicle_data: dict[str, dict] | None = None,
+    sitemap_urls: list[tuple[str, str]] | None = None,
 ) -> list[str]:
+    build_fields = build_fields or {}
+    chronicle_fields = chronicle_fields or {}
+    build_data = build_data or {}
+    chronicle_data = chronicle_data or {}
+    sitemap_urls = sitemap_urls or []
     problems: list[str] = []
     build_ids, guide_ids, chronicle_ids = set(builds), set(guides), set(chronicles)
 
@@ -926,6 +1369,11 @@ def check(
         stray = re.search(r'(?:href|src)="[^"]*\.html(?:[?#][^"]*)?"', text)
         if stray:
             problems.append("%s still links a .html URL: %s" % (rel, stray.group(0)))
+
+    not_found_text = read(out / "404.html")
+    for attr in ('href="assets/', 'src="assets/', 'href="index.html"'):
+        if attr in not_found_text:
+            problems.append("404.html still uses the relative link %s" % attr)
 
     for file in shell_pages:
         if file.name in SHELL_PAGES and 'name="robots"' not in read(file):
@@ -965,7 +1413,7 @@ def check(
     # one page per build and per guide, each with its own composed share card
     expected_cards = {
         "/%s/%s" % (kind, entry_id): card_url(kind, entry_id)
-        for kind, ids in (("build", builds), ("guide", guides))
+        for kind, ids in (("build", builds), ("guide", guides), ("chronicle", chronicles))
         for entry_id in ids
     }
     card_owners: dict[str, str] = {}
@@ -1069,11 +1517,13 @@ def check(
                 "%s BreadcrumbList ends at %r, not %s%s" % (rel, items[-1].get("item"), origin, path)
             )
 
-        if rel.startswith("guide/"):
+        if rel.startswith(("guide/", "chronicle/")):
+            kind = rel.split("/", 1)[0]
             entry_id = rel.rsplit("/", 1)[-1][: -len(".html")]
             # Compare against what the page was built from, not a fresh guess:
             # one rule for the headline, summary and card, in one place.
-            page_meta = detail_meta("guide", entry_id, guide_fields.get(entry_id, {}))
+            source_fields = guide_fields if kind == "guide" else chronicle_fields
+            page_meta = detail_meta(kind, entry_id, source_fields.get(entry_id, {}))
             expected = {
                 "headline": page_meta["name"],
                 "description": page_meta["desc"],
@@ -1091,6 +1541,11 @@ def check(
                     problems.append("%s Article has no publisher organization" % rel)
                 if (data.get("mainEntityOfPage") or {}).get("@id") != origin + path:
                     problems.append("%s Article does not name the page it is on" % rel)
+                for key in ("datePublished", "dateModified"):
+                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data.get(key, ""))):
+                        problems.append("%s Article has no %s" % (rel, key))
+                if (data.get("about") or {}).get("name") != VIDEOGAME["name"]:
+                    problems.append("%s Article does not name the game it is about" % rel)
         elif articles:
             problems.append("%s carries an Article but is not a guide" % rel)
 
@@ -1099,6 +1554,122 @@ def check(
         url = "/" + file.relative_to(out).as_posix()
         if url not in set(expected_cards.values()):
             problems.append("share card with no build or guide: %s" % url.lstrip("/"))
+
+    # every entry carries the dates the sitemap and the Article repeat
+    for kind, fields in (("build", build_fields), ("guide", guide_fields), ("chronicle", chronicle_fields)):
+        for entry_id, values in fields.items():
+            keys = ("published", "updated") if kind == "guide" else ("updated",)
+            for key in keys:
+                value = values.get(key, "")
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value or ""):
+                    problems.append("%s %s has no %s date" % (kind, entry_id, key))
+                elif value > date.today().isoformat():
+                    problems.append("%s %s has a %s in the future (%s)" % (kind, entry_id, key, value))
+
+    # a build page carries its plan, not only its summary
+    for entry_id in builds:
+        target = out / "build" / (entry_id + ".html")
+        if not target.exists():
+            problems.append("missing prerendered page build/%s.html" % entry_id)
+            continue
+        text = read(target)
+        rows = build_data.get(entry_id, {})
+        for key in ("skills", "playstyle", "pros", "cons", "tips", "breakpoints", "damage"):
+            if not rows.get(key):
+                problems.append("build %s has no %s in data.js" % (entry_id, key))
+        if not all(rows.get("gear", {}).get(tier) for tier in ("starter", "mid", "endgame")):
+            problems.append("build %s is missing a gear tier in data.js" % entry_id)
+        if not rows.get("stats", {}).get("plan"):
+            problems.append("build %s has no stat plan in data.js" % entry_id)
+        # Probe the markup, not the words: a skill name also appears in the
+        # overview prose, so a plain substring test would pass without a table.
+        probes = ["<td>%s</td>" % html.escape(rows["skills"][0]["name"])] if rows.get("skills") else []
+        probes += ["<li>%s</li>" % html.escape(rows["gear"]["starter"][0])] if rows.get("gear", {}).get("starter") else []
+        probes += ["<strong>%s</strong>" % html.escape(rows["breakpoints"][0]["value"])] if rows.get("breakpoints") else []
+        probes += ["<li>%s</li>" % html.escape(rows["tips"][0])] if rows.get("tips") else []
+        for probe in probes:
+            # The value inside each probe is escaped already; the wrapper is markup.
+            if probe not in text:
+                problems.append("build %s is missing %r from its page" % (entry_id, probe))
+        if 'data-static="1"' not in text:
+            problems.append("build %s is not marked as prerendered" % entry_id)
+
+    # every chronicle has a page of its own, with its chapters in it
+    for entry_id in chronicles:
+        target = out / "chronicle" / (entry_id + ".html")
+        if not target.exists():
+            problems.append("missing prerendered page chronicle/%s.html" % entry_id)
+            continue
+        text = read(target)
+        rows = chronicle_data.get(entry_id, {})
+        if not rows.get("sheet"):
+            problems.append("chronicle %s has no sheet rows in data.js" % entry_id)
+        if not rows.get("chapters"):
+            problems.append("chronicle %s has no chapters in data.js" % entry_id)
+        for chapter in rows.get("chapters", []):
+            if html.escape(chapter["title"]) not in text:
+                problems.append("chronicle %s is missing chapter %r" % (entry_id, chapter["title"]))
+        if rows.get("closing") and rows["closing"][:60] not in text:
+            problems.append("chronicle %s is missing its closing" % entry_id)
+        if 'data-static="1"' not in text:
+            problems.append("chronicle %s is not marked as prerendered" % entry_id)
+
+    # the hub pages describe the list they show, and home says what the site is
+    for name, count in (("builds.html", len(builds)), ("guides.html", len(guides)), ("chronicles.html", len(chronicles))):
+        blocks = json_ld_scripts(read(out / name))
+        lists = [block for block in blocks if block.get("@type") == "ItemList"]
+        if len(lists) != 1:
+            problems.append("%s should carry one ItemList, found %d" % (name, len(lists)))
+        elif lists[0].get("numberOfItems") != count:
+            problems.append("%s ItemList lists %r items, not %d" % (name, lists[0].get("numberOfItems"), count))
+    if not any(block.get("@type") == "WebSite" for block in json_ld_scripts(read(out / "index.html"))):
+        problems.append("index.html should carry the WebSite entity")
+
+    # the sitemap: no query strings, no priority, and honest lastmod dates
+    sitemap = read(out / "sitemap.xml")
+    pairs = re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", sitemap)
+    if "<priority>" in sitemap:
+        problems.append("sitemap.xml still writes a priority")
+    locs = [loc for loc, _ in pairs]
+    if any("?" in loc for loc in locs):
+        problems.append("sitemap.xml lists a query-string URL")
+    if len(locs) != len(set(locs)):
+        problems.append("sitemap.xml repeats a URL")
+    dates_by_loc = dict(pairs)
+    for path, lastmod in sitemap_urls:
+        loc = origin + path
+        if loc not in dates_by_loc:
+            problems.append("sitemap.xml is missing %s" % path)
+        elif dates_by_loc[loc] != lastmod:
+            problems.append("sitemap.xml lastmod for %s is %s, not %s" % (path, dates_by_loc[loc], lastmod))
+    if len(locs) != len(sitemap_urls):
+        problems.append("sitemap.xml has %d urls, not %d" % (len(locs), len(sitemap_urls)))
+
+    # llms.txt points at every page, and no page loads a third-party font
+    llms = read(out / "llms.txt")
+    for path in (
+        "/builds",
+        "/guides",
+        "/chronicles",
+        "/skill-tree",
+        "/build-planner",
+        "/plan",
+        "/start",
+        "/metrics",
+    ):
+        if origin + path not in llms:
+            problems.append("llms.txt does not mention %s" % path)
+    for kind, ids in (("build", builds), ("guide", guides), ("chronicle", chronicles)):
+        for entry_id in ids:
+            if "%s/%s/%s" % (origin, kind, entry_id) not in llms:
+                problems.append("llms.txt does not mention /%s/%s" % (kind, entry_id))
+    for file in all_pages:
+        if "fonts.googleapis.com" in read(file) or "fonts.gstatic.com" in read(file):
+            problems.append("%s still loads Google Fonts" % file.relative_to(out).as_posix())
+    for css in (out / "assets/css").glob("*.css"):
+        for url in re.findall(r'url\("?([^")]+\.woff2)"?\)', read(css)):
+            if not (css.parent / url).resolve().exists():
+                problems.append("css font missing: %s" % url)
 
     return problems
 
@@ -1130,12 +1701,15 @@ def main() -> int:
     chronicles = section_ids(source_data, "CHRONICLES", ["CLASS_STARTERS"])
     build_fields = section_fields(source_data, "BUILDS", ["GUIDES"])
     guide_fields = section_fields(source_data, "GUIDES", ["RUNEWORDS"])
+    chronicle_fields = section_fields(source_data, "CHRONICLES", ["CLASS_STARTERS"])
+    build_data = build_rows(source_data)
+    chronicle_data = chronicle_rows(source_data)
     if len(builds) < 5 or len(guides) < 5 or len(chronicles) < 1:
         print("error: could not read the data.js ids (builds=%d guides=%d chronicles=%d)" % (len(builds), len(guides), len(chronicles)), file=sys.stderr)
         return 2
 
     if args.og_cards:
-        return write_og_cards(origin, builds, build_fields, guides, guide_fields)
+        return write_og_cards(origin, builds, build_fields, guides, guide_fields, chronicles, chronicle_fields)
 
     for dirname in ASSET_DIRS:
         shutil.copytree(ROOT / dirname, out / dirname)
@@ -1144,43 +1718,181 @@ def main() -> int:
         target = out / "assets/js" / js_name
         target.write_text(rewrite_js(read(target)), encoding="utf-8")
 
+    # Related pages come from links the content already contains, so nothing
+    # here has to be maintained by hand.
+    guides_by_build: dict[str, list[str]] = {entry_id: [] for entry_id in builds}
+    for guide_id in guides:
+        body = guide_fields.get(guide_id, {}).get("body", "")
+        for mention in re.findall(r"build\.html\?b=([A-Za-z0-9_-]+)", body):
+            if mention in guides_by_build and guide_id not in guides_by_build[mention]:
+                guides_by_build[mention].append(guide_id)
+    builds_by_class: dict[str, list[str]] = {}
+    for entry_id in builds:
+        builds_by_class.setdefault(build_fields.get(entry_id, {}).get("class", ""), []).append(entry_id)
+    runs_by_build = {
+        chronicle_fields[entry_id].get("build", ""): entry_id
+        for entry_id in chronicles
+        if chronicle_fields[entry_id].get("build")
+    }
+
+    def build_related(entry_id: str) -> list[tuple[str, str, str]]:
+        rows = [
+            (
+                "/guide/" + guide_id,
+                guide_fields.get(guide_id, {}).get("title", guide_id),
+                guide_fields.get(guide_id, {}).get("category", "Guide"),
+            )
+            for guide_id in guides_by_build.get(entry_id, [])[:3]
+        ]
+        cls = build_fields.get(entry_id, {}).get("class", "")
+        rows += [
+            ("/build/" + other, build_fields.get(other, {}).get("name", other), "Same class")
+            for other in builds_by_class.get(cls, [])
+            if other != entry_id
+        ]
+        return rows[:6]
+
+    def guide_related(entry_id: str) -> list[tuple[str, str, str]]:
+        rows: list[tuple[str, str, str]] = []
+        seen: set[str] = set()
+        body = guide_fields.get(entry_id, {}).get("body", "")
+        for mention in re.findall(r"build\.html\?b=([A-Za-z0-9_-]+)", body):
+            if mention in build_fields and mention not in seen:
+                seen.add(mention)
+                rows.append(("/build/" + mention, build_fields[mention].get("name", mention), "Build"))
+        category = guide_fields.get(entry_id, {}).get("category", "")
+        rows += [
+            ("/guide/" + other, guide_fields.get(other, {}).get("title", other), category)
+            for other in guides
+            if other != entry_id and guide_fields.get(other, {}).get("category") == category
+        ]
+        return rows[:6]
+
+    def chronicle_related(entry_id: str) -> list[tuple[str, str, str]]:
+        return [
+            (
+                "/chronicle/" + other,
+                chronicle_fields.get(other, {}).get("title", other),
+                "%s \u00b7 %s"
+                % (
+                    chronicle_fields.get(other, {}).get("character", ""),
+                    chronicle_fields.get(other, {}).get("className", ""),
+                ),
+            )
+            for other in chronicles
+            if other != entry_id
+        ]
+
+    catalog = {
+        "/builds": [
+            ("/build/" + entry_id, build_fields.get(entry_id, {}).get("name", entry_id)) for entry_id in builds
+        ],
+        "/guides": [
+            ("/guide/" + entry_id, guide_fields.get(entry_id, {}).get("title", entry_id)) for entry_id in guides
+        ],
+        "/chronicles": [
+            ("/chronicle/" + entry_id, chronicle_fields.get(entry_id, {}).get("title", entry_id))
+            for entry_id in chronicles
+        ],
+    }
+
     for page in PAGE_FILES:
         text = read(ROOT / page)
         if page in SHELL_PAGES:
             text = text.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
-        (out / page).write_text(rewrite_page(text, page, origin), encoding="utf-8")
+        (out / page).write_text(rewrite_page(text, page, origin, catalog), encoding="utf-8")
 
-    # One real page per build and per guide, with its own head and summary.
+    # One real page per build, guide and chronicle, with its own head and page.
     titles: dict[str, str] = {}
-    for kind, ids, fields, shell_file in (
-        ("build", builds, build_fields, "build.html"),
-        ("guide", guides, guide_fields, "guide.html"),
+    for kind, ids, fields, rows, shell_file, related in (
+        ("build", builds, build_fields, build_data, "build.html", build_related),
+        ("guide", guides, guide_fields, {}, "guide.html", guide_related),
+        ("chronicle", chronicles, chronicle_fields, chronicle_data, "chronicle.html", chronicle_related),
     ):
         folder = out / kind
         folder.mkdir(parents=True, exist_ok=True)
         shell = read(ROOT / shell_file)
         for entry_id in ids:
-            values = fields.get(entry_id, {})
-            page, meta = build_detail_page(shell, kind, entry_id, values, origin)
+            run = None
+            if kind == "build" and runs_by_build.get(entry_id):
+                run_id = runs_by_build[entry_id]
+                run = dict(chronicle_fields.get(run_id, {}), id=run_id)
+            page, meta = detail_page(
+                shell,
+                kind,
+                entry_id,
+                fields.get(entry_id, {}),
+                rows.get(entry_id, {}),
+                origin,
+                related(entry_id),
+                run,
+            )
             (folder / (entry_id + ".html")).write_text(page, encoding="utf-8")
             titles[meta["path"]] = meta["title"]
 
     not_found = read(ROOT / "404.html")
-    not_found = not_found.replace("</head>", '<meta name="robots" content="noindex">\n<meta name="theme-color" content="' + THEME_COLOR + '">\n</head>', 1)
+    not_found = not_found.replace(
+        "</head>",
+        '<meta name="robots" content="noindex">\n<meta name="theme-color" content="' + THEME_COLOR + '">\n</head>',
+        1,
+    )
+    # Workers serves this file for any unmatched path, so its links have to be
+    # root-relative: a relative assets/ URL would resolve under /deep/path/.
+    not_found = ATTR_RE.sub(rewrite_attr, not_found)
     (out / "404.html").write_text(not_found, encoding="utf-8")
 
-    (out / "sitemap.xml").write_text(build_sitemap(origin, builds, guides, chronicles), encoding="utf-8")
+    site_updated = max(
+        [build_fields.get(entry_id, {}).get("updated", "") for entry_id in builds]
+        + [guide_fields.get(entry_id, {}).get("updated", "") for entry_id in guides]
+        + [chronicle_fields.get(entry_id, {}).get("updated", "") for entry_id in chronicles]
+    )
+    sitemap_urls: list[tuple[str, str]] = [("/", site_updated)]
+    for page in PAGE_FILES:
+        if page == "index.html" or page in SHELL_PAGES:
+            continue
+        sitemap_urls.append((PAGE_URLS[page], site_updated))
+    sitemap_urls += [
+        ("/build/" + entry_id, build_fields.get(entry_id, {}).get("updated", site_updated)) for entry_id in builds
+    ]
+    sitemap_urls += [
+        ("/guide/" + entry_id, guide_fields.get(entry_id, {}).get("updated", site_updated)) for entry_id in guides
+    ]
+    sitemap_urls += [
+        ("/chronicle/" + entry_id, chronicle_fields.get(entry_id, {}).get("updated", site_updated))
+        for entry_id in chronicles
+    ]
+    (out / "sitemap.xml").write_text(build_sitemap(origin, sitemap_urls), encoding="utf-8")
     (out / "robots.txt").write_text(build_robots(origin), encoding="utf-8")
+    (out / "llms.txt").write_text(
+        build_llms(origin, builds, build_fields, guides, guide_fields, chronicles, chronicle_fields),
+        encoding="utf-8",
+    )
     shutil.copyfile(ROOT / "_headers", out / "_headers")
 
-    problems = check(out, origin, builds, guides, chronicles, titles, guide_fields)
+    problems = check(
+        out,
+        origin,
+        builds,
+        guides,
+        chronicles,
+        titles,
+        guide_fields,
+        build_fields=build_fields,
+        chronicle_fields=chronicle_fields,
+        build_data=build_data,
+        chronicle_data=chronicle_data,
+        sitemap_urls=sitemap_urls,
+    )
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)
     print("output:   %s" % out)
     print("pages:    %d html files" % len(list(out.rglob("*.html"))))
     print("data:     %d builds, %d guides, %d chronicles" % (len(builds), len(guides), len(chronicles)))
-    print("cards:    %d share cards, %dx%d" % (len(builds) + len(guides), CARD_W, CARD_H))
-    print("detail:   %d build pages, %d guide pages" % (len(builds), len(guides)))
+    print("cards:    %d share cards, %dx%d" % (len(builds) + len(guides) + len(chronicles), CARD_W, CARD_H))
+    print(
+        "detail:   %d build pages, %d guide pages, %d chronicle pages"
+        % (len(builds), len(guides), len(chronicles))
+    )
     print("size:     %.1f MiB" % (size / 1048576))
     if problems:
         print("\nFAILED checks (%d):" % len(problems), file=sys.stderr)

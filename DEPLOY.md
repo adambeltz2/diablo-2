@@ -34,20 +34,30 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
   canonical/Open Graph tags are generated per deploy. Workers reads `_headers` from
   the uploaded folder, same syntax as Pages.
 - Internal links use the extensionless URLs Cloudflare serves.
-- Every build and every guide has its own page (`/build/<id>`, `/guide/<id>`) with its
-  own title, description, canonical and Open Graph tags, generated from `data.js` by
-  the build. A guide's whole article is in the HTML — `body` is already finished HTML
-  in `data.js` — so it reads with JavaScript off; the build fails if any guide page is
-  missing its body.
+- Every build, guide and chronicle has its own page (`/build/<id>`, `/guide/<id>`,
+  `/chronicle/<id>`) with its own title, description, canonical and Open Graph tags,
+  generated from `data.js` by the build. The whole page is in the HTML: guides carry
+  their article, builds their skill table, gear tiers and breakpoints, chronicles
+  their chapters. The build fails if a build page is missing a skill, a gear tier, a
+  breakpoint or a tip, or if a chronicle page is missing a chapter.
 - Each of those pages shares a composed 1200×630 card of its own
-  (`assets/img/og/build-<id>.jpg`, `guide-<id>.jpg`): the illustration on the right,
+  (`assets/img/og/build-<id>.jpg`, `guide-<id>.jpg`, `chronicle-<id>.jpg`): the
+  illustration on the right,
   the name, summary and gear/power/read-time line on the left, in the site's gold on
   charcoal. They are committed art the build only checks, so a preview never crops a
   portrait.
-- Every indexable page carries JSON-LD: a `BreadcrumbList` of the trail it sits on,
-  and an `Article` on every guide. The build checks them with the rest of the metadata
-  — a page that loses its breadcrumb, or a guide whose `Article` disagrees with its
-  title, card or URL, fails the build.
+- Every indexable page carries JSON-LD: a `BreadcrumbList` of the trail it sits on;
+  an `Article` with real `datePublished` / `dateModified` on every guide and chronicle;
+  an `ItemList` on `/builds`, `/guides` and `/chronicles`; and a `WebSite` entity on
+  the home page. The build checks them with the rest of the metadata — a page that
+  loses its breadcrumb, an `Article` that disagrees with its title, card or URL or has
+  no dates, a hub `ItemList` with the wrong count, or a home page without `WebSite`
+  fails the build.
+- `sitemap.xml` dates every URL with the entry's own `updated` date (no `<priority>`,
+  no query strings), and `llms.txt` is generated beside it. Fonts are self-hosted
+  from `assets/fonts/`, so a first visit makes no third-party request.
+- `.github/workflows/build.yml` runs the same build on every push and pull request, so
+  a broken link, card or JSON-LD block fails in CI instead of in production.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 
 ## Inputs the deploy needs
@@ -57,7 +67,7 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
    final before the build runs. No `www`, no trailing slash, HTTPS only. It lives in
    the Workers Builds **build command**, not in the repository.
 2. Access to the Cloudflare account that holds the `solorpgdungeon.com` zone.
-3. Python 3.8+ and the standard library. The Workers Builds image ships Python 3.14,
+3. Python 3.10+ and the standard library (the build uses `X | None` annotations). The Workers Builds image ships Python 3.14,
    so the build command works in CI as-is. Pillow is needed only to redraw the share
    cards by hand (`--og-cards`), never for a deploy. Node is only needed for manual
    Wrangler commands on your own machine.
@@ -73,11 +83,11 @@ Expected output:
 ```
 origin:   https://metamoo.solorpgdungeon.com
 output:   .../dist
-pages:    39 html files
+pages:    42 html files
 data:     16 builds, 10 guides, 3 chronicles
-cards:    26 share cards, 1200x630
-detail:   16 build pages, 10 guide pages
-size:     ~3.9 MiB
+cards:    29 share cards, 1200x630
+detail:   16 build pages, 10 guide pages, 3 chronicle pages
+size:     ~4.5 MiB
 checks:   links, images, ids, canonical, og tags, structured data and per-page titles all resolve
 ```
 
@@ -86,8 +96,8 @@ id, guide id, class path name, canonical, per-page title, `og:image` or share ca
 wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages.
 Treat a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
-`dist/` contains only `*.html`, `build/`, `guide/`, `assets/`, `sitemap.xml`,
-`robots.txt`, `_headers` and `404.html`. Screenshots, tooling and this document are
+`dist/` contains only `*.html`, `build/`, `guide/`, `chronicle/`, `assets/`,
+`sitemap.xml`, `llms.txt`, `robots.txt`, `_headers` and `404.html`. Screenshots, tooling and this document are
 deliberately excluded.
 
 To see the built folder exactly as Workers will route it:
@@ -183,26 +193,32 @@ Also confirm:
 
 ## Known gaps (deliberate, documented so nobody hunts for them)
 
-- **Build pages still render their plan in the browser.** The name, class, summary and
-  overview are in `/build/<id>`, and guides now carry their full body, but a build's
-  skill point allocation, gear tiers, breakpoints and field notes arrive with `app.js`.
-  A reader with JavaScript off gets the article around it. Fixing it means porting those
-  renderers to the build script, or sharing one template between Python and JS — the
-  guide bodies were free because the HTML already existed.
+- **Two renderers for one page.** The build writes the whole detail page; `app.js`
+  still carries a renderer for the `?b=` / `?g=` / `?id=` fallback shells. They only
+  have to agree for those legacy URLs — the pretty URLs carry `data-static="1"` and
+  never run the JS renderer.
 - **Share cards are baked images.** They are drawn from `data.js` when a build or guide
   is added, so editing a summary or swapping class art does not change its card until
   someone reruns `python3 tools/deploy-prep.py --origin … --og-cards` and commits the
   result (Pillow, plus one download of the two OFL fonts into `.cache/og-fonts`). The
   text is not selectable and the cards are not translated or themed per category beyond
   the artwork.
-- **Chronicles keep the query-string URL** (`/chronicle?id=last-light`) and have no
-  page of their own yet. Same treatment as builds and guides when someone asks.
+- **The planner, skill tree and prompt drawer need JavaScript.** They are tools, not
+  articles: `/chronicle/<id>` carries its chapters, but the chronicle writing prompt at
+  `/chronicles#prompt-stage` is drawn in the browser.
 - **No analytics.** Add a privacy-friendly counter after launch if you want to know
   whether people use the planner or the tables.
-- **No CSP.** The site uses inline `style` attributes for class accents and Google
-  Fonts; a content-security-policy needs a pass of its own or it will break the theme,
-  and it has to allow the inline `application/ld+json` blocks the build writes.
-- **Fonts come from Google Fonts.** Self-hosting them is a small follow-up win.
+- **No CSP.** Inline `style` attributes for class accents mean `style-src` needs
+  `'unsafe-inline'`, and the inline `application/ld+json` blocks need a real-browser
+  check before a policy ships — a policy that silenced them would undo the structured
+  data. Fonts are local now, so the third-party half of the problem is gone.
+- **Assets still revalidate.** `_headers` keeps a single `Cache-Control: public,
+  max-age=0, must-revalidate` rule: filenames are not fingerprinted, Cloudflare joins
+  `Cache-Control` across overlapping rules, and its `! Header` detach is still
+  unreliable in production (reported December 2026). Hashed filenames plus disjoint
+  rules are the fix; until then every visit revalidates.
+- **Warlock breakpoint tables do not exist.** The two Warlock builds say so in their
+  own copy rather than inventing numbers; real tables need a source.
 
 ## Rollback
 
