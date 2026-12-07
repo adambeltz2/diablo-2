@@ -36,10 +36,11 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   `robots.txt`. The hostname is deliberately not committed, so every build
   passes it.
 - Output goes to `dist/` (`--out` to change it), which is disposable and
-  gitignored. Nothing writes to the source tree.
+  gitignored. Nothing writes to the source tree except `--og-cards`, which only
+  touches `assets/img/og/`.
 - The script exits non-zero if a link, image, build/guide/chronicle id, class
-  path name, canonical or `og:image` fails to resolve. Fix the source and
-  rebuild; never hand-edit `dist/`.
+  path name, canonical, `og:image` or share card fails to resolve. Fix the source
+  and rebuild; never hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
@@ -50,6 +51,22 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   from the path and falls back to `?b=` / `?g=` for old links. Adding a build or
   guide needs no new HTML file; the page exists on the next build. The old
   `build.html` / `guide.html` shells stay as fallbacks and are `noindex`.
+- Each of those pages points `og:image` (and `twitter:image`) at its own composed
+  1200×630 card — `assets/img/og/build-<id>.jpg` / `guide-<id>.jpg` — with the
+  illustration on the right and the name, summary and gear/power/read-time line on
+  the left, in Cinzel gold on the site's charcoal. The cards are committed art: the
+  deploy build never draws them, it only checks that each exists, is 1200×630, and
+  is claimed by exactly one page. Adding or renaming a build or guide, or rewriting
+  its summary, means redrawing the cards:
+
+  ```bash
+  pip install pillow   # once
+  python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com --og-cards
+  ```
+
+  That downloads the two OFL fonts once into `.cache/og-fonts/` (gitignored), draws
+  every card, deletes cards whose build or guide no longer exists, and reports the
+  total size. It is the only step that needs Pillow or a network connection.
 
 ## Content lives in `assets/js/data.js`
 

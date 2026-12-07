@@ -37,6 +37,11 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
 - Every build and every guide has its own page (`/build/<id>`, `/guide/<id>`) with its
   own title, description, canonical and Open Graph tags, generated from `data.js` by
   the build.
+- Each of those pages shares a composed 1200×630 card of its own
+  (`assets/img/og/build-<id>.jpg`, `guide-<id>.jpg`): the illustration on the right,
+  the name, summary and gear/power/read-time line on the left, in the site's gold on
+  charcoal. They are committed art the build only checks, so a preview never crops a
+  portrait.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 
 ## Inputs the deploy needs
@@ -46,9 +51,10 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
    final before the build runs. No `www`, no trailing slash, HTTPS only. It lives in
    the Workers Builds **build command**, not in the repository.
 2. Access to the Cloudflare account that holds the `solorpgdungeon.com` zone.
-3. Python 3.8+ (standard library only). The Workers Builds image ships Python 3.14,
-   so the build command works in CI as-is. Node is only needed for manual Wrangler
-   commands on your own machine.
+3. Python 3.8+ and the standard library. The Workers Builds image ships Python 3.14,
+   so the build command works in CI as-is. Pillow is needed only to redraw the share
+   cards by hand (`--og-cards`), never for a deploy. Node is only needed for manual
+   Wrangler commands on your own machine.
 
 ## 1. Check the build locally
 
@@ -63,14 +69,16 @@ origin:   https://metamoo.solorpgdungeon.com
 output:   .../dist
 pages:    39 html files
 data:     16 builds, 10 guides, 3 chronicles
+cards:    26 share cards, 1200x630
 detail:   16 build pages, 10 guide pages
-size:     ~2.0 MiB
+size:     ~3.9 MiB
 checks:   links, images, ids, canonical, og tags and per-page titles all resolve
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
-id, guide id, class path name, canonical, per-page title or `og:image` is wrong. Treat
-a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
+id, guide id, class path name, canonical, per-page title, `og:image` or share card is
+wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages.
+Treat a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
 `dist/` contains only `*.html`, `build/`, `guide/`, `assets/`, `sitemap.xml`,
 `robots.txt`, `_headers` and `404.html`. Screenshots, tooling and this document are
@@ -163,8 +171,8 @@ Also confirm:
   prefix instead, add a new **URL prefix** property for
   `https://metamoo.solorpgdungeon.com/` and submit the sitemap in that one.
 - Paste a build URL (`https://metamoo.solorpgdungeon.com/build/summoner`) into Discord
-  or a share-preview tool once. It should show that build's name, summary and class
-  illustration — not the generic Meta Moo card.
+  or a share-preview tool once. It should show that build's composed card — its name,
+  class, summary and art — not the generic Meta Moo card and not a cropped portrait.
 
 ## Known gaps (deliberate, documented so nobody hunts for them)
 
@@ -173,9 +181,12 @@ Also confirm:
   text arrives with the JavaScript. Google renders JS, so this ranks; a reader with
   JavaScript off gets the summary and links. Build pages are the same: the plan renders
   in the browser, the name, class, summary and overview are in the file.
-- **Per-page OG images are still the shared illustrations.** Cards use the class
-  illustration for builds and the category banner for guides, which is accurate but not
-  a composed 1200×630 card per build. That is the next step if the shares matter.
+- **Share cards are baked images.** They are drawn from `data.js` when a build or guide
+  is added, so editing a summary or swapping class art does not change its card until
+  someone reruns `python3 tools/deploy-prep.py --origin … --og-cards` and commits the
+  result (Pillow, plus one download of the two OFL fonts into `.cache/og-fonts`). The
+  text is not selectable and the cards are not translated or themed per category beyond
+  the artwork.
 - **Chronicles keep the query-string URL** (`/chronicle?id=last-light`) and have no
   page of their own yet. Same treatment as builds and guides when someone asks.
 - **No analytics.** Add a privacy-friendly counter after launch if you want to know
