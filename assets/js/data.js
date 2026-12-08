@@ -936,7 +936,7 @@ const BUILDS = [
   },
   {
     id: "demon-binder",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
     name: "Demon Binder Warlock",
     class: "Warlock",
     archetype: "Summoner",
@@ -964,20 +964,22 @@ const BUILDS = [
     gear: {
       starter: [
         "Any weapon with +skills — the demons do the damage, not the weapon",
-        "Ancient's Pledge (Ral Ort Tal) in any shield",
+        "A grimoire with +Warlock skills in the off-hand — the class's own item, and it rolls +1–3 class skills",
+        "Ancient's Pledge (Ral Ort Tal) in a shield if you have no tome yet",
         "Lore (Ort Sol) in a 2-socket helm",
         "Stealth (Tal Eth) for movement and cast rate",
         "Act 2 Nightmare Defensive mercenary with Insight (Ral Tir Tal Sol)"
       ],
       mid: [
         "Spirit (Tal Thul Ort Amn) sword, and a Spirit shield if your gear reaches a Monarch",
+        "A grimoire with +skills staff mods beats a plain shield until Spirit's +2 is online",
         "Smoke (Nef Lum) once Hell resistances start hurting",
         "A +skills amulet and resistance rings",
         "Treachery (Shael Thul Lem) on the mercenary"
       ],
       endgame: [
         "Heart of the Oak (Ko Vex Pul Thul)",
-        "Spirit Monarch with 35% FCR",
+        "A Blasphemous Grimoire with Warlock staff mods, or Spirit Monarch with 35% FCR if you want the block",
         "Harlequin Crest, Arachnid Mesh, Mara's Kaleidoscope",
         "Two Stone of Jordan",
         "Call to Arms (Amn Ral Mal Ist Ohm) on swap",
@@ -990,8 +992,8 @@ const BUILDS = [
       note: "Energy is a trap: the summon tree is cheap to cast, and Blood Oath's cost is paid in life, not mana."
     },
     breakpoints: [
-      { label: "FCR", value: "No Warlock table on the metrics page yet — stack it for faster re-summons and marks" },
-      { label: "FHR", value: "86% is the caster target; Spirit covers most of it" },
+      { label: "FCR", value: "75% for 10 frames, 125% for 9 — the Warlock casts on the Necromancer's frames" },
+      { label: "FHR", value: "39% for 8 frames is the cheap step; 86% takes you to 6" },
       { label: "Resistances", value: "75% all in Hell, overstacked for Conviction" },
       { label: "Skill budget", value: "99 of 110 points — the rest into Blood Boil" }
     ],
@@ -1007,7 +1009,7 @@ const BUILDS = [
       "Three bodies means you are rarely the one taking hits",
       "Self-contained tree: no points outside it are required"
     ],
-    cons: ["Damage is spread across pets, so it ramps slowly", "Upkeep is paid in life", "No published breakpoint tables for the class yet"],
+    cons: ["Damage is spread across pets, so it ramps slowly", "Upkeep is paid in life", "Cast rate only speeds up your marks and re-summons, never the demons' attacks"],
     tips: [
       "Bind Demon is a charm, not a kill: pick the monster you would least like to fight.",
       "There is no settled Warlock meta yet — this is the shape that works with no gear, and the one to experiment from."
@@ -1015,7 +1017,7 @@ const BUILDS = [
   },
   {
     id: "eldritch-blade",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
     name: "Eldritch Blade Warlock",
     class: "Warlock",
     archetype: "Melee caster",
@@ -1041,13 +1043,14 @@ const BUILDS = [
     gear: {
       starter: [
         "The fastest one-hander you can equip — base speed before damage",
-        "Ancient's Pledge (Ral Ort Tal) in any shield",
+        "Ancient's Pledge (Ral Ort Tal) in any shield, or a grimoire with +Warlock skills if you would rather have skills than block",
         "Lore (Ort Sol) in a 2-socket helm",
         "Stealth (Tal Eth) for movement",
         "Any ring with life leech and resistances"
       ],
       mid: [
         "Spirit (Tal Thul Ort Amn) sword for the +skills, or an elite fast base",
+        "A grimoire with +skills staff mods if you are not leaning on shield block",
         "Smoke (Nef Lum) or Treachery (Shael Thul Lem)",
         "Raven Frost and Gore Rider",
         "Laying of Hands or Bloodfist"
@@ -1067,10 +1070,10 @@ const BUILDS = [
       note: "The ward scales with points, not attributes. Every point in Energy is a point of life you will spend in melee."
     },
     breakpoints: [
-      { label: "Attack speed", value: "Weapon base first — off-weapon IAS is a bonus, not the breakpoint" },
-      { label: "FCR", value: "Only for re-warding and hexes; no Warlock table published yet" },
-      { label: "FHR", value: "86% keeps you out of stun-lock inside a pack" },
-      { label: "Block", value: "75% if you run a shield" }
+      { label: "Attack speed", value: "Weapon base first, then off-weapon IAS — the dagger decides your frames" },
+      { label: "FCR", value: "75% for 10 frames, 125% for 9 — worth it only if you re-ward and hex between swings" },
+      { label: "FHR", value: "39% for 8 frames; 86% takes you to 6, which is out of stun-lock inside a pack" },
+      { label: "Block", value: "75% if you run a shield — a grimoire cannot block" }
     ],
     playstyle: [
       "Ward first, then Cleave — the ward is the only armour the class has.",
@@ -1079,7 +1082,7 @@ const BUILDS = [
       "Hex the pack before you commit; a softened pack is a shorter fight."
     ],
     pros: ["Real single-target damage", "Scales with a good weapon", "Blade Warp is an escape most melee builds do not get"],
-    cons: ["Fragile with the ward down", "Wants a weapon the demon build does not", "Melee without published breakpoint tables for the class"],
+    cons: ["Fragile with the ward down", "Wants a weapon the demon build does not", "No published Warlock IAS table — the weapon base decides your frames"],
     tips: [
       "Refresh Psychic Ward between packs; it is cheap, and it is the difference between a fight and a corpse run.",
       "If you cannot keep the ward up, the Demon Binder is the better solo character."
@@ -1663,6 +1666,7 @@ const FCR_TABLES = [
   { id: "sorc-lightning", label: "Sorceress — Lightning / Chain Lightning", values: [0, 7, 15, 23, 35, 52, 78, 117, 194], frames: [19, 18, 17, 16, 15, 14, 13, 12, 11] },
   { id: "paladin", label: "Paladin", values: [0, 9, 18, 30, 48, 75, 125], frames: [15, 14, 13, 12, 11, 10, 9] },
   { id: "necromancer", label: "Necromancer", values: [0, 9, 18, 30, 48, 75, 125], frames: [15, 14, 13, 12, 11, 10, 9] },
+  { id: "warlock", label: "Warlock", values: [0, 9, 18, 30, 48, 75, 125], frames: [15, 14, 13, 12, 11, 10, 9] },
   { id: "necro-vampire", label: "Necromancer — Vampire form", values: [0, 6, 11, 18, 24, 35, 48, 65, 86, 120, 180], frames: [23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13] },
   { id: "barbarian", label: "Barbarian", values: [0, 9, 20, 37, 63, 105, 200], frames: [13, 12, 11, 10, 9, 8, 7] },
   { id: "assassin", label: "Assassin", values: [0, 8, 16, 27, 42, 65, 102, 174], frames: [16, 15, 14, 13, 12, 11, 10, 9] },
@@ -1679,6 +1683,7 @@ const FHR_TABLES = [
   { id: "druid-wolf", label: "Druid — Werewolf", values: [0, 9, 20, 42, 86], frames: [7, 6, 5, 4, 3] },
   { id: "druid-bear", label: "Druid — Werebear", values: [0, 5, 10, 16, 24, 37, 54, 86, 152], frames: [13, 12, 11, 10, 9, 8, 7, 6, 5] },
   { id: "necromancer", label: "Necromancer", values: [0, 5, 10, 16, 26, 39, 56, 86, 152], frames: [13, 12, 11, 10, 9, 8, 7, 6, 5] },
+  { id: "warlock", label: "Warlock", values: [0, 5, 10, 16, 26, 39, 56, 86, 152], frames: [13, 12, 11, 10, 9, 8, 7, 6, 5] },
   { id: "paladin", label: "Paladin", values: [0, 7, 15, 27, 48, 86, 200], frames: [9, 8, 7, 6, 5, 4, 3] },
   { id: "sorceress", label: "Sorceress", values: [0, 5, 9, 14, 20, 30, 42, 60, 86, 142], frames: [15, 14, 13, 12, 11, 10, 9, 8, 7, 6] }
 ];
@@ -3634,12 +3639,12 @@ const CLASS_STARTERS = {
     gear: [
       {
         slot: "Weapon",
-        find: "Any wand, staff or sword with +skills. A Lore-tier caster weapon is enough for Hell.",
+        find: "Any dagger, wand or one-handed sword with +skills; a Lore-tier caster weapon is enough for Hell. A two-hander (staff, polearm, maul) works too — Levitation Mastery holds it in one hand — but then the off-hand has to be a grimoire, because a two-hander leaves no room for a shield.",
         why: "The demons do the damage and nothing in the tree scales off your weapon's base damage."
       },
       {
         slot: "Off-hand",
-        find: "A shield with resistances first, then Spirit (Tal Thul Ort Amn) in a Monarch once the Strength is there.",
+        find: "A grimoire with +Warlock skills first — it is the class's own off-hand and rolls +1–3 class skills — then a shield with resistances, and Spirit (Tal Thul Ort Amn) in a Monarch once the Strength is there.",
         why: "+2 skills applies to every summon, every mastery and every mark at once."
       },
       {

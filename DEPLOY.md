@@ -221,9 +221,6 @@ Also confirm:
   `Cache-Control` across overlapping rules, and its `! Header` detach is still
   unreliable in production (reported December 2026). Hashed filenames plus disjoint
   rules are the fix; until then every visit revalidates.
-- **Warlock breakpoint tables do not exist.** The two Warlock builds say so in their
-  own copy rather than inventing numbers; real tables need a source.
-
 ## Rollback
 
 The Worker → **Deployments** (or **Version History**) → pick the previous version →
