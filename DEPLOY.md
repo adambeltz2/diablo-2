@@ -54,10 +54,13 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
   no dates, a hub `ItemList` with the wrong count, or a home page without `WebSite`
   fails the build.
 - `sitemap.xml` dates every URL with the entry's own `updated` date (no `<priority>`,
-  no query strings), and `llms.txt` is generated beside it. Fonts are self-hosted
+  no query strings), and `llms.txt` is generated beside it. `/plan` is the exception:
+  it is `noindex` (the document is built in the browser from the saved plan), so it
+  is in `llms.txt` but not the sitemap. Fonts are self-hosted
   from `assets/fonts/`, so a first visit makes no third-party request.
 - `.github/workflows/build.yml` runs the same build on every push and pull request, so
-  a broken link, card or JSON-LD block fails in CI instead of in production.
+  a broken link, card, JSON-LD block or a `data.js` value missing from its page fails
+  in CI instead of in production.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 
 ## Inputs the deploy needs
@@ -88,12 +91,13 @@ data:     16 builds, 10 guides, 3 chronicles
 cards:    29 share cards, 1200x630
 detail:   16 build pages, 10 guide pages, 3 chronicle pages
 size:     ~4.5 MiB
-checks:   links, images, ids, canonical, og tags, structured data and per-page titles all resolve
+checks:   links, ids, metadata, structured data, sitemap and every data.js value on its own page pass
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
 id, guide id, class path name, canonical, per-page title, `og:image` or share card is
-wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages.
+wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages
+— or if a value an entry holds is missing from the page built for it.
 Treat a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
 `dist/` contains only `*.html`, `build/`, `guide/`, `chronicle/`, `assets/`,

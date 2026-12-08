@@ -39,8 +39,10 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   gitignored. Nothing writes to the source tree except `--og-cards`, which only
   touches `assets/img/og/`.
 - The script exits non-zero if a link, image, build/guide/chronicle id, class
-  path name, canonical, `og:image` or share card fails to resolve. Fix the source
-  and rebuild; never hand-edit `dist/`.
+  path name, canonical, `og:image` or share card fails to resolve. It also
+  checks every value an entry holds against the page built for it, so a field a
+  page builder drops — or a page that went stale against an edited entry — fails
+  too. Fix the source and rebuild; never hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
@@ -57,6 +59,9 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   / `?id=` for old links. Adding an entry needs no new HTML file; the page exists
   on the next build. The old `build.html` / `guide.html` / `chronicle.html`
   shells stay as fallbacks: no canonical, `noindex`, out of the sitemap.
+  `plan.html` is `noindex` too, for a different reason — `app.js` builds the
+  document from the saved plan, so with JavaScript off it holds an empty
+  article — but it keeps its canonical, because it has one URL of its own.
 - Each of those pages points `og:image` (and `twitter:image`) at its own composed
   1200×630 card — `assets/img/og/build-<id>.jpg`, `guide-<id>.jpg`,
   `chronicle-<id>.jpg` — with the illustration on the right and the name, summary
@@ -83,12 +88,15 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   The check fails if a page loses its breadcrumb, if an item does not resolve or the
   trail does not end on the page, if an `Article` disagrees with its head tags or has
   no dates, if a hub `ItemList` has the wrong count, or if home loses its `WebSite`.
-  Adding a static page means adding it to `PAGE_FILES` **and** `PAGE_TRAILS`.
-  `404.html` and the three fallback shells carry none.
+  Adding a static page means adding it to `PAGE_FILES` **and** `PAGE_TRAILS`,
+  unless it belongs in `UNINDEXED_PAGES` (the fallback shells and `/plan`).
+  `404.html`, the three fallback shells and `/plan` carry none.
 - `sitemap.xml` and `llms.txt` are written from the same data. Each `<url>` takes
   the entry's own `updated` date as `lastmod` — never the build date — and there is
   no `<priority>`. `llms.txt` is a plain-text map of every page for assistants and
-  crawlers that read one; the build checks that every entry is in it.
+  crawlers that read one; the build checks that every entry is in it. `/plan` is
+  the one page in `llms.txt` and not in `sitemap.xml`: it is `noindex`, and the
+  build fails if a noindex page is listed.
 - Fonts are self-hosted: two variable woff2 files in `assets/fonts/`, declared in
   `@font-face` rules at the top of `styles.css` and preloaded in every page head.
   Do not add a Google Fonts link back — the build fails if a page loads one.

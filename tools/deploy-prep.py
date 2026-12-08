@@ -72,12 +72,20 @@ DETAIL_PAGES = {"build.html", "guide.html", "chronicle.html"}
 # sitemap, and noindex.
 SHELL_PAGES = {"build.html", "guide.html", "chronicle.html"}
 
+# Pages a crawler should not index: the fallback shells above, plus `/plan`,
+# which app.js assembles from the visitor's own saved plan and so is an empty
+# document with JavaScript off. They stay linked (and `/plan` stays in
+# llms.txt, which says what it becomes in a browser), but they are noindex, out
+# of the sitemap and carry no structured data describing a page they cannot
+# render.
+UNINDEXED_PAGES = SHELL_PAGES | {"plan.html"}
+
 PAGE_URLS = {p: ("/" if p == "index.html" else "/" + p[: -len(".html")]) for p in PAGE_FILES}
 
 # Structured data: the trail each page sits on, home first and the page itself
 # last. Every indexable page carries a BreadcrumbList built from this, and every
-# guide also carries an Article. `404.html` and the `build.html` / `guide.html`
-# fallback shells describe no page of their own and carry neither.
+# guide also carries an Article. `404.html`, the fallback shells and `/plan`
+# (see UNINDEXED_PAGES) describe no page a crawler should index and carry neither.
 PAGE_TRAILS = {
     "/": [("/", "Home")],
     "/builds": [("/", "Home"), ("/builds", "Builds")],
@@ -87,7 +95,6 @@ PAGE_TRAILS = {
     "/chronicles": [("/", "Home"), ("/chronicles", "Chronicles")],
     "/start": [("/", "Home"), ("/start", "Start a class")],
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
-    "/plan": [("/", "Home"), ("/build-planner", "Build planner"), ("/plan", "Character guide")],
 }
 
 # The one game these pages are about, as a schema.org thing. The guides and
@@ -573,8 +580,8 @@ def rewrite_page(text: str, page: str, origin: str, catalog: dict[str, list[tupl
         desc,
         canonical=page not in DETAIL_PAGES,
     )
-    if page not in SHELL_PAGES:
-        # The fallback shells have no page of their own to describe.
+    if page not in UNINDEXED_PAGES:
+        # The fallback shells and /plan have no page of their own to describe.
         structured = [breadcrumb(origin, PAGE_TRAILS[path])]
         if path in catalog:
             # The hub pages already list these in order; saying so is free.
@@ -1224,8 +1231,9 @@ def build_llms(
 ) -> str:
     """A plain-text map of the site for assistants and crawlers that read one.
 
-    Every URL here is also in sitemap.xml; this file only adds one sentence per
-    page so a reader can tell which page answers which question.
+    Every indexable URL here is also in sitemap.xml; this file only adds one
+    sentence per page so a reader can tell which page answers which question.
+    `/plan` is the one exception, and says so in its own line: it is noindex.
     """
     lines = [
         "# Meta Moo",
@@ -1318,6 +1326,107 @@ def local_target(url: str) -> str:
     return path + ".html"
 
 
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def visible_text(markup: str) -> str:
+    """The words a reader sees: tags dropped, entities decoded, spaces collapsed."""
+    return " ".join(html.unescape(TAG_RE.sub(" ", markup)).split())
+
+
+def text_runs(markup: str) -> list[str]:
+    """Each run of text between tags, the way `visible_text` would show it."""
+    return [
+        run
+        for run in (" ".join(html.unescape(part).split()) for part in TAG_RE.split(markup))
+        if run
+    ]
+
+
+def page_values(fields: dict[str, str], rows: dict, kind: str) -> list[tuple[str, str]]:
+    """Every value from data.js that one prerendered page has to show.
+
+    The page builders are the only thing that turns data.js into HTML, so a
+    field one of them forgets, or a page that goes stale against an edited
+    entry, shows up as a value missing from its own page. Values are compared
+    as text with the tags stripped, so a value may sit in a table cell, a list
+    item, a chip or a paragraph without this having to know which.
+    """
+    values: list[tuple[str, str]] = []
+
+    def add(label: str, value) -> None:
+        text = " ".join(str(value or "").split())
+        if text:
+            values.append((label, text))
+
+    if kind == "build":
+        for key in ("name", "summary", "overview", "class", "archetype"):
+            add(key, fields.get(key))
+        if fields.get("gearNeed"):
+            add("gear need", gear_label(int(fields["gearNeed"])))
+        if fields.get("power"):
+            add("power", "Power %s/5" % fields["power"])
+        if fields.get("solo"):
+            add("solo", "Solo %s/5" % fields["solo"])
+        if fields.get("onlineBy"):
+            add("onlineBy", online_label(int(fields["onlineBy"])))
+        for damage in rows.get("damage", []):
+            add("damage", "%s damage" % damage)
+        for skill in rows.get("skills", []):
+            add("skill name", skill["name"])
+            add("skill points", skill["pts"])
+            add("skill note", skill["note"])
+        for tier, items in rows.get("gear", {}).items():
+            for item in items:
+                add("gear (%s)" % tier, item)
+        for step in rows.get("playstyle", []):
+            add("playstyle step", step)
+        for item in rows.get("pros", []):
+            add("strength", item)
+        for item in rows.get("cons", []):
+            add("weakness", item)
+        for item in rows.get("tips", []):
+            add("field note", item)
+        for breakpoint in rows.get("breakpoints", []):
+            add("breakpoint label", breakpoint["label"])
+            add("breakpoint value", breakpoint["value"])
+        add("stat plan", rows.get("stats", {}).get("plan"))
+        add("stat note", rows.get("stats", {}).get("note"))
+        add("solo note", rows.get("solo_note"))
+    elif kind == "chronicle":
+        for key in ("title", "tagline", "quote", "character", "className", "era"):
+            add(key, fields.get(key))
+        for label, value in rows.get("sheet", []):
+            add("sheet label", label)
+            add("sheet value", value)
+        for chapter in rows.get("chapters", []):
+            add("chapter title", chapter["title"])
+            for run in text_runs(chapter["body"]):
+                add("chapter text", run)
+        for run in text_runs(rows.get("closing", "")):
+            add("closing text", run)
+    else:
+        for key in ("title", "summary", "category"):
+            add(key, fields.get(key))
+        if fields.get("readTime"):
+            add("read time", "%s minute read" % fields["readTime"])
+        if fields.get("updated"):
+            add("updated line", "Updated " + pretty_date(fields["updated"]))
+        for run in text_runs(fields.get("body", "")):
+            add("body text", run)
+    return values
+
+
+def missing_from_page(label: str, values: list[tuple[str, str]], text: str) -> list[str]:
+    """The values from data.js that a prerendered page does not show."""
+    shown = visible_text(text)
+    return [
+        "%s does not show its %s: %r" % (label, name, value[:80])
+        for name, value in values
+        if value not in shown
+    ]
+
+
 def check(
     out: Path,
     origin: str,
@@ -1340,7 +1449,6 @@ def check(
     problems: list[str] = []
     build_ids, guide_ids, chronicle_ids = set(builds), set(guides), set(chronicles)
 
-    shell_pages = sorted(out.glob("*.html"))
     all_pages = sorted(out.rglob("*.html"))
 
     for file in all_pages:
@@ -1375,9 +1483,10 @@ def check(
         if attr in not_found_text:
             problems.append("404.html still uses the relative link %s" % attr)
 
-    for file in shell_pages:
-        if file.name in SHELL_PAGES and 'name="robots"' not in read(file):
-            problems.append("%s should be noindex now that builds and guides have pages" % file.name)
+    for name in sorted(UNINDEXED_PAGES):
+        robots = re.search(r'<meta name="robots" content="([^"]*)"', read(out / name))
+        if not robots or "noindex" not in robots.group(1):
+            problems.append("%s should be noindex" % name)
 
     # CSS images
     for css in (out / "assets/css").glob("*.css"):
@@ -1476,7 +1585,7 @@ def check(
     for file in all_pages:
         rel = file.relative_to(out).as_posix()
         text = read(file)
-        if rel == "404.html" or rel in SHELL_PAGES:
+        if rel == "404.html" or rel in UNINDEXED_PAGES:
             if JSON_LD_RE.search(text):
                 problems.append("%s is noindex and should not carry structured data" % rel)
             continue
@@ -1593,6 +1702,13 @@ def check(
                 problems.append("build %s is missing %r from its page" % (entry_id, probe))
         if 'data-static="1"' not in text:
             problems.append("build %s is not marked as prerendered" % entry_id)
+        # Every value, not just the first row of each section: this is what
+        # makes an edit to data.js show up in CI when the page builder misses it.
+        problems += missing_from_page(
+            "build %s" % entry_id,
+            page_values(build_fields.get(entry_id, {}), rows, "build"),
+            text,
+        )
 
     # every chronicle has a page of its own, with its chapters in it
     for entry_id in chronicles:
@@ -1613,6 +1729,25 @@ def check(
             problems.append("chronicle %s is missing its closing" % entry_id)
         if 'data-static="1"' not in text:
             problems.append("chronicle %s is not marked as prerendered" % entry_id)
+        problems += missing_from_page(
+            "chronicle %s" % entry_id,
+            page_values(chronicle_fields.get(entry_id, {}), rows, "chronicle"),
+            text,
+        )
+
+    # a guide page carries its whole article, and every word of it is on the page
+    for entry_id in guides:
+        target = out / "guide" / (entry_id + ".html")
+        if not target.exists():
+            problems.append("missing prerendered page guide/%s.html" % entry_id)
+            continue
+        text = read(target)
+        fields = guide_fields.get(entry_id, {})
+        if 'data-static="1"' not in text:
+            problems.append("guide %s is not marked as prerendered" % entry_id)
+        problems += missing_from_page(
+            "guide %s" % entry_id, page_values(fields, {}, "guide"), text
+        )
 
     # the hub pages describe the list they show, and home says what the site is
     for name, count in (("builds.html", len(builds)), ("guides.html", len(guides)), ("chronicles.html", len(chronicles))):
@@ -1644,6 +1779,13 @@ def check(
             problems.append("sitemap.xml lastmod for %s is %s, not %s" % (path, dates_by_loc[loc], lastmod))
     if len(locs) != len(sitemap_urls):
         problems.append("sitemap.xml has %d urls, not %d" % (len(locs), len(sitemap_urls)))
+    # a noindex page has no business in the sitemap
+    for loc in locs:
+        target = out / local_target(loc[len(origin):])
+        if not target.exists():
+            continue
+        if re.search(r'<meta name="robots" content="[^"]*noindex', read(target)):
+            problems.append("sitemap.xml lists %s, which is noindex" % loc[len(origin):])
 
     # llms.txt points at every page, and no page loads a third-party font
     llms = read(out / "llms.txt")
@@ -1798,7 +1940,7 @@ def main() -> int:
 
     for page in PAGE_FILES:
         text = read(ROOT / page)
-        if page in SHELL_PAGES:
+        if page in UNINDEXED_PAGES:
             text = text.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
         (out / page).write_text(rewrite_page(text, page, origin, catalog), encoding="utf-8")
 
@@ -1848,7 +1990,7 @@ def main() -> int:
     )
     sitemap_urls: list[tuple[str, str]] = [("/", site_updated)]
     for page in PAGE_FILES:
-        if page == "index.html" or page in SHELL_PAGES:
+        if page == "index.html" or page in UNINDEXED_PAGES:
             continue
         sitemap_urls.append((PAGE_URLS[page], site_updated))
     sitemap_urls += [
@@ -1899,7 +2041,7 @@ def main() -> int:
         for problem in problems:
             print("  - %s" % problem, file=sys.stderr)
         return 1
-    print("checks:   links, images, ids, canonical, og tags, structured data and per-page titles all resolve")
+    print("checks:   links, ids, metadata, structured data, sitemap and every data.js value on its own page pass")
     return 0
 
 
