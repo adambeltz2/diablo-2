@@ -1056,7 +1056,7 @@ const BUILDS = [
         "Laying of Hands or Bloodfist"
       ],
       endgame: [
-        "Grief (Eth Tir Lo Mal Ral) in a Phase Blade if your class can hold a sword, otherwise the fastest elite one-hander you find",
+        "Grief (Eth Tir Lo Mal Ral) in a Phase Blade — the Warlock can hold a sword, and a Phase Blade never needs a repair",
         "Fortitude (El Sol Dol Lo)",
         "Chains of Honor (Dol Um Ber Ist)",
         "Andariel's Visage or Harlequin Crest",

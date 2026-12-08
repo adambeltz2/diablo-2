@@ -261,6 +261,25 @@ def jpeg_size(path: Path) -> tuple[int, int] | None:
     return None
 
 
+def class_names(source: str) -> list[str]:
+    """CLASS_ORDER: the classes a path and a breakpoint row are promised for."""
+    m = re.search(r"^const CLASS_ORDER = \[([^\]]*)\]", source, re.M)
+    return js_strings(m.group(1)) if m else []
+
+
+def table_rows(source: str, name: str) -> dict[str, str]:
+    """id -> label for one breakpoint table array (FCR_TABLES, FHR_TABLES)."""
+    marker = "const %s = [" % name
+    if marker not in source:
+        return {}
+    start = source.index(marker)
+    end = source.index("];", start)
+    return {
+        m.group(1): m.group(2)
+        for m in re.finditer(r'\{ id: "([^"]+)", label: "([^"]+)"', source[start:end])
+    }
+
+
 def section_fields(source: str, name: str, next_names: list[str]) -> dict[str, dict[str, str]]:
     """id -> the single-line text fields of that entry, for head metadata."""
     start = source.index("const %s = [" % name)
@@ -1440,6 +1459,7 @@ def check(
     build_data: dict[str, dict] | None = None,
     chronicle_data: dict[str, dict] | None = None,
     sitemap_urls: list[tuple[str, str]] | None = None,
+    source_data: str = "",
 ) -> list[str]:
     build_fields = build_fields or {}
     chronicle_fields = chronicle_fields or {}
@@ -1674,6 +1694,21 @@ def check(
                     problems.append("%s %s has no %s date" % (kind, entry_id, key))
                 elif value > date.today().isoformat():
                     problems.append("%s %s has a %s in the future (%s)" % (kind, entry_id, key, value))
+
+    # every class the site names has a row in both breakpoint tables: the
+    # metrics page and the build copy quote them, so a class without one is a
+    # class with no numbers to quote
+    if source_data:
+        classes = class_names(source_data)
+        if not classes:
+            problems.append("data.js has no CLASS_ORDER")
+        for name in ("FCR_TABLES", "FHR_TABLES"):
+            rows = table_rows(source_data, name)
+            if not rows:
+                problems.append("%s has no rows" % name)
+            for cls in classes:
+                if cls.lower() not in rows:
+                    problems.append("%s has no row in %s" % (cls, name))
 
     # a build page carries its plan, not only its summary
     for entry_id in builds:
@@ -2024,6 +2059,7 @@ def main() -> int:
         build_data=build_data,
         chronicle_data=chronicle_data,
         sitemap_urls=sitemap_urls,
+        source_data=source_data,
     )
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)
@@ -2041,7 +2077,10 @@ def main() -> int:
         for problem in problems:
             print("  - %s" % problem, file=sys.stderr)
         return 1
-    print("checks:   links, ids, metadata, structured data, sitemap and every data.js value on its own page pass")
+    print(
+        "checks:   links, ids, metadata, structured data, sitemap, a breakpoint row for every "
+        "class and every data.js value on its own page pass"
+    )
     return 0
 
 

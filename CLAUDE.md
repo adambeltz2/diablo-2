@@ -42,7 +42,9 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   path name, canonical, `og:image` or share card fails to resolve. It also
   checks every value an entry holds against the page built for it, so a field a
   page builder drops — or a page that went stale against an edited entry — fails
-  too. Fix the source and rebuild; never hand-edit `dist/`.
+  too, and that every class in `CLASS_ORDER` has a row in both `FCR_TABLES` and
+  `FHR_TABLES`, because the metrics page and the build copy quote them. Fix the
+  source and rebuild; never hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never

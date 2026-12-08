@@ -91,13 +91,14 @@ data:     16 builds, 10 guides, 3 chronicles
 cards:    29 share cards, 1200x630
 detail:   16 build pages, 10 guide pages, 3 chronicle pages
 size:     ~4.5 MiB
-checks:   links, ids, metadata, structured data, sitemap and every data.js value on its own page pass
+checks:   links, ids, metadata, structured data, sitemap, a breakpoint row for every class and every data.js value on its own page pass
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
 id, guide id, class path name, canonical, per-page title, `og:image` or share card is
 wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages
-— or if a value an entry holds is missing from the page built for it.
+— or if a value an entry holds is missing from the page built for it, or if a class
+in `CLASS_ORDER` has no row in `FCR_TABLES` or `FHR_TABLES`.
 Treat a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
 `dist/` contains only `*.html`, `build/`, `guide/`, `chronicle/`, `assets/`,
