@@ -1524,7 +1524,7 @@
     function card(a) {
       const link = a.buildId
         ? '<a class="head-action" href="build.html?b=' + esc(a.buildId) + '">' + esc(a.name) + " build →</a>"
-        : '<a class="head-action" href="skill-tree.html">Map it in the builder →</a>';
+        : '<a class="head-action" href="skill-tree.html">Map it in the builder →</a> <span class="muted">no build page yet</span>';
       return (
         '<article class="start-card panel">' +
         '<span class="start-tag">' + esc(a.fit) + "</span>" +

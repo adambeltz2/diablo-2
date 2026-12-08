@@ -42,9 +42,11 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   path name, canonical, `og:image` or share card fails to resolve. It also
   checks every value an entry holds against the page built for it, so a field a
   page builder drops — or a page that went stale against an edited entry — fails
-  too, and that every class in `CLASS_ORDER` has a row in both `FCR_TABLES` and
-  `FHR_TABLES`, because the metrics page and the build copy quote them. Fix the
-  source and rebuild; never hand-edit `dist/`.
+  too, that every class in `CLASS_ORDER` has a row in both `FCR_TABLES` and
+  `FHR_TABLES`, because the metrics page and the build copy quote them, and that
+  every class path links only builds of its own class and every build page is
+  linked from a path, a chronicle or a guide. Fix the source and rebuild; never
+  hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
@@ -132,8 +134,9 @@ dispatches on that attribute and renders the page body.
 - `CLASS_STARTERS` is the class onboarding path: one entry per class in
   `CLASS_ORDER`, alphabetical, each with `archetypes` (3), `focus` (6),
   `levels` (6 bands: take / skip / why), `opening` (10 points), `gear` (8
-  slots), `avoid` (4). `primaryBuild: ""` is valid and hides the build button —
-  use it when that path has no finished build page.
+  slots), `avoid` (4). `buildId: ""` and `primaryBuild: ""` are valid — the
+  card then says there is no build page yet and points at the skill-tree builder
+  — so use them when that path has no finished build page.
 - Reference data: `FCR_TABLES`, `FHR_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
   `RUNE_FARMING`, `SUNDERS`, `AREAS`. The skill tree and planner read
   `SKILL_TREES`, `SKILL_SLOTS` and `CLASS_STATS`.

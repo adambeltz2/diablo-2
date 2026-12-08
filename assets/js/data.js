@@ -1087,6 +1087,90 @@ const BUILDS = [
       "Refresh Psychic Ward between packs; it is cheap, and it is the difference between a fight and a corpse run.",
       "If you cannot keep the ward up, the Demon Binder is the better solo character."
     ]
+  },
+  {
+    id: "chaos-warlock",
+    updated: "2026-12-08",
+    name: "Chaos Warlock",
+    class: "Warlock",
+    archetype: "Area caster",
+    damage: ["Fire", "Poison"],
+    power: 4,
+    gearNeed: 3,
+    onlineBy: 30,
+    solo: { rating: 3, note: "Clears a packed room from behind three sigils, but it wants cast rate and resistances before Hell and the payoff is at level 30." },
+    summary:
+      "Ring of Fire and Flame Wave cover the floor, Miasma Chain rots what survives, and Apocalypse at 30 turns a prepared room into corpses.",
+    overview:
+      "The chaos tree is the Warlock's caster tree and the one that plays least like the other two: no pets to body-block for you, no ward to eat the first hit, just ground effects with a wind-up that you place ahead of the pack. Ring of Fire at 6 and Flame Wave at 18 are the fire line, Miasma Bolt at 1 and Miasma Chain at 12 are the poison line, and the three sigils layer a slow and a damage patch under both. Apocalypse at 30 is the reason to play it — it wants Flame Wave and Sigil: Death, and it converts a room you have already prepared into corpses. It comes online later than the other two Warlocks and it is the one that rewards positioning.",
+    skills: [
+      { name: "Apocalypse", pts: "20", note: "The level-30 payoff. Place it on a pack already standing in your sigils, never on a fresh room." },
+      { name: "Flame Wave", pts: "20", note: "Your clear: a wide line of fire, and an Apocalypse synergy." },
+      { name: "Ring of Fire", pts: "20", note: "Cheap fire around you, and the Flame Wave synergy." },
+      { name: "Miasma Chain", pts: "20", note: "Poison that spreads between packed monsters — the answer to fire immunes." },
+      { name: "Miasma Bolt", pts: "20", note: "Single target and the door to the chain; also what you cast while everything else is on cooldown." },
+      { name: "Enhanced Entropy", pts: "7", note: "Every spare point multiplies the poison line, which is the half of your damage a fire immune cannot stop." },
+      { name: "Sigil: Lethargy", pts: "1", note: "Slows the pack inside your ground effects instead of letting it walk out of them." },
+      { name: "Sigil: Rancor", pts: "1", note: "The prerequisite for Sigil: Death, and a cheap second layer in a doorway." },
+      { name: "Sigil: Death", pts: "1", note: "One point for the prerequisite; Apocalypse is where the damage goes." }
+    ],
+    gear: {
+      starter: [
+        "Any wand, dagger or one-handed sword with +skills — the spells do the damage, not the weapon",
+        "A grimoire with +Warlock skills in the off-hand; it is the class's own item and rolls +1–3 class skills",
+        "Lore (Ort Sol) in a 2-socket helm",
+        "Stealth (Tal Eth) for the cast rate and the movement",
+        "Faster Cast Rate rings and a resistance amulet"
+      ],
+      mid: [
+        "Spirit (Tal Thul Ort Amn) sword for the +2 skills, or a Wizardspike if one drops — 50% cast rate on its own",
+        "A grimoire with +skills staff mods, or Spirit (Tal Thul Ort Amn) in a Monarch once the Strength is there",
+        "Skin of the Vipermagi for the cast rate and the resistances",
+        "Magefist and one 10% Faster Cast Rate ring",
+        "Smoke (Nef Lum) until the Hell resistance penalty is covered"
+      ],
+      endgame: [
+        "Heart of the Oak (Ko Vex Pul Thul)",
+        "A Blasphemous Grimoire with Warlock staff mods",
+        "Chains of Honor (Dol Um Ber Ist), or keep Skin of the Vipermagi if you would rather have the cast rate",
+        "Harlequin Crest, Arachnid Mesh, Mara's Kaleidoscope",
+        "Two Stone of Jordan",
+        "Flame Rift sunder for the fire immunes, Rotting Fissure if you lean on the miasma line",
+        "Call to Arms (Amn Ral Mal Ist Ohm) on swap"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength for a Monarch if you run Spirit, everything else into Vitality.",
+      note: "Energy is the same trap it is on the other two Warlocks: Insight on the mercenary pays for the spells, and the points are worth more as life."
+    },
+    breakpoints: [
+      { label: "FCR", value: "75% for 10 frames, 125% for 9 — the Warlock casts on the Necromancer's frames, and this build feels every one" },
+      { label: "FHR", value: "39% for 8 frames; 86% takes you to 6, which is what keeps a cast from being cancelled in a pack" },
+      { label: "Resistances", value: "75% all in Hell — you have no ward and no pet soaking hits for you" },
+      { label: "Skill budget", value: "110 of 110 points — the tree is tight enough that nothing is spare" }
+    ],
+    playstyle: [
+      "Lead with Sigil: Lethargy where the pack will walk, then Ring of Fire and Flame Wave onto it.",
+      "Miasma Chain the fire immunes instead of waiting them out; the poison line is why the build has two elements.",
+      "Apocalypse is a finisher, not an opener: cast it on a pack that is already slowed and already burning.",
+      "Never stand still to finish a cast — the Warlock has no instant spell, so every cast is a commitment.",
+      "Keep the sigils in front of you, not under you; they are ground effects and they do not care who stands in them."
+    ],
+    pros: [
+      "Two damage types, so no single immunity wall stops it",
+      "Clears a packed room faster than either other Warlock build",
+      "The ground effects do the work, so gear is cast rate and skills rather than a weapon"
+    ],
+    cons: [
+      "Comes online at 30, later than the demon binder",
+      "No pets and no ward, so a bad position is a corpse run",
+      "Everything has a wind-up — nothing in the tree is instant"
+    ],
+    tips: [
+      "Cast rate is the build: at 125% three spells fit in the window that used to hold two.",
+      "If the room will not hold still, the Demon Binder is the better Warlock for it.",
+      "There is no settled Warlock meta yet — this is the chaos shape, and the sigil placement is the part worth experimenting with."
+    ]
   }
 ];
 
@@ -3553,7 +3637,7 @@ const CLASS_STARTERS = {
         tagline: "The floor is the spell.",
         fit: "Third character · you like area denial",
         body: "Miasma Bolt into Miasma Chain, Ring of Fire into Flame Wave, with Sigils layered underneath it all. Apocalypse at 30 is the payoff. It comes online last and clears a marked room better than anything else in the class.",
-        buildId: ""
+        buildId: "chaos-warlock"
       }
     ],
     focusTitle: "If you want to focus on demons",
@@ -3696,7 +3780,7 @@ const CLASS_STARTERS = {
         why: "Blood Oath and Consume are paid out of your globe. The most common dead Warlock is one who spent his own life to keep pets alive that were about to be resummoned anyway."
       }
     ],
-    closing: "Take the Demon Binder first — he clears Hell without a weapon and he is the character that finds the gear the blade build wants. Both finished spreads are on their build pages, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
+    closing: "Take the Demon Binder first — he clears Hell without a weapon and he is the character that finds the gear the other two want. All three finished spreads are on their build pages, and the skill tree builder has all thirty skills with their real levels and prerequisites.",
     primaryBuild: "demon-binder"
   }
 

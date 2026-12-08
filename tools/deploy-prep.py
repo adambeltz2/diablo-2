@@ -280,6 +280,31 @@ def table_rows(source: str, name: str) -> dict[str, str]:
     }
 
 
+def class_paths(source: str) -> dict[str, list[str]]:
+    """class -> the build ids its starting path points at.
+
+    CLASS_STARTERS is keyed by class (`  Amazon: {`), and each path holds three
+    archetype cards plus one `primaryBuild`. A path with no finished build page
+    has an empty `buildId`, which is valid; what is not valid is pointing at
+    another class's build, because the card would then leave the path it sits
+    on, or naming a build that does not exist.
+    """
+    marker = "const CLASS_STARTERS = {"
+    if marker not in source:
+        return {}
+    start = source.index(marker)
+    end = source.index("\n};", start)
+    body = source[start:end]
+    marks = [(m.group(1), m.start()) for m in re.finditer(r"^  (\w+): \{", body, re.M)]
+    paths: dict[str, list[str]] = {}
+    for i, (cls, at) in enumerate(marks):
+        chunk = body[at : marks[i + 1][1] if i + 1 < len(marks) else len(body)]
+        ids = re.findall(r'buildId: "([^"]*)"', chunk)
+        ids += re.findall(r'primaryBuild: "([^"]*)"', chunk)
+        paths[cls] = [entry for entry in ids if entry]
+    return paths
+
+
 def section_fields(source: str, name: str, next_names: list[str]) -> dict[str, dict[str, str]]:
     """id -> the single-line text fields of that entry, for head metadata."""
     start = source.index("const %s = [" % name)
@@ -1710,6 +1735,34 @@ def check(
                 if cls.lower() not in rows:
                     problems.append("%s has no row in %s" % (cls, name))
 
+        # a class path only links builds of its own class, and no build page is
+        # an orphan: the path cards, the chronicles and the guides are what get
+        # a reader to a build, so a build none of them name is unreachable
+        paths = class_paths(source_data)
+        if not paths:
+            problems.append("data.js has no CLASS_STARTERS paths")
+        reachable = set(re.findall(r"/build/([A-Za-z0-9_-]+)", data_js))
+        reachable |= {x for x in re.findall(r'^    build: "([^"]+)"', source_data, re.M)}
+        for cls in classes:
+            if cls not in paths:
+                problems.append("CLASS_STARTERS has no path for %s" % cls)
+                continue
+            if not paths[cls]:
+                problems.append("%s path names no build at all" % cls)
+            for build_id in paths[cls]:
+                if build_id not in build_ids:
+                    problems.append("%s path names unknown build %r" % (cls, build_id))
+                    continue
+                owner = build_fields.get(build_id, {}).get("class", "")
+                if owner and owner != cls:
+                    problems.append("%s path links the %s build %r" % (cls, owner, build_id))
+            reachable |= set(paths[cls])
+        for entry_id in builds:
+            if entry_id not in reachable:
+                problems.append(
+                    "build %s is not linked from a path, a chronicle or a guide" % entry_id
+                )
+
     # a build page carries its plan, not only its summary
     for entry_id in builds:
         target = out / "build" / (entry_id + ".html")
@@ -2078,8 +2131,8 @@ def main() -> int:
             print("  - %s" % problem, file=sys.stderr)
         return 1
     print(
-        "checks:   links, ids, metadata, structured data, sitemap, a breakpoint row for every "
-        "class and every data.js value on its own page pass"
+        "checks:   links, ids, metadata, structured data, sitemap, a breakpoint row and a build "
+        "link for every class, and every data.js value on its own page pass"
     )
     return 0
 
