@@ -60,6 +60,7 @@ PAGE_FILES = [
     "chronicle.html",
     "start.html",
     "build-planner.html",
+    "runes.html",
     "plan.html",
 ]
 
@@ -96,6 +97,7 @@ PAGE_TRAILS = {
     "/chronicles": [("/", "Home"), ("/chronicles", "Chronicles")],
     "/start": [("/", "Home"), ("/start", "Start a class")],
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
+    "/runes": [("/", "Home"), ("/runes", "Rune checker")],
 }
 
 # The one game these pages are about, as a schema.org thing. The guides and
@@ -1414,6 +1416,8 @@ def build_llms(
         "## Reference tables",
         "",
         "- [Breakpoints, runewords and area levels](%s/metrics): the FCR and FHR tables, rune upgrades and farming spots." % origin,
+        "- [Rune checker](%s/runes): add the runes you have and see which runewords they make, with the base and the ones you are a rune short of."
+        % origin,
         "- [Skill tree](%s/skill-tree): every class tree with prerequisites and a point budget." % origin,
         "- [Build planner](%s/build-planner): spend stat points and plan gear in the browser, saved in localStorage." % origin,
         "- [Character guide](%s/plan): the saved plan written up as a document, downloadable as Markdown or printable; "
@@ -2230,6 +2234,7 @@ def check(
         "/plan",
         "/start",
         "/metrics",
+        "/runes",
     ):
         if origin + path not in llms:
             problems.append("llms.txt does not mention %s" % path)

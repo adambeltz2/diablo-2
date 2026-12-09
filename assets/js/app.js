@@ -2289,6 +2289,202 @@
     });
   }
 
+  /* ---------------- rune checker ---------------- */
+
+  /* The stash is a plain count per rune, kept in localStorage under the same
+     hcodex.* prefix as the planner so the site's stored state stays together. */
+  const RUNE_STASH_KEY = "hcodex.runes";
+
+  /* El to Zod, in ladder order, read from the cube recipe rather than repeated. */
+  function runeOrder() {
+    const order = RUNE_UPGRADES.map((row) => row[0]);
+    const last = RUNE_UPGRADES.length ? RUNE_UPGRADES[RUNE_UPGRADES.length - 1][1] : "";
+    if (last && order.indexOf(last) === -1) order.push(last);
+    return order;
+  }
+
+  function recipeRunes(word) {
+    return String(word.runes || "")
+      .split("·")
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  function loadStash() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RUNE_STASH_KEY) || "{}");
+      return saved && typeof saved === "object" ? saved : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveStash(stash) {
+    try {
+      localStorage.setItem(RUNE_STASH_KEY, JSON.stringify(stash));
+    } catch (e) {
+      /* private window or full quota: the checker still works for this visit */
+    }
+  }
+
+  function initRuneChecker() {
+    const grid = $("#rune-grid");
+    if (!grid) return;
+    const stash = loadStash();
+    const order = runeOrder();
+    const stockRow = $("#rune-stock");
+    const results = $("#rune-results");
+    const count = $("#rune-count");
+    const reset = $("#rune-reset");
+    const TIERS = [
+      ["levelling", "Levelling words"],
+      ["mid", "Mid-game words"],
+      ["endgame", "Endgame words"],
+    ];
+
+    function total() {
+      return order.reduce((sum, name) => sum + (stash[name] || 0), 0);
+    }
+
+    function addRune(name, amount) {
+      const next = (stash[name] || 0) + amount;
+      if (next > 0) stash[name] = next;
+      else delete stash[name];
+      saveStash(stash);
+      draw();
+    }
+
+    /* The same small source link the runeword table uses. */
+    function sourceLink(code) {
+      const source = (typeof RUNEWORD_SOURCES !== "undefined" && RUNEWORD_SOURCES[code]) || null;
+      if (!source) return "";
+      return (
+        ' <a class="rw-src" href="' +
+        esc(source.url) +
+        '" rel="nofollow noopener" title="Recipe source: ' +
+        esc(source.label) +
+        '"><span aria-hidden="true">↗</span><span class="sr-only">Recipe source: ' +
+        esc(source.label) +
+        "</span></a>"
+      );
+    }
+
+    /* Runes still missing for one recipe, as "2 Um" style strings. */
+    function missingRunes(runes) {
+      const need = {};
+      runes.forEach((name) => {
+        need[name] = (need[name] || 0) + 1;
+      });
+      return Object.keys(need)
+        .map((name) => ({ name, gap: need[name] - (stash[name] || 0) }))
+        .filter((entry) => entry.gap > 0)
+        .map((entry) => (entry.gap > 1 ? entry.gap + " " : "") + entry.name);
+    }
+
+    function row(word, note) {
+      return (
+        '<li class="rune-hit"><p class="rune-hit-head"><strong>' +
+        esc(word.name) +
+        '</strong><span class="rune-recipe">' +
+        esc(word.runes) +
+        sourceLink(word.src) +
+        '</span></p><p class="muted">' +
+        esc(word.base) +
+        " — " +
+        esc(word.effect) +
+        (note ? ' <span class="rune-missing">' + esc(note) + "</span>" : "") +
+        "</p></li>"
+      );
+    }
+
+    function draw() {
+      order.forEach((name) => {
+        const button = grid.querySelector('[data-rune="' + name + '"]');
+        if (!button) return;
+        const held = stash[name] || 0;
+        button.querySelector(".rune-count").textContent = held ? String(held) : "";
+        button.classList.toggle("has", held > 0);
+        button.setAttribute("aria-label", "Add " + name + (held ? " (you have " + held + ")" : ""));
+      });
+
+      const held = order.filter((name) => stash[name]);
+      stockRow.innerHTML =
+        held
+          .map(
+            (name) =>
+              '<button class="chip rune-chip" type="button" data-remove="' +
+              esc(name) +
+              '" aria-label="Remove one ' +
+              esc(name) +
+              '">' +
+              esc(name) +
+              ' <span class="rune-chip-count">×' +
+              stash[name] +
+              "</span></button>"
+          )
+          .join("") || '<span class="muted" style="font-size:0.82rem">No runes yet. Add them from the grid above.</span>';
+
+      const hits = [];
+      const short = [];
+      RUNEWORDS.forEach((word) => {
+        const missing = missingRunes(recipeRunes(word));
+        if (!missing.length) hits.push(word);
+        else if (missing.length <= 2) short.push({ word, missing });
+      });
+
+      const held_total = total();
+      count.textContent = held_total
+        ? held_total + (held_total === 1 ? " rune" : " runes") + " · " + hits.length + " runewords you can make now"
+        : "No runes in the stash yet.";
+
+      let out = "";
+      TIERS.forEach(([key, label]) => {
+        const rows = hits.filter((word) => word.tier === key);
+        if (!rows.length) return;
+        out += '<h2 class="rune-group">' + esc(label) + '</h2><ul class="rune-list">' + rows.map((word) => row(word)).join("") + "</ul>";
+      });
+      if (short.length) {
+        out +=
+          '<h2 class="rune-group">One or two runes short</h2><ul class="rune-list">' +
+          short.map((entry) => row(entry.word, "Missing " + entry.missing.join(", "))).join("") +
+          "</ul>";
+      }
+      results.innerHTML =
+        out || '<p class="muted">Nothing from the list yet — every runeword needs at least two runes, so add a few and the matches appear here.</p>';
+    }
+
+    grid.innerHTML = order
+      .map(
+        (name) =>
+          '<button class="rune-btn" type="button" data-rune="' +
+          esc(name) +
+          '" aria-label="Add ' +
+          esc(name) +
+          '"><span class="rune-btn-name">' +
+          esc(name) +
+          '</span><span class="rune-count" aria-hidden="true"></span></button>'
+      )
+      .join("");
+
+    grid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-rune]");
+      if (button) addRune(button.dataset.rune, 1);
+    });
+
+    stockRow.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove]");
+      if (button) addRune(button.dataset.remove, -1);
+    });
+
+    reset.addEventListener("click", () => {
+      Object.keys(stash).forEach((name) => delete stash[name]);
+      saveStash(stash);
+      draw();
+    });
+
+    draw();
+  }
+
   /* ---------------- boot ---------------- */
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -2311,5 +2507,6 @@
     if (page === "metrics") renderMetrics();
     if (page === "skill-tree") renderSkillTree();
     if (page === "plan") renderPlan();
+    if (page === "runes") initRuneChecker();
   });
 })();

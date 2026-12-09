@@ -2587,6 +2587,150 @@ const GUIDES = [
       <p>For a single self-found character, the torch is the bigger upgrade: +3 skills beats +1. The Annihilus is the better account item, because every character can wear it. If you only have the gear for one of the two fights, do the one your build can actually finish.</p>
       <p>The clone is a damage race with a long health bar. A character that cannot kill Hell Diablo in a reasonable time will not finish this fight before the potions run out. If that is where you are, go back to <a href="guide.html?g=ubers">the Uber guide</a> and build toward a torch first — the same gear check serves both fights.</p>
     `
+  },
+  {
+    id: "terror-zones",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "Terror Zones: the rotation, the levels, the sunders",
+    category: "Farming",
+    readTime: 7,
+    summary: "How to unlock a Terror Zone, how the timer moves it, what the raised monster level does to drops and experience, and where the sunder charms come from.",
+    body: `
+      <p>A Terror Zone is one area of the game, chosen by the game, where every monster is pushed up to the level of a high-level character. The monsters keep their types and their attacks. They gain levels, so they pay more experience and they can roll better loot. It is the reason a finished solo character stops running the same boss and starts running whatever the timer gives.</p>
+
+      <h2>How you unlock one</h2>
+      <p>Terror Zones are per character and per difficulty. Beat Baal in that difficulty with that character, and that difficulty's Terror Zones turn on. Normal, Nightmare and Hell each unlock on their own. Classic characters and Classic games never get them.</p>
+      <ul>
+        <li>The unlock is the Baal kill, not the level. A level 80 character who has not finished Nightmare has no Nightmare Terror Zones.</li>
+        <li>In offline play the option is a tick box in the Game Creation settings. The setting in the pause menu only decides whether the zones are drawn on the map.</li>
+        <li>A Terror Zone is never forced on you. A game played with the option off is the game you had before they existed.</li>
+      </ul>
+
+      <h2>The timer</h2>
+      <p>The zone changes on a timer — half an hour in the current rotation — and you do not choose it. That is the design: the farm moves, and you either follow it or run something else until it moves back.</p>
+      <ul>
+        <li>Level a character inside the zone every time it changes. A zone you clear in five minutes is worth more than one you clear in fifteen.</li>
+        <li>Watch the clock, not the map. Starting a long zone with two minutes left on it wastes the walk.</li>
+        <li>The timer keeps running while you sit in town, so plan the next game around the next zone.</li>
+      </ul>
+
+      <h2>The level the monsters get</h2>
+      <p>The zone's monster level is set from the level of the character who created the game, plus two. It never drops below the level the area already had, so a level 85 area is never made worse. Normal monsters stop at the cap for the difficulty, and champions and uniques go a little past it.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Difficulty</th><th>Normal monsters</th><th>Champions</th><th>Uniques</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Normal</td><td>45</td><td>47</td><td>48</td></tr>
+          <tr><td class="strong">Nightmare</td><td>71</td><td>73</td><td>74</td></tr>
+          <tr><td class="strong">Hell</td><td>96</td><td>98</td><td>99</td></tr>
+        </tbody>
+      </table></div>
+      <p>Read the table as a ceiling, not a promise. A level 82 character in a Hell Terror Zone meets level 84 monsters; a level 95 character meets 96, which is the cap. The base is the level of the character who made the game, so the zone does not drop to the level of whoever walks in later.</p>
+
+      <h2>What the raised level buys you</h2>
+      <p>Monster level decides both the treasure class a monster can roll and the experience it pays. Because Terror Zone monsters sit near your own level, the penalty for killing monsters far below you does not apply, and the experience stays at close to full value. That is why the last levels of a run are spent in Terror Zones instead of on a boss.</p>
+      <p>The same level is what lifts the drop table. A monster in a Hell Terror Zone at level 96 can roll items that the same monster type could never roll in its home area. You are not farming a different monster; you are farming the same monster with a better roll.</p>
+
+      <h2>Sunder charms</h2>
+      <p>Sunder charms drop in Hell Terror Zones only, from champions, uniques, super uniques and bosses, and they need character level 75 to equip. A Terror Zone in Normal or Nightmare pays experience and nothing else, which is worth knowing before you spend an evening there looking for a charm.</p>
+      <p>Read <a href="guide.html?g=sunders">the sunder charm guide</a> before you wear one. Each charm cuts your own resistance to the damage type it breaks, and no amount of clear speed is worth a death to a cold wave you did not see coming.</p>
+
+      <h2>Which zone to run</h2>
+      <ul>
+        <li><strong>Clear speed first.</strong> A zone your build clears in four minutes beats the famous one you clear in twelve.</li>
+        <li><strong>Level 85 areas gain the most.</strong> Their monsters already start high, and the cap is the same 96 for every zone. The <a href="metrics.html#areas">area table</a> lists them with their waypoints.</li>
+        <li><strong>Then density.</strong> Open areas with packs close together pay better than a long corridor with one elite at the end.</li>
+        <li><strong>Then immunity.</strong> A sunder charm, a second damage type or a mercenary that can kill — pick one before you enter a zone built on the damage type you lack.</li>
+      </ul>
+      <p>When the timer lands somewhere your character cannot clear — corridor archers against a melee build, or a zone built on the damage type you do not have — do not force it. Run a level 85 area, farm keys, or wait. The zone comes back around.</p>
+
+      <h2>The solo checklist</h2>
+      <ul>
+        <li>Baal dead in the difficulty you want to farm, with the character doing the farming.</li>
+        <li>Resistances positive in Hell before the first pull. A Terror Zone monster hits harder than the area did.</li>
+        <li>Level 75 for a sunder charm, and the resistances to survive its penalty.</li>
+        <li>A way out: a movement skill, a town portal at the entrance, or both.</li>
+        <li>A stash tab that stays empty, so a death costs the character and not the account.</li>
+      </ul>
+      <p>Builds that clear a rotating zone without help: the <a href="build.html?b=javazon">Javazon</a>, the <a href="build.html?b=summoner">Summoner</a>, the <a href="build.html?b=blizzard">Blizzard sorceress</a> and the <a href="build.html?b=trapper">Trapper</a>. For the runes a zone pays, read the <a href="guide.html?g=rune-farming">rune farming guide</a>. For a character that can lose everything, read <a href="guide.html?g=hardcore">the hardcore guide</a>.</p>
+    `
+  },
+  {
+    id: "hardcore",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "Hardcore: one death, no exceptions",
+    category: "Solo play",
+    readTime: 8,
+    summary: "What a hardcore death takes from you, what never crosses between hardcore and softcore, and the habits that carry a solo character through Hell.",
+    body: `
+      <p>Hardcore is the same game with one rule changed: a dead character stays dead. Everything else — the zones, the drops, the ladder, the shared stash — works as it does on softcore, which is exactly why the mode is worth playing. The risk is not a stat penalty. It is the run.</p>
+
+      <h2>What a death takes</h2>
+      <p>A hardcore character that dies cannot be played again. It stays on the character list as a ghost, with its name and its final level, and nothing brings it back. Blizzard does not restore hardcore characters.</p>
+      <ul>
+        <li><strong>The character, its level and its skill points.</strong> All of it goes at once.</li>
+        <li><strong>Everything it was wearing and carrying.</strong> Equipped gear stays on the corpse. Another player in the same game can loot the body if you allow it in the party menu; solo, there is nobody to do that, so treat the body as gone.</li>
+        <li><strong>The personal stash.</strong> It belongs to the character.</li>
+        <li><strong>The shared stash survives.</strong> That is the one place a death does not reach. Anything you care about belongs there before the fight, not after it.</li>
+      </ul>
+
+      <h2>Nothing crosses the line</h2>
+      <ul>
+        <li>Hardcore and softcore characters never play together. They are separate games, separate ladders and separate shared stashes.</li>
+        <li>The mode is chosen when the character is made and cannot be changed. A softcore character cannot become hardcore, and a hardcore character cannot be retired to softcore.</li>
+        <li>At the end of a ladder season, hardcore ladder characters move to hardcore non-ladder. They never land in softcore.</li>
+        <li>The shared-stash tabs from a season become withdraw-only, and they are overwritten at the end of the next season. Take what you want out of them.</li>
+      </ul>
+
+      <h2>Build for the walk home</h2>
+      <p>The builds on this site are written for softcore damage first. On hardcore, three things move ahead of damage in the order you spend gear on them.</p>
+      <ul>
+        <li><strong>Resistances.</strong> Hell is a −100% penalty, so a character that was capped in Nightmare walks in at −25%. Ancient's Pledge in a three-socket shield is still the cheapest fix in the game, and Smoke is the second.</li>
+        <li><strong>A way out.</strong> Teleport, a movement skill, or a town portal cast at the door of every room. A character that cannot leave a bad pull is a character that dies to one.</li>
+        <li><strong>Life, hit recovery and cannot be frozen.</strong> Rhyme and a decent life total turn one bad frame into a walk away.</li>
+      </ul>
+      <p>Avoid any plan that needs you to stand still in a pack before the gear is there. Melee and bow builds are not worse on hardcore, but they are later: the same build that clears Hell at 75 on softcore wants 80 and better resistances here.</p>
+
+      <h2>The habits</h2>
+      <ul>
+        <li><strong>Portal first.</strong> Cast a town portal at the entrance of a room, then clear it. It costs a scroll and it is the whole difference between a scare and a funeral.</li>
+        <li><strong>Clear towards your escape.</strong> Fight with the cleared ground behind you, not in front of you.</li>
+        <li><strong>Never teleport blind.</strong> A Teleport into a room you have not seen is a coin toss with your character.</li>
+        <li><strong>Read the pack before you swing.</strong> Extra fast, might and fanaticism on the same pack kills characters that out-gear it.</li>
+        <li><strong>Leave the game when the fight is lost.</strong> Save and Exit keeps the character alive. This is a last resort, not a plan, and it should not be the only thing between you and a death.</li>
+      </ul>
+
+      <h2>Levelling without a net</h2>
+      <p>The level bands matter more here, because being under-levelled is the most common cause of a death. Use the <a href="guide.html?g=difficulty-gates">difficulty gates</a>: leave Normal around 40 and Nightmare around 68, and be honest about the second number.</p>
+      <ul>
+        <li>In offline play, run a lower player count than you would on softcore. More monster life is more time in the pack.</li>
+        <li>Farm where you can retreat: the Pit, the Ancient Tunnels and the Countess all let you back out of a bad room.</li>
+        <li>Keep a second set of gear in the shared stash, so a death costs one character's kit and not the account's.</li>
+      </ul>
+
+      <h2>Terror Zones and sunder charms on hardcore</h2>
+      <p>Both work exactly as they do on softcore: Terror Zones after Baal, per character and per difficulty, and sunder charms from Hell Terror Zones at level 75. The difference is the price of the sunder penalty. A charm sets an immune monster's resistance to 95%, and it takes 70–90% of your own resistance to that element with it. Overstack resistances before you wear one, and never wear one in a zone you have not cleared before. The <a href="guide.html?g=terror-zones">Terror Zone guide</a> has the rotations and the level caps.</p>
+
+      <h2>What to play first</h2>
+      <ul>
+        <li><strong>Something that kills from a distance or behind a wall of bodies:</strong> the <a href="build.html?b=summoner">Summoner</a>, the <a href="build.html?b=trapper">Trapper</a>, the <a href="build.html?b=javazon">Javazon</a> and the <a href="build.html?b=blizzard">Blizzard sorceress</a> all give you time to see a pack before it reaches you.</li>
+        <li><strong>Something with a shield and a heal:</strong> the <a href="build.html?b=hammerdin">Hammerdin</a> is slower to start and very hard to kill once it has resistances.</li>
+        <li><strong>Melee and bow builds second.</strong> They are the builds that teach the game, and they are also the builds that die while learning it.</li>
+      </ul>
+
+      <h2>Offline insurance</h2>
+      <p>Single-player hardcore exists, and its save files live on your disk. Copying the character folder before a session is possible. Treat that as insurance and not as part of the mode: if the death is the point, a backup is a softcore character with extra steps. The habits above are what the rest of this site assumes.</p>
+
+      <h2>Before Hell, check these</h2>
+      <ul>
+        <li>Fire, cold and lightning resistance positive before the first Hell monster, ideally close to capped after the −100%.</li>
+        <li>Level 75, so a sunder charm is an option and not a wasted drop.</li>
+        <li>A town portal scroll on the belt, and a way to move out of a pack.</li>
+        <li>Nothing you would miss in the personal stash.</li>
+      </ul>
+      <p>If you want the numbers behind the penalties, the <a href="metrics.html">metrics page</a> has them. If you want the order to do things in, start from the <a href="guide.html?g=difficulty-gates">difficulty gates</a>.</p>
+    `
   }
 ];
 

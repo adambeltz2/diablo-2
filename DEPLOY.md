@@ -98,12 +98,12 @@ Expected output:
 ```
 origin:   https://metamoo.solorpgdungeon.com
 output:   .../dist
-pages:    55 html files
-data:     24 builds, 15 guides, 3 chronicles
-cards:    42 share cards, 1200x630
-search:   50 entries
-detail:   24 build pages, 15 guide pages, 3 chronicle pages
-size:     ~5.7 MiB
+pages:    58 html files
+data:     24 builds, 17 guides, 3 chronicles
+cards:    44 share cards, 1200x630
+search:   53 entries
+detail:   24 build pages, 17 guide pages, 3 chronicle pages
+size:     ~5.5 MiB
 checks:   links, ids, metadata, structured data, sitemap, search index, a breakpoint row, a build link and a sunder charm for every class, and every data.js value on its own page pass
 ```
 
