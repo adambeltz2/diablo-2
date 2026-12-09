@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diablo II: Resurrected Metrics — Meta Moo</title>
-<meta name="description" content="Diablo II: Resurrected reference tables — FCR and FHR breakpoints, runewords, rune upgrades, sunder charms and level 85 areas.">
+<meta name="description" content="Diablo II: Resurrected reference tables — FCR, FHR and IAS breakpoints, runewords, rune upgrades, sunder charms and level 85 areas with their Hell monster level.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,11 +94,20 @@
         </p>
         <div class="tables-grid" id="fhr-tables"></div>
 
+        <h2 style="font-size:1.32rem;margin:48px 0 18px">Increased attack speed</h2>
+        <p class="muted" style="max-width:70ch;margin-bottom:22px">
+          These are standard attacks with a weapon whose base speed modifier is 0 — a normal one-handed
+          swing, or a bow for the Amazon. A faster base (−20) needs far less IAS; a slower one (+20) needs
+          much more. The javelin row is the exception: the Amazon's own javelins are −10 bases, so that row
+          lists their numbers. Whirlwind, Dragon Talon and both wereforms use their own tables, and while
+          shifted only IAS on the weapon counts.
+        </p>
+        <div class="tables-grid" id="ias-tables"></div>
+
         <div class="callout" style="margin-top:32px">
-          <strong>About attack speed:</strong> IAS breakpoints depend on the class, the weapon base and
-          whether the skill uses the standard table. Whirlwind and wereform attacks only count IAS on the
-          weapon itself. Check a dedicated calculator for your exact base rather than trusting a single
-          number from a guide.
+          <strong>Read the base before the number:</strong> a breakpoint only holds for the weapon class it
+          was measured on. Check the base's speed modifier on the item, then find the row. The Warlock row
+          follows the Necromancer's attack animations.
         </div>
       </div>
 
@@ -188,11 +197,12 @@
         <p class="lead" style="max-width:70ch">
           Level 85 areas can drop every item in the game, which makes them the default farming targets
           when the Terror Zone rotation is somewhere your build cannot clear. Patch 2.4 added a large
-          number of new ones, especially in Acts III and V.
+          number of new ones, especially in Acts III and V. Every area below is level 85 in Hell; a
+          Terror Zone raises its monsters to about your level plus two, capped at 96.
         </p>
         <div class="table-wrap" style="margin-top:26px">
           <table class="data">
-            <thead><tr><th>Act</th><th>Area</th><th>Nearest waypoint</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Act</th><th>Area</th><th>Hell level</th><th>Nearest waypoint</th><th>Notes</th></tr></thead>
             <tbody id="area-rows"></tbody>
           </table>
         </div>

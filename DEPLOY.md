@@ -37,7 +37,7 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
 - Every build, guide and chronicle has its own page (`/build/<id>`, `/guide/<id>`,
   `/chronicle/<id>`) with its own title, description, canonical and Open Graph tags,
   generated from `data.js` by the build. The whole page is in the HTML: guides carry
-  their article, builds their skill table, gear tiers and breakpoints, chronicles
+  their article, builds their skill table, gear tiers, breakpoints and sunder charm, chronicles
   their chapters. The build fails if a build page is missing a skill, a gear tier, a
   breakpoint or a tip, or if a chronicle page is missing a chapter.
 - Each of those pages shares a composed 1200×630 card of its own
@@ -56,7 +56,9 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
 - `sitemap.xml` dates every URL with the entry's own `updated` date (no `<priority>`,
   no query strings), and `llms.txt` is generated beside it. `/plan` is the exception:
   it is `noindex` (the document is built in the browser from the saved plan), so it
-  is in `llms.txt` but not the sitemap. Fonts are self-hosted
+  is in `llms.txt` but not the sitemap. `search-index.json` is written beside them:
+  one row per page the sitemap lists, which the header's search box fetches the
+  first time it opens. Fonts are self-hosted
   from `assets/fonts/`, so a first visit makes no third-party request.
 - `.github/workflows/build.yml` runs the same build on every push and pull request, so
   a broken link, card, JSON-LD block or a `data.js` value missing from its page fails
@@ -86,23 +88,25 @@ Expected output:
 ```
 origin:   https://metamoo.solorpgdungeon.com
 output:   .../dist
-pages:    43 html files
-data:     17 builds, 10 guides, 3 chronicles
-cards:    30 share cards, 1200x630
-detail:   17 build pages, 10 guide pages, 3 chronicle pages
-size:     ~4.6 MiB
-checks:   links, ids, metadata, structured data, sitemap, a breakpoint row and a build link for every class, and every data.js value on its own page pass
+pages:    55 html files
+data:     24 builds, 15 guides, 3 chronicles
+cards:    42 share cards, 1200x630
+search:   50 entries
+detail:   24 build pages, 15 guide pages, 3 chronicle pages
+size:     ~5.7 MiB
+checks:   links, ids, metadata, structured data, sitemap, search index, a breakpoint row, a build link and a sunder charm for every class, and every data.js value on its own page pass
 ```
 
 The script exits non-zero and lists the problems if any internal link, image, build
 id, guide id, class path name, canonical, per-page title, `og:image` or share card is
 wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages
-— or if a value an entry holds is missing from the page built for it, or if a class in `CLASS_ORDER` has no row in `FCR_TABLES` or `FHR_TABLES`, or if a
-class path links a build of another class or a build page nothing links to.
+— or if a value an entry holds is missing from the page built for it, or if a class in `CLASS_ORDER` has no row in `FCR_TABLES`, `FHR_TABLES` or `IAS_TABLES`, or if an `AREAS` entry has no Hell level, or if a
+class path links a build of another class or a build page nothing links to, or if a build names a sunder charm that does not break one of its own damage
+types, or if `search-index.json` misses, repeats or misdirects a page.
 Treat a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
 `dist/` contains only `*.html`, `build/`, `guide/`, `chronicle/`, `assets/`,
-`sitemap.xml`, `llms.txt`, `robots.txt`, `_headers` and `404.html`. Screenshots, tooling and this document are
+`sitemap.xml`, `llms.txt`, `search-index.json`, `robots.txt`, `_headers` and `404.html`. Screenshots, tooling and this document are
 deliberately excluded.
 
 To see the built folder exactly as Workers will route it:

@@ -42,11 +42,14 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   path name, canonical, `og:image` or share card fails to resolve. It also
   checks every value an entry holds against the page built for it, so a field a
   page builder drops — or a page that went stale against an edited entry — fails
-  too, that every class in `CLASS_ORDER` has a row in both `FCR_TABLES` and
-  `FHR_TABLES`, because the metrics page and the build copy quote them, and that
-  every class path links only builds of its own class and every build page is
-  linked from a path, a chronicle or a guide. Fix the source and rebuild; never
-  hand-edit `dist/`.
+  too, that every class in `CLASS_ORDER` has a row in `FCR_TABLES`,
+  `FHR_TABLES` and `IAS_TABLES`, because the metrics page and the build copy
+  quote them, that every `AREAS` entry states its Hell monster level, and that
+  every class path links only builds of its own class, every build page is
+  linked from a path, a chronicle or a guide, and the search index lists exactly
+  the pages the sitemap lists. Every build also names one sunder charm, and the
+  build fails if that charm is not in `SUNDERS` or does not break a damage type
+  the build deals. Fix the source and rebuild; never hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
@@ -56,7 +59,7 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   description, canonical, Open Graph tags and full content, all generated from
   `data.js`. Guides carry their whole article (`body` is already finished HTML);
   builds carry the skill table, gear tiers, playstyle, strengths, weaknesses,
-  stat plan, breakpoints and field notes; chronicles carry the sheet, every
+  stat plan, breakpoints, the sunder charm and field notes; chronicles carry the sheet, every
   chapter and the closing. Each of those pages is marked `data-static="1"`, so
   `app.js` stands down and the browser does not re-render what is already in the
   file. `app.js` still reads the id from the path and falls back to `?b=` / `?g=`
@@ -101,6 +104,11 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   crawlers that read one; the build checks that every entry is in it. `/plan` is
   the one page in `llms.txt` and not in `sitemap.xml`: it is `noindex`, and the
   build fails if a noindex page is listed.
+- `search-index.json` is the file the box in the header searches: one row per
+  page the sitemap lists (`url`, `title`, `section`, `text`), no `/plan` and no
+  fallback shell. `app.js` fetches it the first time the box opens; a source
+  checkout that was never built has no such file and the box says so. The build
+  fails if a row is missing, repeated, has no title, or points at no page.
 - Fonts are self-hosted: two variable woff2 files in `assets/fonts/`, declared in
   `@font-face` rules at the top of `styles.css` and preloaded in every page head.
   Do not add a Google Fonts link back — the build fails if a page loads one.
@@ -121,8 +129,10 @@ dispatches on that attribute and renders the page body.
   future date, and it must never be the build date.
 - A build object carries `id`, `name`, `class`, `archetype`, `damage[]`,
   `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
-  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `playstyle[]`,
-  `pros[]`, `cons[]`, `tips[]`.
+  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `sunder{charm,why}`,
+  `playstyle[]`, `pros[]`, `cons[]`, `tips[]`. The `charm` must be one of
+  `SUNDERS` and must break one of the build's `damage` types; it shows in its own
+  panel on the build page.
 - A guide's `body` is a backtick template literal of finished HTML, indented six
   spaces and closed by a line with four spaces and a backtick. The build copies it
   into `/guide/<id>` unchanged and rewrites its links like any other, so links
@@ -137,7 +147,7 @@ dispatches on that attribute and renders the page body.
   slots), `avoid` (4). `buildId: ""` and `primaryBuild: ""` are valid — the
   card then says there is no build page yet and points at the skill-tree builder
   — so use them when that path has no finished build page.
-- Reference data: `FCR_TABLES`, `FHR_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
+- Reference data: `FCR_TABLES`, `FHR_TABLES`, `IAS_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
   `RUNE_FARMING`, `SUNDERS`, `AREAS`. The skill tree and planner read
   `SKILL_TREES`, `SKILL_SLOTS` and `CLASS_STATS`.
 - Class names are the eight in `CLASS_ORDER`; art is

@@ -305,6 +305,19 @@ def class_paths(source: str) -> dict[str, list[str]]:
     return paths
 
 
+def sunder_rows(source: str) -> dict[str, str]:
+    """charm -> the damage type it breaks, from SUNDERS."""
+    marker = "const SUNDERS = ["
+    if marker not in source:
+        return {}
+    start = source.index(marker)
+    end = source.index("];", start)
+    return {
+        m.group(1): m.group(2)
+        for m in re.finditer(r'name: "([^"]*)", breaks: "([^"]*)"', source[start:end])
+    }
+
+
 def section_fields(source: str, name: str, next_names: list[str]) -> dict[str, dict[str, str]]:
     """id -> the single-line text fields of that entry, for head metadata."""
     start = source.index("const %s = [" % name)
@@ -410,6 +423,10 @@ def build_rows(source: str) -> dict[str, dict]:
                     field_block(chunk, "breakpoints"),
                 )
             ],
+            "sunder": {
+                "charm": (re.search(r'charm: "([^"]*)"', field_block(chunk, "sunder")) or [None, ""])[1],
+                "why": (re.search(r'why: "([^"]*)"', field_block(chunk, "sunder")) or [None, ""])[1],
+            },
             "playstyle": js_strings(field_block(chunk, "playstyle")),
             "pros": js_strings(field_block(chunk, "pros")),
             "cons": js_strings(field_block(chunk, "cons")),
@@ -742,6 +759,15 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
         % (html.escape(bp["label"]), html.escape(bp["value"]))
         for bp in rows.get("breakpoints", [])
     )
+    sunder = rows.get("sunder", {})
+    sunder_panel = ""
+    if sunder.get("charm"):
+        sunder_panel = (
+            '<div class="panel panel-stack"><h3>Sunder charm</h3>'
+            '<div class="stat-row"><span>Charm</span><strong>%s</strong></div>'
+            '<p class="muted" style="margin:14px 0 0">%s</p>'
+            '<p class="muted" style="margin:12px 0 0"><a href="/guide/sunders">How a sunder works →</a></p></div>'
+        ) % (html.escape(sunder["charm"]), html.escape(sunder.get("why", "")))
     stats = rows.get("stats", {})
     run_panel = ""
     if run:
@@ -800,7 +826,7 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
         '<div class="panel panel-stack"><h3>Stat points</h3><p class="muted">'
         + html.escape(stats.get("plan", "")) + "</p>"
         '<div class="stat-row"><span>Note</span><strong>' + html.escape(stats.get("note", "")) + "</strong></div></div>"
-        '<div class="panel panel-stack"><h3>Breakpoints</h3>' + breakpoints + "</div>"
+        '<div class="panel panel-stack"><h3>Breakpoints</h3>' + breakpoints + "</div>" + sunder_panel +
         '<div class="panel panel-stack"><h3>Field notes</h3><ul class="plain-list">' + tips + "</ul></div>"
         "</aside></div></div>"
     )
@@ -1340,6 +1366,79 @@ def build_llms(
     return "\n".join(lines) + "\n"
 
 
+def page_entry(rel: str, out: Path) -> dict[str, str]:
+    """One search row for a page that is not built from a data.js entry."""
+    text = read(out / rel)
+    title = re.search(r"<title>(.*?)</title>", text, re.S)
+    label = html.unescape(title.group(1)) if title else rel
+    label = label.split(" — ")[0].strip() or rel
+    desc = re.search(r'<meta name="description" content="([^"]*)"', text)
+    return {
+        "url": page_path(rel),
+        "title": label,
+        "section": "Page",
+        "text": html.unescape(desc.group(1)) if desc else "",
+    }
+
+
+def build_search_index(
+    builds: list[str],
+    build_fields: dict[str, dict[str, str]],
+    build_data: dict[str, dict],
+    guides: list[str],
+    guide_fields: dict[str, dict[str, str]],
+    chronicles: list[str],
+    chronicle_fields: dict[str, dict[str, str]],
+    pages: list[dict[str, str]],
+) -> str:
+    """The one file the browser searches instead of scanning every page.
+
+    It holds exactly the pages the sitemap lists: app.js builds the search box
+    from it on every page, and it has no other way to know a page exists. URLs
+    stay root-relative, so the same file works on any host.
+    """
+    entries: list[dict[str, str]] = []
+    for entry_id in builds:
+        fields = build_fields.get(entry_id, {})
+        damage = " ".join(build_data.get(entry_id, {}).get("damage", []))
+        entries.append(
+            {
+                "url": "/build/" + entry_id,
+                "title": fields.get("name", entry_id),
+                "section": "Build · " + fields.get("class", ""),
+                "text": " ".join(
+                    part
+                    for part in (fields.get("summary", ""), fields.get("archetype", ""), damage)
+                    if part
+                ),
+            }
+        )
+    for entry_id in guides:
+        fields = guide_fields.get(entry_id, {})
+        entries.append(
+            {
+                "url": "/guide/" + entry_id,
+                "title": fields.get("title", entry_id),
+                "section": "Guide · " + fields.get("category", ""),
+                "text": fields.get("summary", ""),
+            }
+        )
+    for entry_id in chronicles:
+        fields = chronicle_fields.get(entry_id, {})
+        entries.append(
+            {
+                "url": "/chronicle/" + entry_id,
+                "title": fields.get("title", entry_id),
+                "section": "Chronicle · " + fields.get("className", ""),
+                "text": " ".join(
+                    part for part in (fields.get("tagline", ""), fields.get("character", "")) if part
+                ),
+            }
+        )
+    entries += pages
+    return json.dumps({"site": SITE_NAME, "count": len(entries), "pages": entries}, ensure_ascii=False, indent=1) + "\n"
+
+
 def build_robots(origin: str) -> str:
     return "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % origin
 
@@ -1434,6 +1533,9 @@ def page_values(fields: dict[str, str], rows: dict, kind: str) -> list[tuple[str
         for breakpoint in rows.get("breakpoints", []):
             add("breakpoint label", breakpoint["label"])
             add("breakpoint value", breakpoint["value"])
+        if rows.get("sunder", {}).get("charm"):
+            add("sunder charm", rows["sunder"]["charm"])
+            add("sunder note", rows["sunder"].get("why"))
         add("stat plan", rows.get("stats", {}).get("plan"))
         add("stat note", rows.get("stats", {}).get("note"))
         add("solo note", rows.get("solo_note"))
@@ -1727,13 +1829,30 @@ def check(
         classes = class_names(source_data)
         if not classes:
             problems.append("data.js has no CLASS_ORDER")
-        for name in ("FCR_TABLES", "FHR_TABLES"):
+        for name in ("FCR_TABLES", "FHR_TABLES", "IAS_TABLES"):
             rows = table_rows(source_data, name)
             if not rows:
                 problems.append("%s has no rows" % name)
             for cls in classes:
                 if cls.lower() not in rows:
                     problems.append("%s has no row in %s" % (cls, name))
+
+        # every listed area states its Hell monster level: the areas tab shows
+        # the column, so a row without a number is a blank cell in a table
+        marker = "const AREAS = ["
+        if marker not in source_data:
+            problems.append("data.js has no AREAS")
+        else:
+            start = source_data.index(marker)
+            block = source_data[start : source_data.index("];", start)]
+            entries = re.findall(r'\{ act: "[^"]+", level: (\d+), name: "([^"]+)"', block)
+            if not entries:
+                problems.append("AREAS has no levelled areas")
+            for level, area in entries:
+                if not 80 <= int(level) <= 96:
+                    problems.append("area %s has an impossible level %s" % (area, level))
+            if block.count("{ act:") != len(entries):
+                problems.append("an AREAS entry has no level")
 
         # a class path only links builds of its own class, and no build page is
         # an orphan: the path cards, the chronicles and the guides are what get
@@ -1761,6 +1880,29 @@ def check(
             if entry_id not in reachable:
                 problems.append(
                     "build %s is not linked from a path, a chronicle or a guide" % entry_id
+                )
+
+    # every build names one sunder charm, and it is a charm that breaks one of
+    # the damage types the build actually deals: the field says which immunity
+    # the character is buying a charm for, so it has to match the damage chips
+    if source_data:
+        charms = sunder_rows(source_data)
+        if len(charms) < 6:
+            problems.append("SUNDERS lists %d charms, not one per damage type" % len(charms))
+        for entry_id in builds:
+            rows = build_data.get(entry_id, {})
+            charm = rows.get("sunder", {}).get("charm", "")
+            if not charm or not rows.get("sunder", {}).get("why"):
+                problems.append("build %s has no sunder charm in data.js" % entry_id)
+                continue
+            if charm not in charms:
+                problems.append("build %s names unknown sunder charm %r" % (entry_id, charm))
+                continue
+            damage = [d.lower() for d in rows.get("damage", [])]
+            if charms[charm].lower() not in damage:
+                problems.append(
+                    "build %s takes %s, which breaks %s damage, but deals only %s"
+                    % (entry_id, charm, charms[charm], ", ".join(rows.get("damage", [])))
                 )
 
     # a build page carries its plan, not only its summary
@@ -1874,6 +2016,38 @@ def check(
             continue
         if re.search(r'<meta name="robots" content="[^"]*noindex', read(target)):
             problems.append("sitemap.xml lists %s, which is noindex" % loc[len(origin):])
+
+    # the search index lists every page a reader can search for, and no page
+    # that should not be indexed: the box in the header reads this one file
+    index_file = out / "search-index.json"
+    if not index_file.exists():
+        problems.append("search-index.json is missing")
+    else:
+        try:
+            index = json.loads(read(index_file))
+        except ValueError as exc:
+            index = {}
+            problems.append("search-index.json does not parse (%s)" % exc)
+        rows = index.get("pages") or []
+        if index.get("count") != len(rows):
+            problems.append("search-index.json says %r entries, not %d" % (index.get("count"), len(rows)))
+        urls = [row.get("url", "") for row in rows]
+        if len(urls) != len(set(urls)):
+            problems.append("search-index.json repeats a page")
+        expected = {"/"}
+        expected |= {PAGE_URLS[page] for page in PAGE_FILES if page not in UNINDEXED_PAGES}
+        expected |= {"/build/" + entry_id for entry_id in builds}
+        expected |= {"/guide/" + entry_id for entry_id in guides}
+        expected |= {"/chronicle/" + entry_id for entry_id in chronicles}
+        for url in sorted(set(urls) - expected):
+            problems.append("search-index.json lists %r, which is not a page" % url)
+        for url in sorted(expected - set(urls)):
+            problems.append("search-index.json is missing %s" % url)
+        for row in rows:
+            if not row.get("title") or not row.get("section"):
+                problems.append("search-index.json has a row without a title or section: %r" % row.get("url"))
+            if not (out / local_target(row.get("url", "/"))).exists():
+                problems.append("search-index.json links missing %s" % row.get("url"))
 
     # llms.txt points at every page, and no page loads a third-party font
     llms = read(out / "llms.txt")
@@ -2099,6 +2273,21 @@ def main() -> int:
     )
     shutil.copyfile(ROOT / "_headers", out / "_headers")
 
+    static_pages = [page_entry(page, out) for page in PAGE_FILES if page not in UNINDEXED_PAGES]
+    (out / "search-index.json").write_text(
+        build_search_index(
+            builds,
+            build_fields,
+            build_data,
+            guides,
+            guide_fields,
+            chronicles,
+            chronicle_fields,
+            static_pages,
+        ),
+        encoding="utf-8",
+    )
+
     problems = check(
         out,
         origin,
@@ -2121,6 +2310,10 @@ def main() -> int:
     print("data:     %d builds, %d guides, %d chronicles" % (len(builds), len(guides), len(chronicles)))
     print("cards:    %d share cards, %dx%d" % (len(builds) + len(guides) + len(chronicles), CARD_W, CARD_H))
     print(
+        "search:   %d entries"
+        % (len(static_pages) + len(builds) + len(guides) + len(chronicles))
+    )
+    print(
         "detail:   %d build pages, %d guide pages, %d chronicle pages"
         % (len(builds), len(guides), len(chronicles))
     )
@@ -2131,8 +2324,8 @@ def main() -> int:
             print("  - %s" % problem, file=sys.stderr)
         return 1
     print(
-        "checks:   links, ids, metadata, structured data, sitemap, a breakpoint row and a build "
-        "link for every class, and every data.js value on its own page pass"
+        "checks:   links, ids, metadata, structured data, sitemap, search index, a breakpoint row, a "
+        "build link and a sunder charm for every class, and every data.js value on its own page pass"
     )
     return 0
 

@@ -371,6 +371,12 @@
         .map((bp) => '<div class="stat-row"><span>' + esc(bp.label) + "</span><strong>" + esc(bp.value) + "</strong></div>")
         .join("") +
       "</div>" +
+      (b.sunder
+        ? '<div class="panel panel-stack"><h3>Sunder charm</h3>' +
+          '<div class="stat-row"><span>Charm</span><strong>' + esc(b.sunder.charm) + "</strong></div>" +
+          '<p class="muted" style="margin:14px 0 0">' + esc(b.sunder.why) + "</p>" +
+          '<p class="muted" style="margin:12px 0 0"><a href="guide.html?g=sunders">How a sunder works →</a></p></div>'
+        : "") +
       '<div class="panel panel-stack"><h3>Field notes</h3><ul class="plain-list">' +
       b.tips.map((t) => "<li>" + esc(t) + "</li>").join("") +
       "</ul></div>" +
@@ -380,7 +386,7 @@
   /* ---------------- guides ---------------- */
 
   /* Guides that belong in the endgame section rather than the road there. */
-  const ENDGAME_GUIDES = ["ubers", "magic-find", "rune-farming", "sunders", "crafting"];
+  const ENDGAME_GUIDES = ["ubers", "magic-find", "rune-farming", "sunders", "crafting", "diablo-clone"];
 
   function renderGuidesIndex() {
     const list = $("#guide-list");
@@ -1663,6 +1669,9 @@
     const fhrGrid = $("#fhr-tables");
     if (fhrGrid) fhrGrid.innerHTML = FHR_TABLES.map((t) => bpTable(t, -1, "FHR")).join("");
 
+    const iasGrid = $("#ias-tables");
+    if (iasGrid) iasGrid.innerHTML = IAS_TABLES.map((t) => bpTable(t, -1, "IAS")).join("");
+
     /* runewords */
     const rwBody = $("#runeword-rows");
     if (rwBody) {
@@ -1740,7 +1749,7 @@
       areaBody.innerHTML = AREAS.map(
         (a) =>
           '<tr><td class="strong">Act ' + esc(a.act) + "</td><td class=\"strong\">" + esc(a.name) + "</td>" +
-          "<td>" + esc(a.from) + "</td><td>" + esc(a.note) + "</td></tr>"
+          "<td class=\"runes\">" + a.level + "</td><td>" + esc(a.from) + "</td><td>" + esc(a.note) + "</td></tr>"
       ).join("");
     }
 
@@ -2120,11 +2129,159 @@
     if (print) print.addEventListener("click", () => window.print());
   }
 
+  /* ---------------- site search ---------------- */
+
+  /* The index itself is written by tools/deploy-prep.py: one row per page the
+     sitemap lists. Fetching it once keeps the box off every page's payload.
+     A source checkout that was never built has no index, and the box says so
+     rather than pretending the site has nothing in it. */
+  let searchIndex = null;
+  let searchState = "idle";
+
+  function initSearch() {
+    const header = $(".site-header");
+    const bar = $(".site-header .wrap");
+    if (!header || !bar) return;
+
+    const button = document.createElement("button");
+    button.className = "search-open";
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "site-search");
+    button.setAttribute("aria-label", "Search Meta Moo");
+    /* The label collapses to its glyph on a narrow header; the aria-label
+       keeps the button named either way. */
+    button.innerHTML =
+      '<svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">' +
+      '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+      '<path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+      '<span class="search-label">Search</span>';
+    bar.appendChild(button);
+
+    const shell = document.createElement("div");
+    shell.className = "site-search";
+    shell.id = "site-search";
+    shell.hidden = true;
+    shell.innerHTML =
+      '<div class="wrap">' +
+      '<form class="search-form" role="search">' +
+      '<input id="site-search-input" type="search" placeholder="Search builds, guides and pages" aria-label="Search Meta Moo" autocomplete="off">' +
+      "</form>" +
+      '<ul class="search-results" id="site-search-results" hidden></ul>' +
+      '<p class="search-status" id="site-search-status" aria-live="polite"></p>' +
+      "</div>";
+    header.appendChild(shell);
+
+    const form = $(".search-form", shell);
+    const input = $("#site-search-input", shell);
+    const list = $("#site-search-results", shell);
+    const status = $("#site-search-status", shell);
+
+    function render() {
+      if (searchState === "failed") return;
+      const query = input.value.trim().toLowerCase();
+      if (!query) {
+        list.hidden = true;
+        status.textContent = searchIndex ? searchIndex.length + " pages indexed." : "";
+        return;
+      }
+      const words = query.split(/\s+/);
+      const hits = [];
+      (searchIndex || []).forEach((page, order) => {
+        const title = page.title.toLowerCase();
+        const hay = (title + " " + page.section + " " + page.text).toLowerCase();
+        if (!words.every((w) => hay.indexOf(w) !== -1)) return;
+        let score = 0;
+        if (title.indexOf(query) === 0) score += 8;
+        else if (title.indexOf(query) !== -1) score += 5;
+        if (page.section.toLowerCase().indexOf(query) !== -1) score += 3;
+        words.forEach((w) => {
+          if (title.indexOf(w) !== -1) score += 2;
+        });
+        hits.push({ page: page, score: score, order: order });
+      });
+      hits.sort((a, b) => b.score - a.score || a.order - b.order);
+      const top = hits.slice(0, 8);
+      if (!top.length) {
+        list.hidden = true;
+        status.textContent = "No page matches “" + query + "”.";
+        return;
+      }
+      list.innerHTML = top
+        .map(
+          (hit) =>
+            '<li><a href="' +
+            esc(hit.page.url) +
+            '"><span class="search-title">' +
+            esc(hit.page.title) +
+            "</span><span class=\"search-section\">" +
+            esc(hit.page.section) +
+            "</span></a></li>"
+        )
+        .join("");
+      list.hidden = false;
+      status.textContent = hits.length + (hits.length === 1 ? " page matches." : " pages match.");
+    }
+
+    function load() {
+      if (searchState !== "idle") return;
+      searchState = "loading";
+      fetch("/search-index.json")
+        .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+        .then((data) => {
+          searchIndex = Array.isArray(data.pages) ? data.pages : [];
+          searchState = "ready";
+          render();
+        })
+        .catch(() => {
+          searchState = "failed";
+          status.textContent = "Search reads the built site; this copy has no search index.";
+        });
+    }
+
+    function open() {
+      shell.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      input.focus();
+      load();
+    }
+
+    function close() {
+      shell.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    }
+
+    button.addEventListener("click", () => (shell.hidden ? open() : close()));
+    input.addEventListener("input", render);
+    form.addEventListener("submit", (event) => event.preventDefault());
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        close();
+        button.focus();
+      }
+      if (event.key === "Enter") {
+        const first = $("a", list);
+        if (first) {
+          event.preventDefault();
+          first.click();
+        }
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (shell.hidden) return;
+      if (shell.contains(event.target) || button.contains(event.target)) return;
+      close();
+    });
+  }
+
   /* ---------------- boot ---------------- */
 
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initRunes();
+    initSearch();
     const page = document.body.dataset.page;
     if (page === "home") renderHome();
     if (page === "builds") renderBuildsIndex();

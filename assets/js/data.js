@@ -6,6 +6,7 @@
 const BUILDS = [
   {
     id: "hammerdin",
+    sunder: { charm: "Black Cleft", why: "Hammers deal magic damage, and Black Cleft is the only charm that breaks magic immunity." },
     updated: "2026-12-06",
     name: "Hammerdin",
     class: "Paladin",
@@ -77,6 +78,7 @@ const BUILDS = [
   },
   {
     id: "blizzard",
+    sunder: { charm: "Cold Rupture", why: "Cold Mastery already cuts resistance, so the charm turns cold immunes into ordinary monsters." },
     updated: "2026-12-06",
     name: "Blizzard Sorceress",
     class: "Sorceress",
@@ -144,6 +146,7 @@ const BUILDS = [
   },
   {
     id: "nova",
+    sunder: { charm: "Crack of the Heavens", why: "Nova is pure lightning, and the charm plus an Infinity mercenary removes the last lightning immunes." },
     updated: "2026-12-06",
     name: "Nova Sorceress",
     class: "Sorceress",
@@ -211,6 +214,7 @@ const BUILDS = [
   },
   {
     id: "summoner",
+    sunder: { charm: "Bone Break", why: "The skeletons and the mercenary deal physical damage, so that is the type worth breaking." },
     updated: "2026-12-06",
     name: "Summoner Necromancer",
     class: "Necromancer",
@@ -277,6 +281,7 @@ const BUILDS = [
   },
   {
     id: "poison-nova",
+    sunder: { charm: "Rotting Fissure", why: "Poison Nova is the build's whole damage type, so Rotting Fissure is the one that matters." },
     updated: "2026-12-06",
     name: "Poison Nova Necromancer",
     class: "Necromancer",
@@ -341,6 +346,7 @@ const BUILDS = [
   },
   {
     id: "whirlwind",
+    sunder: { charm: "Bone Break", why: "Whirlwind deals only physical damage, so Bone Break and the mercenary carry every physical immune." },
     updated: "2026-12-06",
     name: "Whirlwind Barbarian",
     class: "Barbarian",
@@ -407,6 +413,7 @@ const BUILDS = [
   },
   {
     id: "trav-barb",
+    sunder: { charm: "Bone Break", why: "The physical half does the killing in Travincal; the magic half is the backup." },
     updated: "2026-12-06",
     name: "Travincal Gold Barb",
     class: "Barbarian",
@@ -472,6 +479,7 @@ const BUILDS = [
   },
   {
     id: "javazon",
+    sunder: { charm: "Crack of the Heavens", why: "Charged Strike and Lightning Fury are the clear; the physical jab is only a backup." },
     updated: "2026-12-06",
     name: "Lightning Javazon",
     class: "Amazon",
@@ -540,6 +548,7 @@ const BUILDS = [
   },
   {
     id: "bowazon",
+    sunder: { charm: "Bone Break", why: "Strafe and Multishot are physical damage, and a bow has no other way through a physical immune." },
     updated: "2026-12-06",
     name: "Physical Bowazon",
     class: "Amazon",
@@ -606,6 +615,7 @@ const BUILDS = [
   },
   {
     id: "trapper",
+    sunder: { charm: "Crack of the Heavens", why: "Lightning Sentry and Death Sentry carry the damage, and traps count for sunder purposes." },
     updated: "2026-12-06",
     name: "Lightning Trapper",
     class: "Assassin",
@@ -672,6 +682,7 @@ const BUILDS = [
   },
   {
     id: "mosaic",
+    sunder: { charm: "Cold Rupture", why: "The build already deals fire, cold and lightning, so one charm covers the last immune pack." },
     updated: "2026-12-06",
     name: "Mosaic Assassin",
     class: "Assassin",
@@ -738,6 +749,7 @@ const BUILDS = [
   },
   {
     id: "fury-druid",
+    sunder: { charm: "Bone Break", why: "Fury is physical damage, so the charm is what lets the wolf hurt a physical immune." },
     updated: "2026-12-06",
     name: "Fury Druid",
     class: "Druid",
@@ -804,6 +816,7 @@ const BUILDS = [
   },
   {
     id: "wind-druid",
+    sunder: { charm: "Bone Break", why: "Tornado deals physical damage and is the main skill, so the charm goes on that half; Hurricane handles the rest." },
     updated: "2026-12-06",
     name: "Wind Druid",
     class: "Druid",
@@ -870,6 +883,7 @@ const BUILDS = [
   },
   {
     id: "smiter",
+    sunder: { charm: "Bone Break", why: "Smite is pure physical damage, so Bone Break is what lets it hurt the physical immunes of Hell." },
     updated: "2026-12-07",
     name: "Smiter",
     class: "Paladin",
@@ -936,7 +950,8 @@ const BUILDS = [
   },
   {
     id: "demon-binder",
-    updated: "2026-12-08",
+    sunder: { charm: "Bone Break", why: "The bound demons and the mercenary deal physical damage, so that is the type to break." },
+    updated: "2026-12-09",
     name: "Demon Binder Warlock",
     class: "Warlock",
     archetype: "Summoner",
@@ -964,7 +979,7 @@ const BUILDS = [
     gear: {
       starter: [
         "Any weapon with +skills — the demons do the damage, not the weapon",
-        "A grimoire with +Warlock skills in the off-hand — the class's own item, and it rolls +1–3 class skills",
+        "A grimoire in the off-hand — the class's own item; it rolls up to three staff mods of +1–3 to single Warlock skills",
         "Ancient's Pledge (Ral Ort Tal) in a shield if you have no tome yet",
         "Lore (Ort Sol) in a 2-socket helm",
         "Stealth (Tal Eth) for movement and cast rate",
@@ -1017,7 +1032,8 @@ const BUILDS = [
   },
   {
     id: "eldritch-blade",
-    updated: "2026-12-08",
+    sunder: { charm: "Bone Break", why: "The weapon hits for physical damage, and the magic half already passes most immunes." },
+    updated: "2026-12-09",
     name: "Eldritch Blade Warlock",
     class: "Warlock",
     archetype: "Melee caster",
@@ -1073,7 +1089,7 @@ const BUILDS = [
       { label: "Attack speed", value: "Weapon base first, then off-weapon IAS — the dagger decides your frames" },
       { label: "FCR", value: "75% for 10 frames, 125% for 9 — worth it only if you re-ward and hex between swings" },
       { label: "FHR", value: "39% for 8 frames; 86% takes you to 6, which is out of stun-lock inside a pack" },
-      { label: "Block", value: "75% if you run a shield — a grimoire cannot block" }
+      { label: "Block", value: "75% only with a shield — a grimoire blocks a few percent at best" }
     ],
     playstyle: [
       "Ward first, then Cleave — the ward is the only armour the class has.",
@@ -1082,7 +1098,7 @@ const BUILDS = [
       "Hex the pack before you commit; a softened pack is a shorter fight."
     ],
     pros: ["Real single-target damage", "Scales with a good weapon", "Blade Warp is an escape most melee builds do not get"],
-    cons: ["Fragile with the ward down", "Wants a weapon the demon build does not", "No published Warlock IAS table — the weapon base decides your frames"],
+    cons: ["Fragile with the ward down", "Wants a weapon the demon build does not", "Your weapon base sets your attack frames — check the table before you buy IAS jewels"],
     tips: [
       "Refresh Psychic Ward between packs; it is cheap, and it is the difference between a fight and a corpse run.",
       "If you cannot keep the ward up, the Demon Binder is the better solo character."
@@ -1090,7 +1106,8 @@ const BUILDS = [
   },
   {
     id: "chaos-warlock",
-    updated: "2026-12-08",
+    sunder: { charm: "Flame Rift", why: "Apocalypse and Flame Wave carry the clear, so fire immunes are what stop it; the miasma line is the backup." },
+    updated: "2026-12-09",
     name: "Chaos Warlock",
     class: "Warlock",
     archetype: "Area caster",
@@ -1117,7 +1134,7 @@ const BUILDS = [
     gear: {
       starter: [
         "Any wand, dagger or one-handed sword with +skills — the spells do the damage, not the weapon",
-        "A grimoire with +Warlock skills in the off-hand; it is the class's own item and rolls +1–3 class skills",
+        "A grimoire in the off-hand; it is the class's own item, with up to three staff mods of +1–3 to single Warlock skills",
         "Lore (Ort Sol) in a 2-socket helm",
         "Stealth (Tal Eth) for the cast rate and the movement",
         "Faster Cast Rate rings and a resistance amulet"
@@ -1171,6 +1188,498 @@ const BUILDS = [
       "If the room will not hold still, the Demon Binder is the better Warlock for it.",
       "There is no settled Warlock meta yet — this is the chaos shape, and the sigil placement is the part worth experimenting with."
     ]
+  },
+{
+    id: "magezon",
+    sunder: { charm: "Cold Rupture", why: "Freezing Arrow is the whole clear and it deals cold damage, so cold immunes are the only wall the build has." },
+    updated: "2026-12-09",
+    name: "Freezing Arrow Magezon",
+    class: "Amazon",
+    archetype: "Cold ranged",
+    damage: ["Cold"],
+    power: 3,
+    gearNeed: 4,
+    onlineBy: 30,
+    solo: { rating: 3, note: "The safest bow build a solo player can run: everything is frozen, and the gear it wants is farmable offline." },
+    summary:
+      "Freezing Arrow freezes the pack in place and the splash does the killing, so nothing ever reaches you.",
+    overview:
+      "Freezing Arrow is a cold arrow with a splash: the arrow itself and everything near it take cold damage, and anything that survives is frozen for a moment. Cold Arrow behind it adds damage per point, and Pierce turns one arrow into a line of frozen monsters. The build is slow against bosses and cheap to equip — a Harmony bow and a Razortail carry it into Hell — and a Cold Rupture sunder is what makes cold-immune packs a speed bump instead of a wall.",
+    skills: [
+      { name: "Freezing Arrow", pts: "20", note: "Your damage. The splash is the AoE; aim at the middle of the pack, not the front." },
+      { name: "Cold Arrow", pts: "20", note: "Synergy — cold damage per point on both the arrow and the splash." },
+      { name: "Ice Arrow", pts: "1", note: "Prerequisite for Freezing Arrow, and a single-target freeze when you want one." },
+      { name: "Multiple Shot", pts: "1", note: "Cheap physical clear while you level, before Freezing Arrow comes online." },
+      { name: "Guided Arrow", pts: "1", note: "Boss damage on a single target, and it cannot miss." },
+      { name: "Pierce", pts: "1+", note: "Every point of pierce is more monsters frozen per arrow." },
+      { name: "Valkyrie / Decoy", pts: "1 each", note: "A tank that is not you. Decoy is the cheaper of the two." },
+      { name: "Dodge / Avoid / Evade", pts: "1 each", note: "Cheap survivability for a character with no shield." },
+      { name: "Critical Strike / Penetrate", pts: "1 each", note: "Attack rating for the physical part of the arrow." }
+    ],
+    gear: {
+      starter: [
+        "Harmony (Tir Ith Sol Ko) in any four-socket bow — Ko is a Nightmare Countess drop, the rest come from Normal Countess runs",
+        "Lore (Ort Sol) for +1 skills",
+        "Stealth (Tal Eth) for movement and cast rate until something better",
+        "Any +bow skills or +cold damage amulet",
+        "Razortail as soon as it drops — 33% pierce"
+      ],
+      mid: [
+        "Melody (Shael Ko Nef) in a +3 Bow Skills base",
+        "Nightwing's Veil",
+        "Ormus' Robes with a cold skill",
+        "Snowclash",
+        "Raven Frost",
+        "Mara's Kaleidoscope or a +2 amazon skills amulet"
+      ],
+      endgame: [
+        "Ice (Jah Lo Mal) in a four-socket bow — Jah comes from Lower Kurast or the Cow Level, Lo from the Hellforge",
+        "Nightwing's Veil with a cold facet",
+        "Enigma (Jah Ith Ber) for Teleport",
+        "Razortail / Verdungo's",
+        "Raven Frost and a second leech or skill ring",
+        "Cold Rupture sunder plus cold skillers",
+        "Call to Arms + Spirit on swap"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength and Dexterity for the bow, then Vitality. No block — you have no shield.",
+      note: "Energy stays at base: Freezing Arrow costs mana, so carry potions or a mercenary with Insight."
+    },
+    breakpoints: [
+      { label: "IAS", value: "Freezing Arrow's frames come from the bow base — the class thresholds are on the metrics IAS table, and a slower elite bow needs more off-weapon IAS than a fast one" },
+      { label: "FHR", value: "52% → 6 frames (86% → 5)" },
+      { label: "Pierce", value: "Razortail plus one point in Pierce is about 100%" }
+    ],
+    playstyle: [
+      "Aim Freezing Arrow at the middle of a pack so the splash covers the edges.",
+      "Freeze first, then keep shooting — a frozen pack cannot close the distance.",
+      "Let the Valkyrie or Decoy hold the doorway while you shoot over it.",
+      "Against a cold-immune boss, rely on the mercenary and Guided Arrow's physical damage, or skip it."
+    ],
+    pros: ["Freezes everything, so it is the safest bow build", "Cheap to start with Harmony", "Pierce turns one arrow into a line"],
+    cons: ["Slow boss damage", "Wants a Cold Rupture before Hell feels smooth", "Mana hungry at low levels"],
+    tips: ["The splash is cold damage, so a cold-immune pack is immune to both parts of the arrow — that is what the sunder is for.", "A Harmony bow's Vigor aura makes the walk between packs shorter than the fight."]
+  },
+  {
+    id: "kicker",
+    sunder: { charm: "Bone Break", why: "Dragon Talon kicks are physical damage, and the boots decide the number, so a Bone Break is the only charm that matters." },
+    updated: "2026-12-09",
+    name: "Dragon Talon Kicker",
+    class: "Assassin",
+    archetype: "Physical melee",
+    damage: ["Physical"],
+    power: 4,
+    gearNeed: 3,
+    onlineBy: 24,
+    solo: { rating: 3, note: "Cheap to arm — the damage is in the boots — but it is a single-target build that wants Crushing Blow before Hell." },
+    summary:
+      "Dragon Talon kicks with Crushing Blow and does not care what weapon you hold, so the whole build runs on boots.",
+    overview:
+      "Dragon Talon is a kick that hits several times in a row against one target, and the damage comes from your boots, not your weapon. That makes it the cheapest melee build in the game to arm: Gore Rider and Guillaume's Face are the build, and a weapon is only a holder for mods. Crushing Blow does the heavy lifting against bosses and high-life monsters, and Death Sentry turns the corpses into clear. It is a boss-killer with a crowd problem — fine against one target, slow against a room.",
+    skills: [
+      { name: "Dragon Talon", pts: "20", note: "Your damage. Each point adds a kick, up to five on one target." },
+      { name: "Venom", pts: "20", note: "Poison on every kick, and it keeps ticking while you reposition." },
+      { name: "Burst of Speed", pts: "1–10", note: "Attack speed and movement. Most of your IAS comes from here." },
+      { name: "Fade", pts: "1", note: "Resistances and damage reduction when Burst of Speed is not needed." },
+      { name: "Shadow Master", pts: "1+", note: "A second body that casts Mind Blast and takes hits for you." },
+      { name: "Death Sentry", pts: "1", note: "Corpse Explosion is how a single-target build clears a room." },
+      { name: "Mind Blast", pts: "1", note: "Stun and convert — the crowd control that keeps you alive." },
+      { name: "Dragon Flight", pts: "1", note: "Teleport-like gap closer and a kick on arrival." }
+    ],
+    gear: {
+      starter: [
+        "The best kick-damage boots you can wear — exceptional Greaves first",
+        "Rhyme (Shael Eth) shield for cannot be frozen and resistances",
+        "Treachery (Shael Thul Lem) for 45% IAS and Fade — Lem comes from the Hell Countess or the Hellforge",
+        "Lore (Ort Sol) for +1 skills",
+        "Any ring with life leech"
+      ],
+      mid: [
+        "Guillaume's Face — Crushing Blow and Deadly Strike",
+        "Gore Rider",
+        "Dracul's Grasp for Life Tap",
+        "Duress (Shael Um Thul) — Um from the Hellforge",
+        "Stormshield for block",
+        "String of Ears",
+        "Raven Frost"
+      ],
+      endgame: [
+        "Shadow Dancer (Myrmidon Greaves) — the kick base and +2 shadow skills",
+        "Guillaume's Face",
+        "Enigma (Jah Ith Ber) for Teleport — the high runes come from Lower Kurast, cows or Terror Zones",
+        "Dracul's Grasp",
+        "Stormshield",
+        "Highlord's Wrath",
+        "Bone Break sunder plus martial arts skillers",
+        "Call to Arms on swap"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength and Dexterity for the boots and shield, then Vitality. Kicks do not use your weapon's damage, so Strength is only a gear requirement.",
+      note: "Do not chase weapon damage. A fast weapon with Crushing Blow or +skills beats a big number you never swing."
+    },
+    breakpoints: [
+      { label: "IAS", value: "Burst of Speed plus gear; kicks use their own table, so test the setup rather than trusting a single number" },
+      { label: "FHR", value: "48% → 5 frames (86% → 4)" },
+      { label: "Block", value: "75% with Stormshield and enough Dexterity" }
+    ],
+    playstyle: [
+      "Kick the biggest monster in the pack first — Crushing Blow scales with its life, not yours.",
+      "Drop Death Sentry on the first corpse and let the room clear itself.",
+      "Mind Blast a pack before you walk in; a stunned pack does not swing back.",
+      "Use Dragon Flight to close on ranged monsters instead of walking through the arrows."
+    ],
+    pros: ["Almost no weapon requirement", "Crushing Blow deletes bosses", "Cheap to start compared with other melee builds"],
+    cons: ["Single-target clear", "Wants Life Tap or a lot of leech to stay alive", "Short range and no shield skill of its own"],
+    tips: ["Kick damage is the boot base times the skill, so upgrade your boots before you upgrade anything else.", "Bone Break plus Crushing Blow is why this build can kill a physical-immune boss that a Whirlwind barbarian has to skip."]
+  },
+  {
+    id: "berserker",
+    sunder: { charm: "Black Cleft", why: "Berserk converts your physical damage to magic, so magic immunes are the one thing the build cannot punch through without it." },
+    updated: "2026-12-09",
+    name: "Berserk Barbarian",
+    class: "Barbarian",
+    archetype: "Magic melee",
+    damage: ["Magic", "Physical"],
+    power: 4,
+    gearNeed: 4,
+    onlineBy: 30,
+    solo: { rating: 3, note: "The best single-target killer a Barbarian has, and the worst at staying alive — a Grief and a lot of life make it work." },
+    summary:
+      "Berserk turns your swing into magic damage that ignores almost every immunity, at the cost of your defence.",
+    overview:
+      "Berserk converts your physical damage into magic damage, which almost nothing resists and which ignores most armour. The price is defence: while you swing, your defence is treated as zero, so every hit that lands on you lands hard. Battle Orders and Shout cover the party and the mercenary, Find Item turns every corpse into a second roll, and War Cry stuns what is about to hit you. With Grief it deletes single targets faster than anything else a Barbarian has; without it, it is a slower Whirlwind that takes more damage.",
+    skills: [
+      { name: "Berserk", pts: "20", note: "Your damage. Magic damage, and your defence is zero while you swing." },
+      { name: "Battle Orders", pts: "20", note: "Life and mana for you, your mercenary and any party." },
+      { name: "Shout", pts: "20", note: "Defence for everyone — the counterweight to Berserk's own penalty." },
+      { name: "Battle Command", pts: "1", note: "+1 skills for the whole party, cast before the other two." },
+      { name: "War Cry", pts: "1", note: "Stun in a radius. The crowd control that keeps you upright." },
+      { name: "Natural Resistance", pts: "1+", note: "Resistances without gear slots." },
+      { name: "Increased Speed / Iron Skin", pts: "1 each", note: "Movement and a little defence." },
+      { name: "Find Item", pts: "1+", note: "A second drop roll on every corpse." },
+      { name: "Bash / Stun", pts: "1 each", note: "Prerequisites, and Stun is a backup interrupt." }
+    ],
+    gear: {
+      starter: [
+        "Any high-damage weapon — Berserk converts the number on it, so the base matters more than the mods",
+        "Lore (Ort Sol)",
+        "Stealth (Tal Eth)",
+        "Ancient's Pledge (Ral Ort Tal) if you use a shield",
+        "Any life leech ring"
+      ],
+      mid: [
+        "Oath (Shael Pul Mal Lum) in a good base — Pul and Mal come slowly from the Countess; the Hellforge is the realistic source",
+        "Arreat's Face",
+        "Lionheart (Hel Lum Fal) or Duress (Shael Um Thul)",
+        "String of Ears",
+        "Highlord's Wrath",
+        "Gore Rider"
+      ],
+      endgame: [
+        "Grief (Eth Tir Lo Mal Ral) Phase Blade — Lo comes from the Hellforge, Lower Kurast or cows",
+        "Enigma (Jah Ith Ber) for Teleport",
+        "Arreat's Face with a perfect ruby or an IAS jewel",
+        "Highlord's Wrath",
+        "Verdungo's Hearty Cord",
+        "Gore Rider",
+        "Stormshield for the swings you cannot avoid",
+        "Black Cleft sunder plus combat skillers",
+        "Call to Arms + Spirit on swap"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength and Dexterity for the gear, then everything into Vitality. Berserk sets your defence to zero, so life is the armour.",
+      note: "Do not put points into Energy. Mana comes from Battle Orders and leech."
+    },
+    breakpoints: [
+      { label: "IAS", value: "The weapon base decides; a Phase Blade is fast enough that Highlord's and Laying of Hands carry the common breakpoints — the class thresholds are on the metrics IAS table" },
+      { label: "FHR", value: "48% → 5 frames (86% → 4)" },
+      { label: "Defence", value: "Ignore it while swinging — Shout is for the walk in, not the fight" }
+    ],
+    playstyle: [
+      "Cast Battle Command, then Battle Orders, then Shout before every run.",
+      "Berserk the biggest target first; a pack of small monsters is Whirlwind's job, not this build's.",
+      "War Cry when a pack closes, then swing — the stun is the only defence Berserk leaves you.",
+      "Find Item every corpse worth the two seconds, especially champions and uniques."
+    ],
+    pros: ["Magic damage ignores almost every immunity", "The best single-target melee damage in the game with Grief", "Find Item adds a second drop roll"],
+    cons: ["Defence is zero while swinging", "One target at a time", "Wants a Grief before it feels strong"],
+    tips: ["Berserk still rolls against attack rating, but Battle Cry and gear carry it; do not spend stat points on Dexterity for it.", "A Black Cleft is worth carrying even with Grief: magic-immune monsters are rare, but they are exactly the ones this build cannot otherwise kill."]
+  },
+{
+    id: "zoo-druid",
+    sunder: { charm: "Bone Break", why: "Everything the zoo deals is physical, and Bone Break is the charm that matches it. Minions do not inherit the charm, so it is for the hits you land yourself while the pack works." },
+    updated: "2026-12-09",
+    name: "Zoo Summoner",
+    class: "Druid",
+    archetype: "Summoner",
+    damage: ["Physical"],
+    power: 3,
+    gearNeed: 1,
+    onlineBy: 30,
+    solo: { rating: 4, note: "Needs no weapon and no runeword to function: a Grizzly at 30 solos Normal and Nightmare on its own." },
+    summary:
+      "A Grizzly, a pack of wolves and two spirits. Nothing in the build needs a weapon, and nothing in it is fast.",
+    overview:
+      "The summoning tree gives you a bodyguard that does the fighting. Summon Grizzly at 30 is the tank and the damage; Summon Dire Wolf and Summon Spirit Wolf add two more bodies and feed the Grizzly's damage and attack rating as synergies. Oak Sage raises everyone's life and Heart of Wolverine raises damage and attack rating, so the spirits are part of the damage, not decoration. The build is slow, safe, and it clears Hell without a single rune — but it falls off once +skills stop arriving, and you spend most fights repositioning instead of hitting.",
+    skills: [
+      { name: "Summon Grizzly", pts: "20", note: "The bear. It tanks, it kills, and everything else in the tree exists to make it better." },
+      { name: "Summon Dire Wolf", pts: "20", note: "Three more bodies and a damage synergy for the Grizzly." },
+      { name: "Summon Spirit Wolf", pts: "20", note: "Synergy for the Grizzly plus a pack that soaks hits." },
+      { name: "Oak Sage", pts: "20", note: "Life for you, the pack and the mercenary. The reason the build survives Hell." },
+      { name: "Heart of Wolverine", pts: "rest", note: "Damage and attack rating for every summon. Cast it after Oak Sage." },
+      { name: "Raven", pts: "1", note: "Blind on hit — cheap crowd control while the pack closes." },
+      { name: "Carrion Vine", pts: "1", note: "Life from corpses, so potions are for emergencies." }
+    ],
+    gear: {
+      starter: [
+        "Any +skills helm and amulet you find",
+        "Spirit sword (Tal Thul Ort Amn) — the runes come from the Countess",
+        "Lore (Ort Sol) in a two-socket helm",
+        "Stealth (Tal Eth) for movement between packs",
+        "An Act II mercenary with Insight (Ral Tir Tal Sol) for mana"
+      ],
+      mid: [
+        "Heart of the Oak (Ko Vex Pul Thul) — Ko and Pul from the Hellforge",
+        "Spirit Monarch (Tal Thul Ort Amn)",
+        "Harlequin Crest",
+        "Arachnid Mesh, Magefist, Mara's Kaleidoscope",
+        "Beast (Ber Tir Um Mal Lum) only if the runes ever arrive"
+      ],
+      endgame: [
+        "Heart of the Oak plus a 35% FCR Spirit Monarch",
+        "Harlequin Crest (Ist), Arachnid Mesh, 2× Stone of Jordan",
+        "Call to Arms (Amn Ral Mal Ist Ohm) and Spirit on swap for Battle Orders",
+        "Beast (Ber Tir Um Mal Lum) for Fanaticism on the pack",
+        "Bone Break sunder, Gheed's Fortune, summoning skillers",
+        "Might mercenary with Reaper's Toll or Obedience (Hel Ko Thul Eth Fal)"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength and Dexterity for your gear, then everything into Vitality.",
+      note: "Base Energy: the vine and Insight cover mana. Do not put points into Strength for a Monarch you will not wear."
+    },
+    breakpoints: [
+      { label: "Cast rate", value: "Recasting the pack is the only cast that matters; FCR is a comfort stat here" },
+      { label: "Attack speed", value: "Only your own swings use it — the weapon base decides, see the IAS table" },
+      { label: "FHR", value: "99% → 6 frames on a druid, 63% → 7 — worth reaching if you stand in packs" }
+    ],
+    playstyle: [
+      "Summon the Grizzly first, then the wolves, then recast Oak Sage and Heart of Wolverine where you want to fight.",
+      "Walk the pack into a room and let it take the first volley; your job is to keep the spirits alive.",
+      "Recast the Grizzly on top of a boss instead of walking the whole pack there.",
+      "Against physical immunes, use the mercenary's Decrepify or walk past them — the zoo has one damage type."
+    ],
+    pros: ["No weapon and no runeword required", "The safest Druid in Hardcore terms", "Clears Hell on found gear"],
+    cons: ["Slow against single bosses", "One damage type, and minions do not carry your sunder", "Falls off without +skills"],
+    tips: ["Recast Oak Sage after it dies, not before — the aura only works while the spirit lives.", "Bone Break does not help the pack; treat physical immunes as a reason to reposition."]
+  },
+  {
+    id: "bone-necro",
+    sunder: { charm: "Black Cleft", why: "Bone Spear and Bone Spirit are magic damage, and Black Cleft is the charm that breaks magic immunity." },
+    updated: "2026-12-09",
+    name: "Bone Caster",
+    class: "Necromancer",
+    archetype: "Magic caster",
+    damage: ["Magic"],
+    power: 4,
+    gearNeed: 2,
+    onlineBy: 30,
+    solo: { rating: 4, note: "White is two runes and a wand base with the right staffmod; the build farms from there." },
+    summary:
+      "Bone Spear and Bone Spirit are magic damage, so almost nothing resists them. A caster with a wall in front of it.",
+    overview:
+      "Bone Spear pierces a line of monsters and Bone Spirit homes on one target, and both deal magic damage — the type the game resists least. Teeth, Bone Wall and Bone Prison are synergies, so the same points that make the damage also make the walls that keep monsters off you. Corpse Explosion turns the first kill into the rest of the pack, and a Clay Golem plus a mercenary hold the doorway while you throw. It is a slow starter: Bone Prison at 24 and Bone Spirit at 30 sit behind four prerequisite points, so the tree only feels finished in the sixties.",
+    skills: [
+      { name: "Bone Spear", pts: "20", note: "The clear. It pierces, so line the pack up." },
+      { name: "Bone Spirit", pts: "20", note: "Boss and single-target damage; it seeks, so it rarely misses." },
+      { name: "Teeth", pts: "20", note: "Synergy for both, and a usable early attack." },
+      { name: "Bone Wall", pts: "20", note: "Synergy, plus a barrier you can cast without a corpse." },
+      { name: "Bone Prison", pts: "rest", note: "Synergy, and the wall that actually traps a pack." },
+      { name: "Corpse Explosion", pts: "1+", note: "One point turns a corridor of corpses into a clear." },
+      { name: "Bone Armor / Clay Golem / Amplify Damage", pts: "1 each", note: "Absorb, a body, and a curse that helps the mercenary and Corpse Explosion." }
+    ],
+    gear: {
+      starter: [
+        "White (Dol Io) in a wand with +3 Bone Spear — Dol and Io come from the Countess",
+        "Spirit sword and any +skills shield",
+        "Lore (Ort Sol) helm, Stealth (Tal Eth) body",
+        "FCR rings and amulet to reach 75%",
+        "Act II mercenary with Insight (Ral Tir Tal Sol)"
+      ],
+      mid: [
+        "White in a better base, or Heart of the Oak (Ko Vex Pul Thul)",
+        "Spirit Monarch (Tal Thul Ort Amn) — 156 Strength",
+        "Skin of the Vipermagi",
+        "Harlequin Crest, Arachnid Mesh, Magefist",
+        "Black Cleft sunder"
+      ],
+      endgame: [
+        "Heart of the Oak plus a 35% FCR Spirit Monarch",
+        "Enigma (Jah Ith Ber) — repositioning is the build's weak point",
+        "Harlequin Crest (Ist), Arachnid Mesh, Mara's, 2× Stone of Jordan",
+        "Boneflame or Homunculus as a +skills shield",
+        "Black Cleft, Gheed's, poison and bone skillers",
+        "Call to Arms (Amn Ral Mal Ist Ohm) and Spirit on swap"
+      ]
+    },
+    stats: {
+      plan: "156 Strength for a Monarch, then Vitality. Enough Dexterity for gear only.",
+      note: "Base Energy: Insight on the mercenary and a mana potion are cheaper than points here."
+    },
+    breakpoints: [
+      { label: "FCR", value: "125% → 9 frames, 75% → 10" },
+      { label: "FHR", value: "86% → 6 frames, 152% → 5" },
+      { label: "Block", value: "Skip it — the walls are the defence" }
+    ],
+    playstyle: [
+      "Cast Bone Prison in front of a pack, then spear through the gap until the first corpse drops.",
+      "Corpse Explosion on the densest part of the pile, not on the monster you just killed.",
+      "Bone Spirit on bosses while the mercenary holds them still.",
+      "Keep Bone Armor up; recast it after every big hit."
+    ],
+    pros: ["Magic damage is resisted by almost nothing", "Walls keep melee off you", "Cheap to start with White"],
+    cons: ["Slow until Bone Spirit at 30", "Mana hungry without Insight", "Bone Prison can block your own mercenary"],
+    tips: ["Amplify Damage raises Corpse Explosion damage — curse before you blow up the pile.", "A White wand with +3 Bone Spear is better than most uniques for this build."]
+  },
+  {
+    id: "zealot",
+    sunder: { charm: "Bone Break", why: "Zeal and Sacrifice deal physical damage, and Bone Break is the charm that opens physical immunes to it." },
+    updated: "2026-12-09",
+    name: "Zealot",
+    class: "Paladin",
+    archetype: "Physical melee",
+    damage: ["Physical"],
+    power: 4,
+    gearNeed: 5,
+    onlineBy: 30,
+    solo: { rating: 3, note: "The most gear-hungry Paladin: without a real weapon it is a worse Hammerdin, with Grief it is one of the fastest boss killers." },
+    summary:
+      "Five swings, Fanaticism, and the highest single-target melee damage a Paladin has. It lives or dies on the weapon.",
+    overview:
+      "Zeal swings at up to five targets and Sacrifice adds damage to every one of those swings as a synergy. Fanaticism supplies attack speed, damage and attack rating in one aura, and Holy Shield turns the shield into the defence the build needs to stand still. The whole thing is a weapon check: with a Grief (Eth Tir Lo Mal Ral) it deletes bosses faster than anything else on this site, and with a found rare it is a slower Hammerdin that takes more damage. Build it when you already have the weapon, not before.",
+    skills: [
+      { name: "Zeal", pts: "20", note: "The attack. Five swings at five targets." },
+      { name: "Sacrifice", pts: "20", note: "Damage synergy on every Zeal swing." },
+      { name: "Fanaticism", pts: "20", note: "Attack speed, damage and attack rating in one aura." },
+      { name: "Holy Shield", pts: "20", note: "Block and defence — the reason you can stand in a pack." },
+      { name: "Defiance", pts: "1+", note: "Synergy for Holy Shield when the shield needs more." },
+      { name: "Charge / Vigor / Redemption", pts: "1 each", note: "Mobility, movement, and life and mana from corpses." }
+    ],
+    gear: {
+      starter: [
+        "Black (Thul Io Nef) in a club — 40% Crushing Blow for three low runes",
+        "Ancient's Pledge (Ral Ort Tal) shield",
+        "Lore (Ort Sol), Stealth (Tal Eth)",
+        "Any life leech ring",
+        "Act II mercenary with Insight (Ral Tir Tal Sol)"
+      ],
+      mid: [
+        "Oath (Shael Pul Mal Lum) in an ethereal sword",
+        "Herald of Zakarum or a Spirit Monarch (Tal Thul Ort Amn)",
+        "Duress (Shael Um Thul) or Treachery (Shael Thul Lem)",
+        "Guillaume's Face, Gore Rider, Highlord's Wrath",
+        "Bone Break sunder"
+      ],
+      endgame: [
+        "Grief (Eth Tir Lo Mal Ral) in a Phase Blade — Lo from the Hellforge or Lower Kurast",
+        "Exile (Vex Ohm Ist Dol) or Herald of Zakarum",
+        "Fortitude (El Sol Dol Lo) body armour",
+        "Guillaume's Face (Um), Gore Rider, String of Ears",
+        "Highlord's Wrath, Raven Frost, 2/20 gloves",
+        "Bone Break, combat skillers, torch",
+        "Might mercenary with Reaper's Toll for Decrepify"
+      ]
+    },
+    stats: {
+      plan: "Enough Strength for the armor, enough Dexterity for 75% block with Holy Shield, rest Vitality.",
+      note: "Attack rating matters less than it looks: Fanaticism and Zeal carry it. Do not spend points on Dexterity for AR."
+    },
+    breakpoints: [
+      { label: "IAS", value: "Weapon-base dependent — check the IAS table for your exact base before buying jewels" },
+      { label: "FHR", value: "48% → 5 frames, 86% → 4" },
+      { label: "Block", value: "75% with Holy Shield" }
+    ],
+    playstyle: [
+      "Hold Zeal on a pack and let Fanaticism and life leech do the work.",
+      "Charge into position, then switch to Fanaticism — never fight with Charge selected.",
+      "Against physical immunes, let the mercenary's Decrepify land first, then Zeal through them.",
+      "Keep Redemption on between packs for free life and mana."
+    ],
+    pros: ["Highest single-target melee damage a Paladin has", "Fast with a real weapon", "Tanky with Holy Shield"],
+    cons: ["Nothing without a good weapon", "One damage type", "Bone Break costs you 10–20% physical resistance taken"],
+    tips: ["Grief's flat damage is added to every Zeal swing — it is worth more than a high-damage rare.", "Build the character after the weapon drops, not before."]
+  },
+  {
+    id: "fire-sorc",
+    sunder: { charm: "Flame Rift", why: "Fire Ball and Meteor are the whole build, and Flame Rift is the charm that lets fire damage touch fire immunes." },
+    updated: "2026-12-09",
+    name: "Fire Sorceress",
+    class: "Sorceress",
+    archetype: "Fire caster",
+    damage: ["Fire"],
+    power: 4,
+    gearNeed: 2,
+    onlineBy: 24,
+    solo: { rating: 3, note: "Cheap and fast where fire is not blocked; Act IV is the wall until a Flame Rift arrives." },
+    summary:
+      "Fire Ball for the small things, Meteor for the doorway, Fire Wall for anything that walks at you in a line.",
+    overview:
+      "Fire has the highest raw damage in the sorceress tree and the most monsters immune to it. Fire Ball is the reliable clear, Meteor is the area hit you place ahead of a pack, and Fire Wall turns a corridor into a grinder. Fire Mastery multiplies all of it, and Fire Bolt feeds the synergies. A Flame Rift sunder is the difference between a character that farms Act I and II and one that can go anywhere: it sets fire immunes to 95% resistance, and Fire Mastery then cuts into what is left. Before the charm, keep a cold or physical backup or skip the fire-heavy areas.",
+    skills: [
+      { name: "Fire Ball", pts: "20", note: "Main attack. Fast, cheap, and it benefits from every synergy." },
+      { name: "Meteor", pts: "20", note: "Area damage for doorways, packs and bosses that stand still." },
+      { name: "Fire Mastery", pts: "20", note: "Multiplies every fire skill you cast." },
+      { name: "Fire Bolt", pts: "20", note: "Synergy for Fire Ball and Meteor." },
+      { name: "Fire Wall", pts: "rest", note: "Synergy, and a real skill against anything that walks at you." },
+      { name: "Teleport / Static Field / Frozen Armor", pts: "1 each", note: "Mobility, boss damage, and the armour that saves you once." },
+      { name: "Warmth", pts: "1", note: "Mana regeneration; Insight finishes the job." }
+    ],
+    gear: {
+      starter: [
+        "Stealth (Tal Eth) and FCR rings to 63%",
+        "Lore (Ort Sol) helm",
+        "Spirit sword (Tal Thul Ort Amn), any FCR shield",
+        "Insight mercenary (Ral Tir Tal Sol) for mana",
+        "+fire skill amulet and circlet as they drop"
+      ],
+      mid: [
+        "The Oculus or Heart of the Oak (Ko Vex Pul Thul)",
+        "Spirit Monarch (Tal Thul Ort Amn)",
+        "Tal Rasha's three-piece set",
+        "Magefist, Arachnid Mesh",
+        "Flame Rift sunder — the build changes here"
+      ],
+      endgame: [
+        "Eschuta's Temper or Heart of the Oak",
+        "Flickering Flame (Nef Pul Vex) helm",
+        "Spirit Monarch, Enigma (Jah Ith Ber) for movement",
+        "Arachnid Mesh, Mara's, 2× Stone of Jordan",
+        "Magefist, War Traveler",
+        "Flame Rift, Gheed's, fire skillers, torch",
+        "Insight or Infinity mercenary"
+      ]
+    },
+    stats: {
+      plan: "156 Strength for a Monarch, then Vitality. Base Energy once Insight is on the mercenary.",
+      note: "Do not chase max block on a caster — Teleport and Frozen Armor are the defence."
+    },
+    breakpoints: [
+      { label: "FCR", value: "105% → 8 frames, 200% → 7" },
+      { label: "FHR", value: "86% → 7 frames" },
+      { label: "Resistance", value: "Overstack fire before equipping Flame Rift — the charm costs 70–90%" }
+    ],
+    playstyle: [
+      "Fire Ball on the move; Meteor on the spot a pack is walking into.",
+      "Fire Wall across a doorway, then let melee monsters walk through it.",
+      "Static Field a boss down to half before you commit to Meteors.",
+      "Skip fire-heavy areas until the Flame Rift is in the inventory, then farm them."
+    ],
+    pros: ["Highest damage in the sorceress tree", "Cheap to start", "Farms Act I and II faster than any cold build"],
+    cons: ["Fire immunes everywhere before the sunder", "Fragile without Teleport discipline", "Meteor needs the pack to stand still"],
+    tips: ["Meteor's impact is delayed — lead the pack rather than aiming at it.", "Flame Rift makes Act IV playable; farm Terror Zones for it before you push Hell."]
   }
 ];
 
@@ -1508,7 +2017,7 @@ const GUIDES = [
       <p>More players in the game reduces the chance that a monster drops nothing, which means more items — up to about 8 players. It does not change the quality of those items, it also raises monster life, and it dramatically increases experience. In single player you can set it directly with <code>/players 8</code>; online it is the number of players in the game, party or not.</p>
       <p>The practical rule: farm at the highest player count you can still clear quickly. A run that takes twice as long for 40% more drops is a worse run.</p>
       <h2>Terror Zones</h2>
-      <p>After you beat Baal on a difficulty, Terror Zones rotate hourly. A terrorised area's monster level is raised to roughly your character level plus two, capped at 96, which means:</p>
+      <p>After you beat Baal on a difficulty, Terror Zones rotate every thirty minutes. A terrorised area's monster level is raised to roughly your character level plus two, capped at 96, which means:</p>
       <ul>
         <li>Monsters give experience appropriate to your level, all the way to 99.</li>
         <li>Item level scales, so Terror Zone grand charms can roll the best affixes.</li>
@@ -1562,7 +2071,7 @@ const GUIDES = [
           <tr><td>The Cow Level</td><td>Rogue Encampment portal (Hell)</td><td>Every rune in the game, Zod included</td><td>Raw density. Nothing beats killing a screen at a time.</td></tr>
           <tr><td>Travincal council</td><td>Travincal (Act III, Hell)</td><td>Very high runes, at very low odds</td><td>Short runs, plus gold and charms. The classic gold barb route.</td></tr>
           <tr><td>Chaos Sanctuary</td><td>River of Flame (Act IV, Hell)</td><td>Every rune the area level allows</td><td>Seal bosses, dense packs, and Diablo at the end.</td></tr>
-          <tr><td>Terror Zones</td><td>Hourly rotation (Hell, after Baal)</td><td>Every rune, plus sunder charms</td><td>The highest monster levels in the game. Volume with a bonus.</td></tr>
+          <tr><td>Terror Zones</td><td>Thirty-minute rotation (Hell, after Baal)</td><td>Every rune, plus sunder charms</td><td>The highest monster levels in the game. Volume with a bonus.</td></tr>
         </tbody>
       </table>
       <h2>The Countess: how to run her</h2>
@@ -1738,6 +2247,346 @@ const GUIDES = [
       <h2>Write it down</h2>
       <p>The other thing solo changes is that nobody else saw it happen. Keep a line about each session — where you were, what dropped, what nearly killed you. Six months from now that notebook is worth more than the character. The chronicles section will show you what that looks like when someone does it properly.</p>
     `
+  },
+{
+    id: "patch-history",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "What D2R changed, and when",
+    category: "Mechanics",
+    readTime: 8,
+    summary: "Terror Zones, sunder charms, the 2.4 areas, the ladder runewords and the Warlock: the changes this site's advice is built on, in the order they arrived.",
+    body: `
+      <p>Diablo II: Resurrected is not the 2000 game with better art. It has had systems added underneath it, and most of the advice on this site only makes sense because of them. This page is the short history, so you can tell which rule is old, which is new, and which one changed again after it shipped.</p>
+
+      <p>Dates are deliberately loose in places. Patch numbers are given only where the change is well known; anything that has been reworked more than once is described by what it does now, not by the patch that first did it.</p>
+
+      <h2>Terror Zones</h2>
+      <p>Terror Zones arrived after launch, in the 2.5 era. One area at a time is marked as terrorised: its monsters are raised toward your character level, its drops improve, and it pays experience at a level where the rest of the game has stopped paying.</p>
+      <ul>
+        <li><strong>They require a finished difficulty.</strong> You unlock Terror Zones in a difficulty after you kill Baal there, so Nightmare Terror Zones open at the end of Nightmare and Hell ones at the end of Hell.</li>
+        <li><strong>The zone scales to you.</strong> Hell Terror Zones go up to roughly your level plus two, capped in the nineties. That is why they are the answer to the last ten levels.</li>
+        <li><strong>The rotation is short.</strong> It was hourly for years. Since the Warlock expansion it rotates every thirty minutes, and consumables can terrorise a whole act of your choice.</li>
+        <li><strong>They drop sunder charms.</strong> This is the reason a cold Sorceress can farm Hell at all.</li>
+      </ul>
+
+      <h2>Sunder charms</h2>
+      <p>Sunder charms came with Terror Zones, and they changed what "immune" means. A charm does not remove immunity: it sets the immune monster's resistance to 95% for the holder, and then your -% enemy resistance gear applies on top.</p>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Change</th><th>What it means for a solo player</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Six charms, one per damage type</td><td>Magic, physical, cold, lightning, fire and poison each have one charm. You wear one and it costs you resistance to that same type.</td></tr>
+          <tr><td class="strong">Level 75 and Hell</td><td>They only drop in Hell Terror Zones, from champions, uniques, super uniques and bosses, and only for a character at 75 or above.</td></tr>
+          <tr><td class="strong">Conviction and Lower Resist are weaker after one</td><td>Both are cut to a fifth of their value once a sunder is applied. A sunder is not a replacement for Infinity; it is what Infinity works through.</td></tr>
+          <tr><td class="strong">Latent charms and Heralds</td><td>The Warlock expansion added Heralds, which appear in Terror Zones, and Latent Sunder Charms that can be upgraded. The original six still drop from Terror Zone elites.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The full mechanic, including the penalty each charm carries, is in <a href="guide.html?g=sunders">the sunder guide</a>. Every build page here names the one charm it wants and why.</p>
+
+      <h2>The areas patch 2.4 added</h2>
+      <p>Patch 2.4 raised a group of existing areas to level 85, which is the level that lets them drop every item in the game. Before it, Hell farming was a short list: the Pit, Ancient Tunnels, the Mausoleum, Chaos Sanctuary and the Worldstone Keep.</p>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Act</th><th>Areas made level 85 in 2.4</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">I</td><td>Underground Passage Level 2</td></tr>
+          <tr><td class="strong">II</td><td>Stony Tomb, Levels 1–2</td></tr>
+          <tr><td class="strong">III</td><td>Arachnid Lair, Swampy Pit Levels 1–3, Sewers Levels 1–2</td></tr>
+          <tr><td class="strong">V</td><td>Abaddon, Pit of Acheron, Drifter Cavern, Infernal Pit, Icy Cellar</td></tr>
+        </tbody>
+      </table></div>
+      <p>The practical effect is that almost every act now has a farm your build can reach without a long walk. The <a href="metrics.html#areas">areas tab</a> lists them with their nearest waypoint.</p>
+
+      <h2>Runewords and the ladder</h2>
+      <p>Ladder seasons added recipes that non-ladder characters could not make. That rule has moved more than once, and it still is not uniform. What is true now:</p>
+      <ul>
+        <li><strong>Offline single player can make the season recipes.</strong> A solo self-found run is not locked out of them by being offline.</li>
+        <li><strong>Flickering Flame</strong> arrived in 2.4 as a ladder recipe and became craftable in non-ladder online play in 2.6.</li>
+        <li><strong>Mosaic</strong> arrived in 2.6. It is the odd one: it cannot be made on ladder at all now, and it can be made in non-ladder and offline play. The whole Mosaic Assassin build depends on that.</li>
+        <li><strong>Metamorphosis, Cure, Bulwark, Mania, Hysteria, Ground, Temper and Hearth</strong> were unlocked for non-ladder play in the 3.3 era, together with offline.</li>
+        <li><strong>Some recipes still need a ladder character.</strong> The list is not worth memorising, because it changes with the season. Check the runeword's own entry in the game before you spend the runes.</li>
+      </ul>
+      <p>The recipes themselves, with the runes in order, are on the <a href="metrics.html#runewords">runewords tab</a>. Where each rune comes from is in <a href="guide.html?g=rune-farming">the rune farming guide</a>.</p>
+
+      <h2>The Warlock</h2>
+      <p>The Warlock is the first new class added to Diablo II in twenty-five years, and it arrived with the Reign of the Warlock expansion in February 2026. It is a paid expansion on top of Resurrected, not a patch, and a character made in it can be converted forward from the base game but not back.</p>
+      <ul>
+        <li><strong>Three trees:</strong> demons, eldritch blades and chaos. The demon tree binds pets, the blade tree is a melee hybrid, and the chaos tree is ground-effect fire and poison.</li>
+        <li><strong>Sigils and grimoires:</strong> the class places sigils under packs and carries grimoires as off-hand items. That is why its gear advice looks different from the other eight classes.</li>
+        <li><strong>It is new, so its numbers are still settling.</strong> The class was reworked in the patches after launch. Where a breakpoint or a build changed, this site says what the current game does, and build pages carry the date they were last checked.</li>
+      </ul>
+      <p>The three Warlock builds are <a href="build.html?b=demon-binder">the demon binder</a>, <a href="build.html?b=eldritch-blade">the eldritch blade</a> and <a href="build.html?b=chaos-warlock">the chaos warlock</a>.</p>
+
+      <h2>What else the expansion added</h2>
+      <ul>
+        <li><strong>Heralds.</strong> Boss-type hunters that spawn in Terror Zones and grow more dangerous each time one finds you. Higher tiers drop more.</li>
+        <li><strong>Colossal Ancients.</strong> A new endgame fight alongside Uber Tristram. The <a href="guide.html?g=ubers">Uber guide</a> covers the torch; the Ancients are a separate hunt.</li>
+        <li><strong>Quality of life.</strong> A bigger shared stash, a loot filter and achievements. None of it changes a build, all of it changes how long a farming session takes.</li>
+      </ul>
+
+      <h2>How to use this page</h2>
+      <p>If a guide tells you a sunder charm fixes an immune pack, that is a 2.5-era rule and still true. If it tells you the Terror Zone rotates hourly, it is out of date: it is thirty minutes now. If it tells you a runeword is ladder-only, check, because the 3.3 era unlocked eight of them.</p>
+      <p>Start from <a href="builds.html">the roster</a> if you want a character that uses these systems, or from <a href="metrics.html">the numbers</a> if you want the tables behind them.</p>
+    `
+  },
+  {
+    id: "drop-locations",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "Where your gear actually drops",
+    category: "Gear",
+    readTime: 9,
+    summary: "Target farming for a solo character: which boss or area to run for each slot, which uniques come from where, and what is not worth the walk.",
+    body: `
+      <p>Solo self-found means no trading, so every item on a build page is an item you have to find. That turns gear into a route problem. Most slots have one target that is clearly better than the rest, and running it a hundred times beats running everything once.</p>
+
+      <p>This page does not give drop odds, because the odds depend on player count, magic find and the monster, and a wrong number is worse than no number. It gives the target and the reason.</p>
+
+      <h2>The two level checks</h2>
+      <p>An item cannot drop from a monster that is too low level, and no amount of runs fixes it.</p>
+      <ul>
+        <li><strong>The base has a level.</strong> A monster must be at least that level for the base item to appear at all. This is why a low area never gives you an elite body armour.</li>
+        <li><strong>The unique has a level too.</strong> The unique version sits in a treasure class, and the monster must reach it. Griffon's Eye is the standard example: Mephisto cannot drop it at all, however many times you run him.</li>
+        <li><strong>Level 85 areas pass both checks.</strong> Every item in the game can drop in one. That is what "level 85 area" means, and it is why the list matters more than any single boss.</li>
+      </ul>
+
+      <h2>The targets</h2>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Slot</th><th>Target</th><th>Why it is the best solo source</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Rings</td><td>Andariel, Nightmare and Hell</td><td>The classic Stone of Jordan and Raven Frost run. Nightmare Andariel is fast, safe and has the best odds on the ring that matters most for a caster.</td></tr>
+          <tr><td class="strong">Amulets</td><td>Mephisto, Hell</td><td>Mara's Kaleidoscope and Tal Rasha's amulet. The same run also pays most of the body armour on this page.</td></tr>
+          <tr><td class="strong">Helms</td><td>Mephisto for Harlequin Crest; Andariel, Diablo and Baal for Andariel's Visage</td><td>Harlequin Crest is the common Mephisto drop that every build wants. Andariel's Visage needs a higher treasure class, so it comes from the later bosses and the level 85 areas.</td></tr>
+          <tr><td class="strong">Body armour</td><td>Mephisto, Hell</td><td>Skin of the Vipermagi, Tal Rasha's guardianship and most of the mid-tier uniques. No other target is close for the time spent.</td></tr>
+          <tr><td class="strong">Belts</td><td>Mephisto, Hell</td><td>Arachnid Mesh and Razortail both come from the same run. Razortail alone is worth the trip for a javazon.</td></tr>
+          <tr><td class="strong">Boots</td><td>Mephisto and Andariel; Baal for elite bases</td><td>Gore Rider is a Mephisto and Andariel drop. Elite boots with the right base need a higher area, so Baal or a level 85 zone.</td></tr>
+          <tr><td class="strong">Javelins</td><td>Andariel, Mephisto and Baal, Hell</td><td>Titan's Revenge is the standard Amazon weapon and it is not a ladder-only item. Any of the three will do; pick the one your build clears fastest.</td></tr>
+          <tr><td class="strong">Sorceress helms</td><td>Level 85 areas, Diablo, Baal</td><td>Griffon's Eye sits above Mephisto's treasure class. The Pit, Ancient Tunnels, Chaos Sanctuary and the Worldstone Keep are the realistic sources.</td></tr>
+          <tr><td class="strong">Weapons and bases</td><td>Level 85 areas and Terror Zones</td><td>Elite bases for Spirit, Insight and Grief, plus white and ethereal bases. Density beats a boss here, because you want many rolls, not one good one.</td></tr>
+          <tr><td class="strong">Everything</td><td>Baal and the Worldstone Keep</td><td>The highest monster levels in the base game. Slow to reach, but the only place outside Terror Zones where the top treasure classes are routine.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Boss by boss</h2>
+      <ul>
+        <li><strong>Andariel</strong> — the fastest act boss to reach from a waypoint, and the best ring source in the game. Do her on Nightmare for the first Stone of Jordan, then on Hell for the rest.</li>
+        <li><strong>Mephisto</strong> — the workhorse. Helms, body armour, belts, amulets and boots in one short run. If you only learn one route, learn this one.</li>
+        <li><strong>Diablo</strong> — Chaos Sanctuary is dense, the seal bosses are free rolls, and Diablo himself reaches the top treasure classes. A finished character's farm.</li>
+        <li><strong>Baal</strong> — the highest level boss, and the last few waves of the Throne are worth more than Baal himself for experience.</li>
+        <li><strong>Pindleskin</strong> — one waypoint and a short walk, and he rolls a wide unique and set table. The standard "I have two minutes" run.</li>
+        <li><strong>The Countess</strong> — not a gear target. She is the rune target: Tal, Ral, Ort and Thul in Normal, up to Ist in Hell, plus keys.</li>
+      </ul>
+
+      <h2>Runes are a different problem</h2>
+      <p>Magic find does nothing for runes. They are gated by monster level and by special drop tables, so they are farmed on purpose, not found on the way.</p>
+      <ul>
+        <li><strong>The Countess</strong> for everything up to Ist, on every difficulty.</li>
+        <li><strong>The Hellforge</strong> for one guaranteed rune per difficulty. A rushed mule is a real strategy in single player.</li>
+        <li><strong>Lower Kurast superchests</strong> for high runes at high player counts, offline only in practice.</li>
+        <li><strong>Terror Zones</strong> for volume at the highest monster levels, plus the sunder charms.</li>
+      </ul>
+      <p>The routes, run lengths and which runeword each source pays for are in <a href="guide.html?g=rune-farming">the rune farming guide</a>.</p>
+
+      <h2>What not to farm</h2>
+      <ul>
+        <li><strong>Act bosses below Hell once you can clear Hell.</strong> The experience is gone and the treasure classes are too low. Nightmare Andariel is the one exception, for rings.</li>
+        <li><strong>Random monsters in a low area.</strong> If the area cannot drop the item, the run cannot pay. Check the level first.</li>
+        <li><strong>A boss your build cannot kill quickly.</strong> Two minutes on Mephisto beats eight minutes on Baal, every time, for gear.</li>
+        <li><strong>Countess for high runes.</strong> Her table stops well below the runes an endgame runeword needs. Use her for the low and mid runes and cube up deliberately.</li>
+        <li><strong>The same area forever.</strong> If a slot is capped by treasure class, move to a level 85 zone instead of running the boss a hundred more times.</li>
+      </ul>
+
+      <h2>Putting it together</h2>
+      <p>A practical solo route is Andariel for rings, Mephisto for everything else that is mid-tier, Chaos Sanctuary or a level 85 area for the top of the table, and whatever Terror Zone is up when you want experience or a sunder charm.</p>
+      <p>Each build page names the items it wants, so <a href="builds.html">pick a build</a> and read its gear tiers before you plan a route. The <a href="metrics.html#areas">areas tab</a> has the level 85 list with waypoints.</p>
+    `
+  },
+{
+    id: "bases-and-sockets",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "Bases, sockets and Larzuk",
+    category: "Gear",
+    readTime: 7,
+    summary: "Which white bases are worth keeping, how many sockets each one can hold, and how to spend three Larzuk quests without wasting one.",
+    body: `
+      <p>A runeword is only as good as the item you put it in. The runes decide the effect; the base decides the sockets, the Strength requirement and whether the runeword ever fits. Most failed runewords in this game are not bad luck — they are a good rune set in the wrong base.</p>
+      <h2>White and grey, nothing else</h2>
+      <p>Runewords go into normal (white) or ethereal (grey) items only. A superior base works too, and it is usually the best version of a base you can find, because superior items roll enhanced damage or defence on top. Magic, rare, set and unique items cannot hold a runeword, even if they have sockets.</p>
+      <ul>
+        <li><strong>Normal</strong> — the plain white base. This is what you look for.</li>
+        <li><strong>Superior</strong> — white with a bonus. Fine for runewords, but you cannot add sockets to it with the cube recipe.</li>
+        <li><strong>Ethereal</strong> — higher damage or defence and lower requirements, but it cannot be repaired. Good for a mercenary weapon, bad for anything you plan to keep forever.</li>
+        <li><strong>Low quality</strong> — cracked and crude items. The cube can repair them into normal quality, but it is rarely worth the runes.</li>
+      </ul>
+
+      <h2>Larzuk: three socket jobs per character</h2>
+      <p>Larzuk's reward from the Siege on Harrogath quest adds sockets to one item. You get it once per difficulty, so three times per character. The rule that matters: on a white or ethereal base, Larzuk adds the <strong>maximum number of sockets that base can hold at its item level</strong> — no roll, no luck.</p>
+      <p>On magic items he adds one or two sockets, and on rare, set and unique items he adds one. That is why the quest is spent on runeword bases and almost nothing else. Two exceptions people regret:</p>
+      <ul>
+        <li>Do not spend it on a base you will replace next act. A three-socket Crystal Sword is not worth a quest you cannot repeat until Nightmare.</li>
+        <li>Do not spend it on a superior base if the cube could have done the job. Save the quest for the base whose socket count you cannot afford to gamble on.</li>
+      </ul>
+
+      <h2>Item level decides the sockets</h2>
+      <p>A base found early in Normal cannot hold the sockets a base of the same name found in Hell can. The game caps sockets by the item's level, which comes from where it dropped — not from your character level. A Crystal Sword from Act II Normal caps at three sockets; one from late Nightmare or Hell can reach four, five or six.</p>
+      <p>This is why the standard advice is to farm <strong>Nightmare</strong> for four-socket sword bases and to look for a Monarch in Hell. If Larzuk gives you three sockets where you needed four, the base was too low level, not the quest.</p>
+
+      <h2>The cube recipe rolls, Larzuk does not</h2>
+      <p>The Horadric Cube can add sockets to a normal, unsocketed base. It cannot touch superior items or anything with sockets already in it. The result is a random number of sockets from one up to the base's maximum:</p>
+      <ul>
+        <li><strong>Weapon</strong> — Ral + Amn + perfect amethyst + a normal weapon.</li>
+        <li><strong>Body armour</strong> — Tal + Thul + perfect topaz + normal body armour.</li>
+        <li><strong>Helm</strong> — Ral + Thul + perfect sapphire + a normal helm.</li>
+        <li><strong>Shield</strong> — Tal + Amn + perfect ruby + a normal shield.</li>
+      </ul>
+      <p>Use the cube when any socket count works, or when you can afford to reroll the base. Use Larzuk when you need the maximum and you only get one try.</p>
+
+      <h2>What the site's runewords actually need</h2>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Base</th><th>Runeword</th><th>Sockets</th><th>Strength</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Crystal Sword or Broad Sword</td><td>Spirit</td><td>4</td><td>25–48</td></tr>
+          <tr><td class="strong">Monarch</td><td>Spirit (shield)</td><td>4</td><td>156</td></tr>
+          <tr><td class="strong">Polearm (any 4-socket)</td><td>Insight, on the mercenary</td><td>4</td><td>Mercenary only</td></tr>
+          <tr><td class="strong">Phase Blade or Berserker Axe</td><td>Grief</td><td>5</td><td>25–138</td></tr>
+          <tr><td class="strong">Mage Plate or Dusk Shroud</td><td>Enigma, Treachery, Smoke</td><td>3</td><td>55–77</td></tr>
+          <tr><td class="strong">Any 5-socket weapon</td><td>Call to Arms</td><td>5</td><td>Base-dependent</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Strength is the real tax</h2>
+      <p>The Monarch is the famous case: 156 Strength for a four-socket shield. A caster who puts 156 points into Strength has 156 fewer points of life and mana, so the shield is a real decision, not a free upgrade. A Spirit in a Crystal Sword has no such cost and gives most of the same bonuses.</p>
+      <p>Elite bases look better and cost more. A Phase Blade is fast and light for its damage, but a Berserker Axe asks for far more Strength and Dexterity. Before you commit runes, check the requirement numbers on the exact base, not on the item type. A runeword you cannot wear is worse than the runes in your stash.</p>
+
+      <h2>What to keep in the stash</h2>
+      <ul>
+        <li>One spare four-socket Crystal Sword. It is the default Spirit base for every caster you will make.</li>
+        <li>Any white Monarch you pass. Larzuk turns it into a Spirit shield; the cube can too, with luck.</li>
+        <li>White Phase Blades and Berserker Axes for Grief, once you own the runes.</li>
+        <li>Three-socket Mage Plates and Dusk Shrouds — low Strength, and every body runeword wants one.</li>
+        <li>A white polearm for Insight. Four sockets, and the mercenary wears the Strength requirement for you.</li>
+        <li>Perfect gems for the cube recipes. An amethyst, topaz, sapphire and ruby are the cost of a socket roll.</li>
+      </ul>
+      <p>If you want the runeword list with its runes and bases in one place, the <a href="metrics.html#runewords">runeword table</a> has it. For the order to make them in, read <a href="guide.html?g=ladder-runewords">the ladder-start shortlist</a>.</p>
+    `
+  },
+  {
+    id: "gems-jewels-charms",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "Gems, jewels and charms worth a slot",
+    category: "Gear",
+    readTime: 6,
+    summary: "Which perfect gems and jewels are worth a socket, how the gem upgrade ladder works, and the charm stats that earn inventory space.",
+    body: `
+      <p>Every character ends up with a stash full of gems, jewels and charms, and most of it is junk. The difference between a good inventory and a bad one is knowing which six things are worth keeping and which forty are not.</p>
+      <h2>What each perfect gem does</h2>
+      <p>Gems have three uses: socketed into gear, cubed into higher qualities, and consumed by crafting recipes. The socket effect changes with the item type, so the same gem is a different item in a helm and in a shield.</p>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>Gem</th><th>In a helm or body armour</th><th>In a shield</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Ruby</td><td>+life</td><td>+fire resistance</td></tr>
+          <tr><td class="strong">Sapphire</td><td>+mana</td><td>+cold resistance</td></tr>
+          <tr><td class="strong">Topaz</td><td>+% magic find</td><td>+lightning resistance</td></tr>
+          <tr><td class="strong">Emerald</td><td>+Dexterity</td><td>+poison resistance</td></tr>
+          <tr><td class="strong">Amethyst</td><td>+Strength</td><td>+defence</td></tr>
+          <tr><td class="strong">Diamond</td><td>+attack rating</td><td>+all resistances</td></tr>
+          <tr><td class="strong">Skull</td><td>life and mana regeneration</td><td>damage reduction and damage returned to attackers</td></tr>
+        </tbody>
+      </table></div>
+      <p>In a weapon the same gems add elemental damage, attack rating or life and mana leech. That is why perfect rubies and topazes disappear from your stash: people socket them into weapons while levelling and never take them out.</p>
+
+      <h2>The upgrade ladder</h2>
+      <p>Three gems of one quality cube into one gem of the next quality: three chipped make one flawed, three flawed make one normal, and so on up to flawless. Three flawless gems make one perfect gem of the same type.</p>
+      <ul>
+        <li>Chipped and flawed gems exist to be upgraded. Do not socket them past Act I.</li>
+        <li>Perfect gems are the ones the good recipes want, and the ones worth a socket.</li>
+        <li>Keep a separate pile of perfect amethysts, topazes, sapphires and rubies for the socket recipes from <a href="guide.html?g=bases-and-sockets">the bases guide</a>.</li>
+      </ul>
+
+      <h2>Jewels: the good, the bad and the socket filler</h2>
+      <p>A jewel is a one-socket item. Most of them are worse than a perfect gem, but a few are better than anything else in the game for a specific build.</p>
+      <ul>
+        <li><strong>Increased attack speed jewels</strong> — the single most valuable jewel type. A 15% IAS jewel with a resistance or a damage roll is worth saving even before you have a use for it.</li>
+        <li><strong>+maximum damage and attack rating</strong> — the melee and bow filler. Small numbers, but they multiply with everything else.</li>
+        <li><strong>Resistance jewels</strong> — the cheap fix when a build is 20% short of a cap.</li>
+        <li><strong>+% enhanced damage jewels</strong> — worth a socket in a weapon-only build, but do not put one in an item you will outgrow.</li>
+      </ul>
+      <p>A socketed jewel is spent. If you are not sure the item will survive the next act, use a gem instead. The cube can empty a socketed item with a Hel rune and a Scroll of Town Portal, but it destroys the jewel or gem inside.</p>
+
+      <h2>Charms: three slots, six rules</h2>
+      <p>Charms cost inventory space, so every one has to pay for itself. The rules of thumb that survive contact with Hell:</p>
+      <ul>
+        <li><strong>Small charms</strong> — 5% faster hit recovery, single resistances, +life, +% magic find. A small charm with two of those is a keeper.</li>
+        <li><strong>Grand charms</strong> — +1 to a skill tree, or +maximum damage and attack rating. A skill grand charm is worth two or three small charms for a caster.</li>
+        <li><strong>Large charms</strong> — the awkward middle. Most of them lose to a small charm plus the space they take.</li>
+        <li><strong>Resistances first</strong> — in Hell, the charm that fixes a negative resistance is worth more than the charm with the bigger damage number.</li>
+        <li><strong>No charm is worth a death</strong> — if the inventory is full of charms and you have nowhere to put a drop, you are carrying too many.</li>
+      </ul>
+
+      <h2>The two unique charms and the sunder</h2>
+      <p>Two charms are unique items, not random drops, and a character can wear one of each:</p>
+      <ul>
+        <li><strong>Annihilus</strong> — a small charm from the Diablo Clone: +1 to all skills, attributes, all resistances and experience. Every character wants one, and it fits in a single slot.</li>
+        <li><strong>Hellfire Torch</strong> — a large charm from Uber Tristram: +3 to one class's skills, attributes and all resistances. It only works for that class.</li>
+      </ul>
+      <p>A sunder charm is a grand charm, and only one sunder can be equipped at a time. It also carries a real penalty to your own resistance or defence, so it is not a free slot. Read <a href="guide.html?g=sunders">the sunder guide</a> before you build around one, and <a href="guide.html?g=ubers">the Uber guide</a> before you go looking for a torch.</p>
+      <p>Gheed's Fortune is the third unique charm worth naming: a grand charm with magic find, extra gold and cheaper vendor prices. It does not stack with a second copy, so one is enough for the whole account.</p>
+    `
+  },
+  {
+    id: "diablo-clone",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    title: "Diablo Clone and the Annihilus",
+    category: "Endgame",
+    readTime: 5,
+    summary: "How the world event starts, where the clone appears, what the Annihilus gives you, and whether a solo player should chase it before a torch.",
+    body: `
+      <p>The Diablo Clone is the world event version of Diablo, and the only monster that drops the Annihilus. He is not Uber Tristram and he is not the Act IV boss: he has far more health, several attacks the story fight never uses, and a spawn rule that lets you choose the ground.</p>
+      <h2>How the event starts</h2>
+      <p>The trigger is the Stone of Jordan, sold to any vendor. Online, the sale is counted across the whole server: one counter per region and per game type — Classic or expansion, ladder or non-ladder, softcore or hardcore — and, since the Warlock expansion, one per era. Somewhere between 75 and 125 rings have to be sold before the clone walks. Only a Hell game can receive him, so rings sold in Normal or Nightmare still count but the clone waits. Progress goes through six stages and the game tells you which one you are on, so a walk is a server event that other players start.</p>
+      <p>Offline is different, and better for a solo player: <strong>selling one Stone of Jordan to a vendor in a Hell game spawns the clone in that game</strong>. There is no counter to wait for and no other player involved. The ring is the whole cost, and each ring you sell buys one fight.</p>
+      <p>That is the honest trade for solo self-found: the Annihilus is not gated behind a group, it is gated behind one very rare ring.</p>
+
+      <h2>Where he appears</h2>
+      <p>The clone does not spawn at a fixed place. He takes the place of the <strong>next super unique monster you meet</strong>, so you pick the battlefield by picking which one you walk up to. Common choices:</p>
+      <ul>
+        <li><strong>Rakanishu</strong> in the Stony Field — close to town, open ground, easy to reset.</li>
+        <li><strong>Eldritch the Rectifier</strong> in the Frigid Highlands — next to the waypoint, so no walk.</li>
+        <li><strong>Pindleskin</strong> outside Nihlathak's Temple — a short, flat arena.</li>
+      </ul>
+      <p>Pick a super unique with room to move and no other monsters packed around it. Fighting the clone inside a crowd is how the fight goes wrong.</p>
+
+      <h2>What he does</h2>
+      <p>Expect a fire nova, a lightning beam, a cold touch, a fire wall, Armageddon-style fire from the sky, Bone Prison and a charge. The damage is mixed, and it arrives from range and from underneath you at the same time. He also regenerates, which is why Prevent Monster Heal is worth a weapon swap.</p>
+      <ul>
+        <li><strong>Overstack fire and lightning resistance.</strong> Those are the two that kill people.</li>
+        <li><strong>Prevent Monster Heal</strong> on a hit, or poison and open wounds to keep the regeneration down.</li>
+        <li><strong>Crushing Blow</strong> shortens a very long health bar.</li>
+        <li><strong>Life leech or Life Tap</strong> keeps you standing through the nova cycles.</li>
+        <li><strong>Cannot Be Frozen</strong>, because a cold touch into a slow is a death sentence.</li>
+      </ul>
+      <p>A mercenary helps but does not carry the fight. The clone kills mercenaries quickly, and a dead mercenary is a damage loss at the worst moment. Plan to fight him yourself.</p>
+
+      <h2>What he drops</h2>
+      <p>The Annihilus, a unique small charm. It gives +1 to all skills, +10 to +20 to all attributes, +10 to +20 to all resistances and +5 to +10% to experience gained. The roll matters — a low Annihilus is still better than no Annihilus — but the skills and experience are the reason it goes on every character you own.</p>
+
+      <h2>Anni or torch first?</h2>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th></th><th>Annihilus</th><th>Hellfire Torch</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">From</td><td>Diablo Clone</td><td>Uber Tristram</td></tr>
+          <tr><td class="strong">Skills</td><td>+1 to all skills</td><td>+3 to one class</td></tr>
+          <tr><td class="strong">Attributes and resistances</td><td>+10–20 each</td><td>+10–20 each</td></tr>
+          <tr><td class="strong">Experience</td><td>+5–10%</td><td>None</td></tr>
+          <tr><td class="strong">Who can use it</td><td>Any class</td><td>Only the matching class</td></tr>
+          <tr><td class="strong">What it costs</td><td>One Stone of Jordan, offline</td><td>Nine keys, three organs and a boss fight</td></tr>
+        </tbody>
+      </table></div>
+      <p>For a single self-found character, the torch is the bigger upgrade: +3 skills beats +1. The Annihilus is the better account item, because every character can wear it. If you only have the gear for one of the two fights, do the one your build can actually finish.</p>
+      <p>The clone is a damage race with a long health bar. A character that cannot kill Hell Diablo in a reasonable time will not finish this fight before the potions run out. If that is where you are, go back to <a href="guide.html?g=ubers">the Uber guide</a> and build toward a torch first — the same gear check serves both fights.</p>
+    `
   }
 ];
 
@@ -1770,6 +2619,18 @@ const FHR_TABLES = [
   { id: "warlock", label: "Warlock", values: [0, 5, 10, 16, 26, 39, 56, 86, 152], frames: [13, 12, 11, 10, 9, 8, 7, 6, 5] },
   { id: "paladin", label: "Paladin", values: [0, 7, 15, 27, 48, 86, 200], frames: [9, 8, 7, 6, 5, 4, 3] },
   { id: "sorceress", label: "Sorceress", values: [0, 5, 9, 14, 20, 30, 42, 60, 86, 142], frames: [15, 14, 13, 12, 11, 10, 9, 8, 7, 6] }
+];
+
+const IAS_TABLES = [
+  { id: "amazon", label: "Amazon — javelin, base speed −10", values: [0, 10, 26, 50, 95], frames: [11, 10, 9, 8, 7] },
+  { id: "amazon-bow", label: "Amazon — bow, base speed 0", values: [0, 9, 20, 37, 63, 105, 200], frames: [13, 12, 11, 10, 9, 8, 7] },
+  { id: "assassin", label: "Assassin", values: [0, 9, 19, 32, 54, 86, 152], frames: [14, 13, 12, 11, 10, 9, 8] },
+  { id: "barbarian", label: "Barbarian", values: [0, 9, 18, 30, 48, 75, 125], frames: [15, 14, 13, 12, 11, 10, 9] },
+  { id: "druid", label: "Druid", values: [0, 7, 15, 23, 35, 52, 78, 117, 194], frames: [18, 17, 16, 15, 14, 13, 12, 11, 10] },
+  { id: "necromancer", label: "Necromancer", values: [0, 7, 15, 23, 35, 52, 78, 117, 194], frames: [18, 17, 16, 15, 14, 13, 12, 11, 10] },
+  { id: "paladin", label: "Paladin", values: [0, 9, 19, 32, 54, 86, 152], frames: [14, 13, 12, 11, 10, 9, 8] },
+  { id: "sorceress", label: "Sorceress", values: [0, 8, 15, 26, 39, 58, 86, 138], frames: [17, 16, 15, 14, 13, 12, 11, 10] },
+  { id: "warlock", label: "Warlock", values: [0, 7, 15, 23, 35, 52, 78, 117, 194], frames: [18, 17, 16, 15, 14, 13, 12, 11, 10] }
 ];
 
 const RUNEWORDS = [
@@ -1883,7 +2744,7 @@ const RUNE_FARMING = [
   { name: "Lower Kurast superchests", where: "Lower Kurast — Act III, Hell", range: "High runes, up to Ber", how: "Set /players 7–8 offline, open the huts and the campfire stash, and leave. No kills required, twenty to thirty seconds a run, and a fixed map is worth re-rolling for." },
   { name: "The Cow Level", where: "Secret Cow Level — Act I, Hell", range: "Every rune in the game, Zod included", how: "Density instead of targeting. Five to eight minutes a clear, and only worth it on a build that kills the whole screen." },
   { name: "Travincal & Chaos Sanctuary", where: "Act III and Act IV — Hell", range: "Every rune the area level allows", how: "High-level monsters packed into short, repeatable runs. Travincal also pays gold and charms; Chaos adds seal bosses and Diablo." },
-  { name: "Terror Zones", where: "Hourly rotation — Hell, after Baal", range: "Every rune, plus sunder charms", how: "The highest monster levels in the game. Farm the Terror Zone your build clears fastest, not the one with the best reputation." }
+  { name: "Terror Zones", where: "Thirty-minute rotation — Hell, after Baal", range: "Every rune, plus sunder charms", how: "The highest monster levels in the game. Farm the Terror Zone your build clears fastest, not the one with the best reputation." }
 ];
 
 const SUNDERS = [
@@ -1896,26 +2757,26 @@ const SUNDERS = [
 ];
 
 const AREAS = [
-  { act: "I", name: "Mausoleum", from: "Burial Grounds", note: "No cold immunes worth mentioning" },
-  { act: "I", name: "Underground Passage Level 2", from: "Stony Field", note: "Added in patch 2.4" },
-  { act: "I", name: "The Pit, Levels 1–2", from: "Tamoe Highland", note: "The classic starter farm" },
-  { act: "II", name: "Stony Tomb, Levels 1–2", from: "Rocky Waste", note: "Added in patch 2.4, wide open" },
-  { act: "II", name: "Maggot Lair Level 3", from: "Far Oasis", note: "Tight corridors" },
-  { act: "II", name: "Ancient Tunnels", from: "Lost City", note: "No natural cold immunes" },
-  { act: "III", name: "Arachnid Lair", from: "Spider Forest", note: "Added in patch 2.4" },
-  { act: "III", name: "Swampy Pit, Levels 1–3", from: "Flayer Jungle", note: "Added in patch 2.4" },
-  { act: "III", name: "Sewers Levels 1–2", from: "Kurast Bazaar", note: "Added in patch 2.4" },
-  { act: "III", name: "Ruined Temple / Disused Fane", from: "Kurast Bazaar", note: "Small, quick, good for lightning" },
-  { act: "III", name: "Forgotten Temple / Reliquary", from: "Upper Kurast", note: "Compact layouts" },
-  { act: "IV", name: "River of Flame", from: "River of Flame waypoint", note: "Good density on the way to Chaos" },
-  { act: "IV", name: "Chaos Sanctuary", from: "River of Flame waypoint", note: "The best all-round farm in the game" },
-  { act: "V", name: "Abaddon", from: "Frigid Highlands", note: "Added in patch 2.4" },
-  { act: "V", name: "Pit of Acheron", from: "Arreat Plateau", note: "Added in patch 2.4" },
-  { act: "V", name: "Drifter Cavern", from: "Glacial Trail", note: "Added in patch 2.4" },
-  { act: "V", name: "Infernal Pit", from: "Frozen Tundra", note: "Added in patch 2.4" },
-  { act: "V", name: "Icy Cellar", from: "Ancients' Way", note: "Added in patch 2.4" },
-  { act: "V", name: "Worldstone Keep, Levels 1–3", from: "Worldstone Keep waypoint", note: "Dense and dangerous" },
-  { act: "V", name: "Throne of Destruction", from: "Worldstone Keep Level 3", note: "Baal runs" }
+  { act: "I", level: 85, name: "Mausoleum", from: "Burial Grounds", note: "No cold immunes worth mentioning" },
+  { act: "I", level: 85, name: "Underground Passage Level 2", from: "Stony Field", note: "Added in patch 2.4" },
+  { act: "I", level: 85, name: "The Pit, Levels 1–2", from: "Tamoe Highland", note: "The classic starter farm" },
+  { act: "II", level: 85, name: "Stony Tomb, Levels 1–2", from: "Rocky Waste", note: "Added in patch 2.4, wide open" },
+  { act: "II", level: 85, name: "Maggot Lair Level 3", from: "Far Oasis", note: "Tight corridors" },
+  { act: "II", level: 85, name: "Ancient Tunnels", from: "Lost City", note: "No natural cold immunes" },
+  { act: "III", level: 85, name: "Arachnid Lair", from: "Spider Forest", note: "Added in patch 2.4" },
+  { act: "III", level: 85, name: "Swampy Pit, Levels 1–3", from: "Flayer Jungle", note: "Added in patch 2.4" },
+  { act: "III", level: 85, name: "Sewers Levels 1–2", from: "Kurast Bazaar", note: "Added in patch 2.4" },
+  { act: "III", level: 85, name: "Ruined Temple / Disused Fane", from: "Kurast Bazaar", note: "Small, quick, good for lightning" },
+  { act: "III", level: 85, name: "Forgotten Temple / Reliquary", from: "Upper Kurast", note: "Compact layouts" },
+  { act: "IV", level: 85, name: "River of Flame", from: "River of Flame waypoint", note: "Good density on the way to Chaos" },
+  { act: "IV", level: 85, name: "Chaos Sanctuary", from: "River of Flame waypoint", note: "The best all-round farm in the game" },
+  { act: "V", level: 85, name: "Abaddon", from: "Frigid Highlands", note: "Added in patch 2.4" },
+  { act: "V", level: 85, name: "Pit of Acheron", from: "Arreat Plateau", note: "Added in patch 2.4" },
+  { act: "V", level: 85, name: "Drifter Cavern", from: "Glacial Trail", note: "Added in patch 2.4" },
+  { act: "V", level: 85, name: "Infernal Pit", from: "Frozen Tundra", note: "Added in patch 2.4" },
+  { act: "V", level: 85, name: "Icy Cellar", from: "Ancients' Way", note: "Added in patch 2.4" },
+  { act: "V", level: 85, name: "Worldstone Keep, Levels 1–3", from: "Worldstone Keep waypoint", note: "Dense and dangerous" },
+  { act: "V", level: 85, name: "Throne of Destruction", from: "Worldstone Keep Level 3", note: "Baal runs" }
 ];
 
 const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", "Paladin", "Sorceress", "Warlock"];
@@ -2412,7 +3273,7 @@ const CLASS_STARTERS = {
         tagline: "Freezing Arrow, and nothing reaches you.",
         fit: "Third character · you want to be left alone",
         body: "Freezing Arrow with Cold Arrow behind it freezes whole packs in place, and Frozen Arrow's splash means you never aim at a single monster. It is slow against bosses and cheap to equip, and it is the safest bow build a solo player can run.",
-        buildId: ""
+        buildId: "magezon"
       }
     ],
     focusTitle: "If you want to focus on javelins",
@@ -2587,7 +3448,7 @@ const CLASS_STARTERS = {
         tagline: "Dragon Talon and a boot.",
         fit: "Third character · no weapon needed",
         body: "Dragon Talon kicks with Crushing Blow and does not care what weapon you hold, so the build runs on boots, Stormlash and Gore Rider. It is a boss-killer with a crowd problem: fine against one target, slow against a room, and cheap to equip compared to the Mosaic.",
-        buildId: ""
+        buildId: "kicker"
       }
     ],
     focusTitle: "If you want to focus on traps",
@@ -2762,7 +3623,7 @@ const CLASS_STARTERS = {
         tagline: "Magic damage in a melee body.",
         fit: "Third character · wants to one-shot everything",
         body: "Berserk converts your physical damage to magic, which ignores almost every immunity and most armour, at the cost of your defence while you swing. With Grief it deletes single targets faster than anything else a Barbarian has; without it, it is a slower Whirlwind that takes more damage.",
-        buildId: ""
+        buildId: "berserker"
       }
     ],
     focusTitle: "If you want to focus on whirlwind",
@@ -2937,7 +3798,7 @@ const CLASS_STARTERS = {
         tagline: "A bear, a pack, and two spirits.",
         fit: "Third character · slow, safe, patient",
         body: "Grizzly at 30, dire wolves behind it, Oak Sage and Heart of Wolverine on the ground. Nothing in the build needs a weapon and nothing in it is fast: the zoo kills at its own pace and you follow it around. It is the safest Druid and the slowest, and it falls off in Hell without +skills.",
-        buildId: ""
+        buildId: "zoo-druid"
       }
     ],
     focusTitle: "If you want to focus on shapeshifting",
@@ -3112,7 +3973,7 @@ const CLASS_STARTERS = {
         tagline: "Teeth, and then a spear.",
         fit: "Third character · you like aiming",
         body: "Bone Spear and Bone Spirit are magic damage, so almost nothing is immune and a sunder charm is not the point. It is a caster: you need mana, Faster Cast Rate, and a mercenary to hold the line while you throw. The tree is expensive — Bone Prison and Bone Spirit sit at 24 and 30 behind four prerequisite points.",
-        buildId: ""
+        buildId: "bone-necro"
       }
     ],
     focusTitle: "If you want to focus on summons",
@@ -3287,7 +4148,7 @@ const CLASS_STARTERS = {
         tagline: "Five swings and Fanaticism.",
         fit: "Third character · wants a real weapon",
         body: "Zeal with Fanaticism and Sacrifice behind it: the highest single-target melee damage a Paladin has, and the most gear-hungry. Without a good weapon it is a worse Hammerdin; with Grief it deletes bosses faster than anything else here.",
-        buildId: ""
+        buildId: "zealot"
       }
     ],
     focusTitle: "If you want to focus on hammers",
@@ -3462,7 +4323,7 @@ const CLASS_STARTERS = {
         tagline: "Meteor, and a corridor.",
         fit: "Third character · you like big numbers",
         body: "Fire Ball for the small things, Meteor for the doorway, Fire Wall for anything that walks at you in a line. Fire has the highest damage in the tree and the most blocked — Act 4 is full of fire immunes — but with a Flame Rift sunder it farms areas the cold build cannot.",
-        buildId: ""
+        buildId: "fire-sorc"
       }
     ],
     focusTitle: "If you want to focus on cold",
