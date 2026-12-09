@@ -131,6 +131,19 @@ code {
   padding: 0 24px;
 }
 
+/* A heading a screen reader announces that the design does not need to show. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip {
   position: absolute;
   left: -9999px;
@@ -3287,6 +3300,12 @@ table.data td.runes {
 
 .plan-tools .head-action {
   font-size: 0.74rem;
+  /* A thumb needs 44px; the text sits at the bottom of it so the underline
+     stays where the design put it. */
+  display: inline-flex;
+  align-items: flex-end;
+  min-height: 44px;
+  padding: 0 2px 4px;
 }
 
 .plan-msg {
