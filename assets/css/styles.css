@@ -266,6 +266,116 @@ code {
   cursor: pointer;
 }
 
+/* ---------- site search ---------- */
+
+/* app.js adds the button and the panel under the header: one hook-up on every
+   page, and no page's markup has to carry a search box of its own. */
+.search-open {
+  margin-left: 8px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-open .search-icon {
+  display: none;
+  width: 15px;
+  height: 15px;
+}
+
+.search-open:hover,
+.search-open[aria-expanded="true"] {
+  color: var(--text-strong);
+  background: rgba(201, 164, 95, 0.08);
+}
+
+.site-search {
+  border-top: 1px solid rgba(201, 164, 95, 0.18);
+  background: rgba(9, 8, 7, 0.99);
+  box-shadow: 0 18px 30px -24px #000;
+}
+
+.site-header .site-search .wrap {
+  display: block;
+  height: auto;
+  flex-wrap: nowrap;
+  padding: 14px 0 18px;
+}
+
+.search-form input {
+  width: 100%;
+  background: #0f0d0b;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 12px 14px;
+}
+
+.search-form input::placeholder {
+  color: var(--muted);
+}
+
+.search-form input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.search-results {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.search-results li + li {
+  border-top: 1px solid rgba(201, 164, 95, 0.1);
+}
+
+.search-results a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 14px;
+  color: var(--text);
+}
+
+.search-results a:hover,
+.search-results a:focus-visible {
+  background: rgba(201, 164, 95, 0.08);
+  color: var(--text-strong);
+}
+
+.search-title {
+  font-size: 0.92rem;
+}
+
+.search-section {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.search-status {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
 /* ---------- runes & orbs ---------- */
 
 /* the sprite itself is injected by app.js and takes no space */
@@ -2096,6 +2206,22 @@ table.data td.runes {
 
   .nav-toggle {
     display: inline-block;
+    margin-left: auto;
+    padding: 8px 10px;
+  }
+
+  .search-open {
+    margin-left: 6px;
+    padding: 8px 10px;
+  }
+
+  .search-open .search-icon {
+    display: inline-block;
+    vertical-align: -2px;
+  }
+
+  .search-open .search-label {
+    display: none;
   }
 
   .brand-tag {
