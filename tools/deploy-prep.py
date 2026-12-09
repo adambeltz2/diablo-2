@@ -671,8 +671,14 @@ def detail_meta(kind: str, entry_id: str, fields: dict[str, str]) -> dict[str, s
         image = CLASS_IMAGES.get(fields.get("className", ""), OG_IMAGE)
     else:
         image = GUIDE_IMAGES.get(fields.get("category", ""), OG_IMAGE)
+    if kind == "build":
+        page_title = "%s Build (D2R): Skills, Gear and Breakpoints — Meta Moo" % name
+    elif kind == "guide":
+        page_title = "%s (D2R) Guide — Meta Moo" % name
+    else:
+        page_title = "%s — Diablo II: Resurrected — Meta Moo" % name
     return {
-        "title": "%s — Diablo II: Resurrected — Meta Moo" % name,
+        "title": page_title,
         "desc": clamp(fields.get("summary") or fields.get("tagline", "")),
         "path": "/%s/%s" % (kind, entry_id),
         # image is the illustration the page itself shows; og_image is the
@@ -742,7 +748,7 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
         for skill in rows.get("skills", [])
     )
     tiers = "".join(
-        '<div class="gear-tier"><h4>%s</h4><p class="tier-note">%s</p><ul>%s</ul></div>'
+        '<div class="gear-tier"><h3>%s</h3><p class="tier-note">%s</p><ul>%s</ul></div>'
         % (label, note, "".join("<li>%s</li>" % html.escape(item) for item in rows.get("gear", {}).get(key, [])))
         for key, label, note in (
             ("starter", "Minimal", "Functional. Enough to start farming."),
@@ -807,8 +813,8 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
         '<div class="gear-tiers">' + tiers + "</div></div>"
         '<div class="detail-block"><h2>How to play it</h2><ol class="steps">' + steps + "</ol></div>"
         '<div class="detail-block"><h2>Strengths &amp; weaknesses</h2><div class="pros-cons">'
-        '<div><h4>Strengths</h4><ul class="plain-list plus">' + pros + "</ul></div>"
-        '<div><h4>Weaknesses</h4><ul class="plain-list minus">' + cons + "</ul></div>"
+        '<div><h3>Strengths</h3><ul class="plain-list plus">' + pros + "</ul></div>"
+        '<div><h3>Weaknesses</h3><ul class="plain-list minus">' + cons + "</ul></div>"
         "</div></div>" + related_block(related) +
         "</div>"
         '<aside><div class="panel panel-stack"><h3>Plan it</h3>'
@@ -1853,6 +1859,49 @@ def check(
                     problems.append("area %s has an impossible level %s" % (area, level))
             if block.count("{ act:") != len(entries):
                 problems.append("an AREAS entry has no level")
+
+        # the rune ladder is one chain from El to Zod: each row names the next
+        # rune, three-to-one up to Pul and two-to-one after it, and the gem the
+        # cube asks for. The metrics table prints these rows, so a missing gem
+        # is a row that quotes a cheaper recipe than the game runs
+        marker = "const RUNE_UPGRADES = ["
+        if marker not in source_data:
+            problems.append("data.js has no RUNE_UPGRADES")
+        else:
+            start = source_data.index(marker)
+            block = source_data[start : source_data.index("];", start)]
+            rows = re.findall(r'\["([^"]+)", "([^"]+)", "(\d+)", "([^"]*)"\]', block)
+            ladder = [
+                "El", "Eld", "Tir", "Nef", "Eth", "Ith", "Tal", "Ral", "Ort", "Thul",
+                "Amn", "Sol", "Shael", "Dol", "Hel", "Io", "Lum", "Ko", "Fal", "Lem",
+                "Pul", "Um", "Mal", "Ist", "Gul", "Vex", "Ohm", "Lo", "Sur", "Ber",
+                "Jah", "Cham", "Zod",
+            ]
+            gem_order = ["topaz", "amethyst", "sapphire", "ruby", "emerald", "diamond"]
+            gems = [""] * 9
+            gems += ["chipped " + gem for gem in gem_order]
+            gems += ["flawed " + gem for gem in gem_order]
+            gems += list(gem_order)
+            gems += ["flawless " + gem for gem in gem_order[:5]]
+            steps = len(ladder) - 1
+            if len(rows) != steps:
+                problems.append("RUNE_UPGRADES has %d rows, not %d" % (len(rows), steps))
+            for index, (src, dst, count, gem) in enumerate(rows[:steps]):
+                want_count = "3" if index <= 19 else "2"
+                if src != ladder[index] or dst != ladder[index + 1]:
+                    problems.append(
+                        "RUNE_UPGRADES row %d goes %s to %s, not %s to %s"
+                        % (index + 1, src, dst, ladder[index], ladder[index + 1])
+                    )
+                if count != want_count:
+                    problems.append(
+                        "RUNE_UPGRADES %s to %s needs %s runes, not %s" % (src, dst, want_count, count)
+                    )
+                if gem.lower() != gems[index]:
+                    problems.append(
+                        "RUNE_UPGRADES %s to %s also needs %s, not %r"
+                        % (src, dst, gems[index] or "no gem", gem or "nothing")
+                    )
 
         # a class path only links builds of its own class, and no build page is
         # an orphan: the path cards, the chronicles and the guides are what get

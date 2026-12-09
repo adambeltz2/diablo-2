@@ -60,7 +60,7 @@
 
       <div class="tab-panel" id="panel-breakpoints" role="tabpanel" aria-labelledby="tab-breakpoints">
         <div class="calc">
-          <h3>Cast rate planner</h3>
+          <h2>Cast rate planner</h2>
           <div class="calc-form">
             <div class="field">
               <label for="calc-class">Class</label>
@@ -102,12 +102,16 @@
           lists their numbers. Whirlwind, Dragon Talon and both wereforms use their own tables, and while
           shifted only IAS on the weapon counts.
         </p>
+        <p class="muted" style="max-width:70ch;margin:-6px 0 22px;font-size:0.82rem">
+          The Warlock attack speed row is provisional. It borrows the Necromancer's frames, and players are
+          still working out the Warlock's real numbers — use it as a starting point, not a settled table.
+        </p>
         <div class="tables-grid" id="ias-tables"></div>
 
         <div class="callout" style="margin-top:32px">
           <strong>Read the base before the number:</strong> a breakpoint only holds for the weapon class it
           was measured on. Check the base's speed modifier on the item, then find the row. The Warlock row
-          follows the Necromancer's attack animations.
+          follows the Necromancer's attack animations, which is why it is marked provisional.
         </div>
       </div>
 
@@ -118,7 +122,7 @@
           <input class="search-input" id="runeword-search" type="search" placeholder="Name, rune, base, effect…" autocomplete="off">
           <span class="result-count" id="runeword-count" aria-live="polite"></span>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table class="data">
             <thead><tr><th>Runeword</th><th>Runes (in order)</th><th>Base</th><th>What it does</th></tr></thead>
             <tbody id="runeword-rows"></tbody>
@@ -126,7 +130,7 @@
         </div>
         <p class="muted" style="margin-top:16px;font-size:0.82rem">
           Some runewords are ladder-only to create in the current season. Runes must be placed in the
-          exact order listed.
+          exact order listed. Last checked against the published runeword recipes in December 2026.
         </p>
 
         <h2 style="font-size:1.32rem;margin:44px 0 14px">How and where to farm these runes</h2>
@@ -144,10 +148,12 @@
 
       <div class="tab-panel" id="panel-runes" role="tabpanel" aria-labelledby="tab-runes" hidden>
         <p class="lead" style="max-width:70ch">
-          The Horadric Cube upgrade ladder. Low runes combine three-to-one; from Amn upward it is
-          two-to-one, and four steps need a chipped gem as well.
+          The Horadric Cube upgrade ladder. El to Thul combines three-to-one with no gem. Thul up to
+          Pul takes three runes and a gem: chipped at first, then flawed. From Pul upward it is two
+          runes and a gem, and the gem climbs from flawed to standard to flawless. There is no
+          recipe that goes back down. Last checked against the published cube recipes in December 2026.
         </p>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table class="data">
             <thead><tr><th>From</th><th>To</th><th>Quantity</th><th>Also needs</th></tr></thead>
             <tbody id="rune-rows"></tbody>
@@ -200,7 +206,7 @@
           number of new ones, especially in Acts III and V. Every area below is level 85 in Hell; a
           Terror Zone raises its monsters to about your level plus two, capped at 96.
         </p>
-        <div class="table-wrap" style="margin-top:26px">
+        <div class="table-wrap" tabindex="0" style="margin-top:26px">
           <table class="data">
             <thead><tr><th>Act</th><th>Area</th><th>Hell level</th><th>Nearest waypoint</th><th>Notes</th></tr></thead>
             <tbody id="area-rows"></tbody>
@@ -229,14 +235,14 @@
       </div>
       <div class="footer-links">
         <div class="footer-col">
-          <h5>Reference</h5>
+          <h2 class="footer-head">Reference</h2>
           <a href="builds.html">All builds</a>
           <a href="metrics.html#breakpoints">Breakpoints</a>
           <a href="metrics.html#runewords">Runewords</a>
           <a href="metrics.html#areas">Level 85 areas</a>
         </div>
         <div class="footer-col">
-          <h5>Guides</h5>
+          <h2 class="footer-head">Guides</h2>
           <a href="guide.html?g=levelling">Levelling roadmap</a>
           <a href="guide.html?g=sunders">Sunder charms</a>
           <a href="guide.html?g=magic-find">Magic find</a>

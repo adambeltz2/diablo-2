@@ -1233,7 +1233,7 @@ const BUILDS = [
         "Mara's Kaleidoscope or a +2 amazon skills amulet"
       ],
       endgame: [
-        "Ice (Jah Lo Mal) in a four-socket bow — Jah comes from Lower Kurast or the Cow Level, Lo from the Hellforge",
+        "Ice (Amn Shael Jah Lo) in a four-socket bow — Jah comes from Lower Kurast or the Cow Level, Lo from the Hellforge",
         "Nightwing's Veil with a cold facet",
         "Enigma (Jah Ith Ber) for Teleport",
         "Razortail / Verdungo's",
@@ -1700,7 +1700,7 @@ const GUIDES = [
       <p>Difficulty in D2R is not a slider — it is the same campaign three times with a level jump between each run. Monsters gain roughly forty levels per difficulty, your resistances are taxed, and experience stops paying for anything far below your level. The game never tells you when to move, so here is the schedule.</p>
 
       <h2>The bands</h2>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Difficulty</th><th>Act</th><th>Target level</th><th>What the act is for</th></tr></thead>
         <tbody>
           <tr><td class="strong">Normal</td><td>I</td><td>1–12</td><td>Den of Evil for the skill point; the Countess for Tal, Eth, Ral and Ort.</td></tr>
@@ -1735,7 +1735,7 @@ const GUIDES = [
 
       <h2>Where the points come from</h2>
       <p>Two sources, and most players only count the first. You get one skill point per level from 2 to 99 — level 1 pays nothing — and four more from quests in each difficulty. Den of Evil pays one, Radament's Lair pays one, and Izual pays two.</p>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Reward</th><th>Points</th><th>Times available</th><th>Total</th></tr></thead>
         <tbody>
           <tr><td class="strong">Levels 2–99</td><td>1 skill per level</td><td>98 levels</td><td>98</td></tr>
@@ -1960,7 +1960,7 @@ const GUIDES = [
       <p>Magic find is the most misunderstood stat in the game. It does not add item drops — it shifts the quality roll of items that were going to drop anyway, and it does so with heavy diminishing returns.</p>
       <h2>The diminishing returns</h2>
       <p>The effective bonus for a given quality is <code>MF × K / (MF + K)</code>, where K is 250 for uniques, 500 for sets and 600 for rares. What that means in practice:</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
       <table class="data">
         <thead><tr><th>Magic find</th><th>Unique bonus</th><th>Set bonus</th><th>Rare bonus</th><th>Magic bonus</th></tr></thead>
         <tbody>
@@ -1992,7 +1992,7 @@ const GUIDES = [
 
       <h2>Efficiency: items per hour, not magic find</h2>
       <p>Your real throughput is <code>(1 + unique bonus) × items dropped ÷ time</code>. Magic find lives in the first term, which is why it loses to clear speed so quickly. Take a run you can do in under a minute and see what a bigger number actually buys:</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
       <table class="data">
         <thead><tr><th>Magic find</th><th>Unique multiplier</th><th>Seconds per run</th><th>Relative uniques per hour</th></tr></thead>
         <tbody>
@@ -2026,7 +2026,7 @@ const GUIDES = [
       <p>For most players the Terror Zone is simply "the best place to be right now", provided your build can handle its immunities. If it cannot, a fixed level 85 area is a better use of the hour.</p>
       <h2>Best builds for magic find</h2>
       <p>Comfortable magic find means the number you can wear in Hell without the run getting slower. A build that can hold 400% but clears in twice the time is not a farming build — it is a trophy.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
       <table class="data wide">
         <thead><tr><th>Build</th><th>Comfortable MF</th><th>Why it works</th><th>Where it farms</th></tr></thead>
         <tbody>
@@ -2272,7 +2272,7 @@ const GUIDES = [
 
       <h2>Sunder charms</h2>
       <p>Sunder charms came with Terror Zones, and they changed what "immune" means. A charm does not remove immunity: it sets the immune monster's resistance to 95% for the holder, and then your -% enemy resistance gear applies on top.</p>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Change</th><th>What it means for a solo player</th></tr></thead>
         <tbody>
           <tr><td class="strong">Six charms, one per damage type</td><td>Magic, physical, cold, lightning, fire and poison each have one charm. You wear one and it costs you resistance to that same type.</td></tr>
@@ -2285,7 +2285,7 @@ const GUIDES = [
 
       <h2>The areas patch 2.4 added</h2>
       <p>Patch 2.4 raised a group of existing areas to level 85, which is the level that lets them drop every item in the game. Before it, Hell farming was a short list: the Pit, Ancient Tunnels, the Mausoleum, Chaos Sanctuary and the Worldstone Keep.</p>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Act</th><th>Areas made level 85 in 2.4</th></tr></thead>
         <tbody>
           <tr><td class="strong">I</td><td>Underground Passage Level 2</td></tr>
@@ -2350,7 +2350,7 @@ const GUIDES = [
       </ul>
 
       <h2>The targets</h2>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Slot</th><th>Target</th><th>Why it is the best solo source</th></tr></thead>
         <tbody>
           <tr><td class="strong">Rings</td><td>Andariel, Nightmare and Hell</td><td>The classic Stone of Jordan and Raven Frost run. Nightmare Andariel is fast, safe and has the best odds on the ring that matters most for a caster.</td></tr>
@@ -2442,7 +2442,7 @@ const GUIDES = [
       <p>Use the cube when any socket count works, or when you can afford to reroll the base. Use Larzuk when you need the maximum and you only get one try.</p>
 
       <h2>What the site's runewords actually need</h2>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Base</th><th>Runeword</th><th>Sockets</th><th>Strength</th></tr></thead>
         <tbody>
           <tr><td class="strong">Crystal Sword or Broad Sword</td><td>Spirit</td><td>4</td><td>25–48</td></tr>
@@ -2482,7 +2482,7 @@ const GUIDES = [
       <p>Every character ends up with a stash full of gems, jewels and charms, and most of it is junk. The difference between a good inventory and a bad one is knowing which six things are worth keeping and which forty are not.</p>
       <h2>What each perfect gem does</h2>
       <p>Gems have three uses: socketed into gear, cubed into higher qualities, and consumed by crafting recipes. The socket effect changes with the item type, so the same gem is a different item in a helm and in a shield.</p>
-      <div class="table-wrap"><table class="data">
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Gem</th><th>In a helm or body armour</th><th>In a shield</th></tr></thead>
         <tbody>
           <tr><td class="strong">Ruby</td><td>+life</td><td>+fire resistance</td></tr>
@@ -2573,8 +2573,8 @@ const GUIDES = [
       <p>The Annihilus, a unique small charm. It gives +1 to all skills, +10 to +20 to all attributes, +10 to +20 to all resistances and +5 to +10% to experience gained. The roll matters — a low Annihilus is still better than no Annihilus — but the skills and experience are the reason it goes on every character you own.</p>
 
       <h2>Anni or torch first?</h2>
-      <div class="table-wrap"><table class="data">
-        <thead><tr><th></th><th>Annihilus</th><th>Hellfire Torch</th></tr></thead>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Compare</th><th>Annihilus</th><th>Hellfire Torch</th></tr></thead>
         <tbody>
           <tr><td class="strong">From</td><td>Diablo Clone</td><td>Uber Tristram</td></tr>
           <tr><td class="strong">Skills</td><td>+1 to all skills</td><td>+3 to one class</td></tr>
@@ -2646,7 +2646,7 @@ const RUNEWORDS = [
   { name: "Wealth", runes: "Lem · Ko · Tir", base: "3-socket body armour", tier: "mid", effect: "100% magic find, 300% gold find." },
   { name: "Peace", runes: "Shael · Thul · Amn", base: "3-socket body armour", tier: "mid", effect: "+2 Amazon skills and a chance to cast Valkyrie." },
   { name: "Myth", runes: "Hel · Amn · Nef", base: "3-socket body armour", tier: "levelling", effect: "+2 Barbarian skills, replenish life." },
-  { name: "Lionheart", runes: "Hel · Lum · Fal", base: "3-socket body armour", tier: "mid", effect: "+25 Str, +10 Dex, +20 Vit, +15 Energy, +50 life." },
+  { name: "Lionheart", runes: "Hel · Lum · Fal", base: "3-socket body armour", tier: "mid", effect: "+25 Str, +15 Dex, +20 Vit, +10 Energy, +50 life, +30 all resistances." },
   { name: "Bone", runes: "Sol · Um · Um", base: "3-socket body armour", tier: "mid", effect: "+2 Necromancer skills, mana and resistances." },
   { name: "Chains of Honor", runes: "Dol · Um · Ber · Ist", base: "4-socket body armour", tier: "endgame", effect: "+2 skills, +65% all res, damage reduction." },
   { name: "Fortitude", runes: "El · Sol · Dol · Lo", base: "4-socket body armour or weapon", tier: "endgame", effect: "300% enhanced damage on a weapon; 20% ctc Chilling Armor on a body." },
@@ -2674,7 +2674,6 @@ const RUNEWORDS = [
   { name: "King's Grace", runes: "Amn · Ral · Thul", base: "3-socket sword or scepter", tier: "levelling", effect: "+100% enhanced damage, attack rating and life leech." },
   { name: "Passion", runes: "Dol · Ort · Eld · Lem", base: "4-socket weapon", tier: "mid", effect: "+1 Zeal and Berserk as oskills." },
   { name: "Voice of Reason", runes: "Lem · Ko · El · Eld", base: "4-socket sword or hammer", tier: "mid", effect: "Frozen Orb procs and cold damage." },
-  { name: "Spirit (shield)", runes: "Tal · Thul · Ort · Amn", base: "4-socket shield", tier: "mid", effect: "+2 skills, 25–35% FCR, 55% FHR on a Monarch." },
   { name: "Sanctuary", runes: "Ko · Ko · Mal", base: "3-socket shield", tier: "mid", effect: "Huge defence against missiles and resistances." },
   { name: "Splendor", runes: "Eth · Lum", base: "2-socket shield", tier: "levelling", effect: "+1 skills, 20% FCR, magic find." },
   { name: "Exile", runes: "Vex · Ohm · Ist · Dol", base: "4-socket paladin shield", tier: "endgame", effect: "Defiance aura and Life Tap on striking." },
@@ -2685,7 +2684,7 @@ const RUNEWORDS = [
   { name: "Chaos", runes: "Fal · Ohm · Um", base: "3-socket claw", tier: "endgame", effect: "Whirlwind on an assassin, plus cold damage." },
   { name: "Faith", runes: "Ohm · Jah · Lem · Eld", base: "4-socket bow", tier: "endgame", effect: "Level 12–15 Fanaticism and +skills." },
   { name: "Harmony", runes: "Tir · Ith · Sol · Ko", base: "4-socket bow", tier: "levelling", effect: "Vigor aura and elemental damage — the budget bow." },
-  { name: "Ice", runes: "Jah · Lo · Mal", base: "4-socket bow", tier: "endgame", effect: "Holy Freeze aura and heavy cold damage." },
+  { name: "Ice", runes: "Amn · Shael · Jah · Lo", base: "4-socket bow or crossbow", tier: "endgame", effect: "Holy Freeze aura and heavy cold damage." },
   { name: "Brand", runes: "Jah · Lo · Mal · Gul", base: "4-socket bow", tier: "endgame", effect: "Bone Spear and Exploding Arrow procs." },
   { name: "Wrath", runes: "Pul · Lum · Ber · Mal", base: "4-socket bow", tier: "endgame", effect: "Life Tap and Decrepify procs for a mercenary." },
   { name: "Mist", runes: "Cham · Shael · Gul · Thul · Ith", base: "5-socket bow", tier: "endgame", effect: "Concentration aura, +3 skills and 100% pierce." },
@@ -2699,8 +2698,7 @@ const RUNEWORDS = [
   { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build." },
   { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin." },
   { name: "Obedience", runes: "Hel · Ko · Thul · Eth · Fal", base: "5-socket polearm", tier: "mid", effect: "Crushing Blow and huge damage on a mercenary." },
-  { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler." },
-  { name: "Insight (staff)", runes: "Ral · Tir · Tal · Sol", base: "4-socket staff", tier: "levelling", effect: "Meditation for a caster who does not want a polearm mercenary." }
+  { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler." }
 ];
 
 const RUNE_UPGRADES = [
@@ -2713,29 +2711,29 @@ const RUNE_UPGRADES = [
   ["Tal", "Ral", "3", ""],
   ["Ral", "Ort", "3", ""],
   ["Ort", "Thul", "3", ""],
-  ["Thul", "Amn", "3", "chipped topaz"],
-  ["Amn", "Sol", "2", ""],
-  ["Sol", "Shael", "2", ""],
-  ["Shael", "Dol", "2", ""],
-  ["Dol", "Hel", "3", "chipped emerald"],
-  ["Hel", "Io", "2", ""],
-  ["Io", "Lum", "2", ""],
-  ["Lum", "Ko", "2", ""],
-  ["Ko", "Fal", "3", "chipped sapphire"],
-  ["Fal", "Lem", "2", ""],
-  ["Lem", "Pul", "2", ""],
-  ["Pul", "Um", "3", "chipped diamond"],
-  ["Um", "Mal", "2", ""],
-  ["Mal", "Ist", "2", ""],
-  ["Ist", "Gul", "2", ""],
-  ["Gul", "Vex", "2", ""],
-  ["Vex", "Ohm", "2", ""],
-  ["Ohm", "Lo", "2", ""],
-  ["Lo", "Sur", "2", ""],
-  ["Sur", "Ber", "2", ""],
-  ["Ber", "Jah", "2", ""],
-  ["Jah", "Cham", "2", ""],
-  ["Cham", "Zod", "2", ""]
+  ["Thul", "Amn", "3", "Chipped Topaz"],
+  ["Amn", "Sol", "3", "Chipped Amethyst"],
+  ["Sol", "Shael", "3", "Chipped Sapphire"],
+  ["Shael", "Dol", "3", "Chipped Ruby"],
+  ["Dol", "Hel", "3", "Chipped Emerald"],
+  ["Hel", "Io", "3", "Chipped Diamond"],
+  ["Io", "Lum", "3", "Flawed Topaz"],
+  ["Lum", "Ko", "3", "Flawed Amethyst"],
+  ["Ko", "Fal", "3", "Flawed Sapphire"],
+  ["Fal", "Lem", "3", "Flawed Ruby"],
+  ["Lem", "Pul", "3", "Flawed Emerald"],
+  ["Pul", "Um", "2", "Flawed Diamond"],
+  ["Um", "Mal", "2", "Topaz"],
+  ["Mal", "Ist", "2", "Amethyst"],
+  ["Ist", "Gul", "2", "Sapphire"],
+  ["Gul", "Vex", "2", "Ruby"],
+  ["Vex", "Ohm", "2", "Emerald"],
+  ["Ohm", "Lo", "2", "Diamond"],
+  ["Lo", "Sur", "2", "Flawless Topaz"],
+  ["Sur", "Ber", "2", "Flawless Amethyst"],
+  ["Ber", "Jah", "2", "Flawless Sapphire"],
+  ["Jah", "Cham", "2", "Flawless Ruby"],
+  ["Cham", "Zod", "2", "Flawless Emerald"]
 ];
 
 const RUNE_FARMING = [

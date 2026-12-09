@@ -295,14 +295,14 @@
 
     if (!b) {
       root.innerHTML =
-        '<div class="wrap section"><div class="empty">That build is not in Meta Moo. <a href="builds.html">Browse all builds</a>.</div></div>';
+        '<div class="wrap section"><div class="empty"><h1>Build not found</h1><p>That build is not in Meta Moo. <a href="builds.html">Browse all builds</a>.</p></div></div>';
       return;
     }
 
     /* The chronicle that was played on this build, if one exists. */
     const run = CHRONICLES.find((c) => c.build === b.id);
 
-    document.title = b.name + " — Diablo II: Resurrected — Meta Moo";
+    document.title = b.name + " Build (D2R): Skills, Gear and Breakpoints — Meta Moo";
     const accent = ACCENTS[b.class];
 
     const skillRows = b.skills
@@ -313,7 +313,7 @@
       .join("");
 
     const tierBlock = (label, note, items) =>
-      '<div class="gear-tier"><h4>' + label + '</h4><p class="tier-note">' + note + "</p><ul>" +
+      '<div class="gear-tier"><h3>' + label + '</h3><p class="tier-note">' + note + "</p><ul>" +
       items.map((i) => "<li>" + esc(i) + "</li>").join("") +
       "</ul></div>";
 
@@ -347,8 +347,8 @@
       b.playstyle.map((s) => "<li>" + esc(s) + "</li>").join("") +
       "</ol></div>" +
       '<div class="detail-block"><h2>Strengths &amp; weaknesses</h2><div class="pros-cons">' +
-      '<div><h4>Strengths</h4><ul class="plain-list plus">' + b.pros.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" +
-      '<div><h4>Weaknesses</h4><ul class="plain-list minus">' + b.cons.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" +
+      '<div><h3>Strengths</h3><ul class="plain-list plus">' + b.pros.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" +
+      '<div><h3>Weaknesses</h3><ul class="plain-list minus">' + b.cons.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" +
       "</div></div>" +
       "</div>" +
       '<aside><div class="panel panel-stack"><h3>Plan it</h3>' +
@@ -438,7 +438,7 @@
       return;
     }
 
-    document.title = g.title + " — Diablo II: Resurrected — Meta Moo";
+    document.title = g.title + " (D2R) Guide — Meta Moo";
     root.innerHTML =
       '<div class="wrap"><article class="article">' +
       '<p class="breadcrumb"><a href="guides.html">Guides</a><span>/</span>' + esc(g.category) + "</p>" +
@@ -1253,7 +1253,7 @@
       const items = b.gear[key] || [];
       const ticked = items.filter((_, i) => gear[gi + ":" + i]).length;
       return (
-        '<div class="bp-gear-group"><h4>' + label + " <span>" + ticked + " / " + items.length + "</span></h4><ul>" +
+        '<div class="bp-gear-group"><h3>' + label + " <span>" + ticked + " / " + items.length + "</span></h3><ul>" +
         items
           .map((item, i) => {
             const id = gi + ":" + i;
@@ -1559,7 +1559,7 @@
       '<div class="wrap">' +
       '<div class="section-head"><div><span class="kicker">Level by level</span><h2>What to take, and what to leave</h2>' +
       "<p>" + esc(data.levelIntro) + "</p></div></div>" +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>Levels</th><th>Take</th><th>Leave</th><th>Why</th></tr></thead><tbody>' +
+      '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr><th>Levels</th><th>Take</th><th>Leave</th><th>Why</th></tr></thead><tbody>' +
       data.levels
         .map(
           (l) =>
@@ -1574,7 +1574,7 @@
       '<div class="wrap">' +
       '<div class="section-head"><div><span class="kicker">Gear</span><h2>The gear you can actually find</h2>' +
       "<p>" + esc(data.gearIntro) + "</p></div></div>" +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>Slot</th><th>Find</th><th>Why it is enough</th></tr></thead><tbody>' +
+      '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr><th>Slot</th><th>Find</th><th>Why it is enough</th></tr></thead><tbody>' +
       data.gear
         .map((g) => '<tr><td class="strong">' + esc(g.slot) + "</td><td>" + esc(g.find) + "</td><td>" + esc(g.why) + "</td></tr>")
         .join("") +
@@ -1595,7 +1595,7 @@
 
   function bpTable(t, hitIndex, kind) {
     return (
-      '<div class="bp-table"><h4>' + esc(t.label) + " — " + (kind || "FCR") + ' %</h4><table><thead><tr>' +
+      '<div class="bp-table"><h3>' + esc(t.label) + " — " + (kind || "FCR") + ' %</h3><table><thead><tr>' +
       t.values.map((v) => "<th>" + v + "</th>").join("") +
       "</tr></thead><tbody><tr>" +
       t.frames.map((f, i) => '<td class="' + (hitIndex === i ? "hit" : "") + '">' + f + "f</td>").join("") +
@@ -1758,7 +1758,7 @@
     if (sunderGrid) {
       sunderGrid.innerHTML = SUNDERS.map(
         (s) =>
-          '<article class="sunder-card"><h4>' + esc(s.name) + "</h4>" +
+          '<article class="sunder-card"><h3>' + esc(s.name) + "</h3>" +
           '<p class="breaks">Sunders ' + esc(s.breaks) + " immunity</p>" +
           '<p class="penalty">' + esc(s.penalty) + "</p>" +
           "<p>" + esc(s.note) + "</p></article>"
@@ -2022,7 +2022,7 @@
       if (/^\|/.test(line) && /^\|[\s:|-]+\|$/.test((lines[i + 1] || "").trim())) {
         closeList();
         closeTable();
-        out.push('<div class="table-wrap"><table class="data"><thead><tr>');
+        out.push('<div class="table-wrap" tabindex="0"><table class="data"><thead><tr>');
         out.push(row(line).map((c) => "<th>" + mdInline(c) + "</th>").join(""));
         out.push("</tr></thead><tbody>");
         inTable = true;
