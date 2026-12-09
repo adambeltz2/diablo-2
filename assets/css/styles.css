@@ -3488,3 +3488,134 @@ table.data td.runes {
     display: none !important;
   }
 }
+
+/* ---------- runeword source links ---------- */
+
+/* One small link after each rune list, pointing at the page the recipe was
+   checked against. It stays quiet: the recipe is the point, not the citation. */
+.rw-src {
+  margin-left: 5px;
+  color: var(--gold);
+  font-size: 0.88em;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+
+.rw-src:hover,
+.rw-src:focus-visible {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+/* ---------- guide contents ---------- */
+
+/* Only built when a guide has three or more sections. It sits under the lede
+   and above the body, so a reader can jump instead of scrolling a long page. */
+.toc {
+  margin: 26px 0 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.toc-head {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-family: var(--body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.toc li {
+  margin: 0 0 6px;
+}
+
+.toc li:last-child {
+  margin-bottom: 0;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+/* An anchored heading lands below the sticky header instead of under it. */
+.article h2[id],
+.article h3[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---------- touch targets ---------- */
+
+/* A mouse pointer can hit a 30px button; a thumb cannot. Only coarse pointers
+   get the taller box, so the desktop layout keeps its tighter rhythm. */
+@media (pointer: coarse) {
+  .btn-sm,
+  .filter-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ---------- not-found search ---------- */
+
+.not-found-search {
+  margin-top: 26px;
+  max-width: 520px;
+}
+
+.not-found-search label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.not-found-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.not-found-results {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found-results li {
+  margin: 0 0 10px;
+}
+
+.not-found-results a {
+  color: var(--text-strong);
+}
+
+.not-found-results span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}

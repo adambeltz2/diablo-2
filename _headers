@@ -1,14 +1,32 @@
 # Cloudflare Workers static-asset response headers for Meta Moo.
 # Copied into the upload folder by tools/deploy-prep.py.
 #
-# Every response revalidates. Filenames are not fingerprinted, so a longer TTL
-# would keep serving old CSS or data after a deploy. Cache-Control is set in a
-# single rule on purpose: _headers joins the values of every matching rule into
-# one comma-separated header, and two max-age values in one field are ambiguous.
+# A request that matches more than one rule gets the headers of every rule, and
+# a header set twice is joined with a comma. That is fine for list headers and
+# wrong for Cache-Control, where two max-age values cannot both be true. So a
+# narrower rule first detaches the header the catch-all set with `! Cache-Control`
+# before it states its own, and exactly one Cache-Control reaches the browser.
+#
+# The build renames CSS, JS, fonts and illustrations to names that carry a hash
+# of their content. Those files never change under one name, so they can be kept
+# for a year. HTML, JSON, text and the share cards keep revalidating: they change
+# in place, and a share card under a fixed name has to be re-read by a crawler
+# when its build or guide is rewritten.
 
 /*
   Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   X-Frame-Options: SAMEORIGIN
+
+# The one exception inside assets/: a share card's URL is fixed, so a year-long
+# cache would keep an old card in front of a rewritten page.
+/assets/img/og/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

@@ -9,6 +9,7 @@
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/keep-list.css">
 </head>
 <body data-page="build-planner">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +53,25 @@
     <div class="wrap">
       <h2 class="sr-only">Plan a character</h2>
       <div id="build-planner"></div>
+
+      <div class="panel keep" id="keep-list">
+        <h2>What to keep</h2>
+        <p class="keep-lede">
+          Solo self-found is decided by the stash, not the trade window. These are the runes, gems and
+          socketed bases the runewords on this site ask for — mark what you are holding back and the
+          count follows you on your next visit.
+        </p>
+        <p class="keep-msg" id="keep-status" role="status">Nothing marked yet.</p>
+        <div class="keep-groups" id="keep-groups"></div>
+        <div class="keep-foot">
+          <button class="btn btn-sm btn-ghost" type="button" id="keep-clear">Clear all</button>
+          <p class="keep-local">Saved in this browser only. The planner link above never carries it.</p>
+        </div>
+        <noscript>
+          <p class="keep-local">This checklist needs JavaScript. The runeword and base advice in it also
+            appears on <a href="metrics.html#runewords">the runeword table</a>.</p>
+        </noscript>
+      </div>
 
       <div class="callout" style="margin-top:28px">
         <strong>Where the numbers come from:</strong> base attributes and growth are the Resurrected class
@@ -105,5 +125,6 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/keep-list.js"></script>
 </body>
 </html>

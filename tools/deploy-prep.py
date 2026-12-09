@@ -32,6 +32,7 @@ Nothing here writes to the source tree; --out (default "dist") is disposable.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -147,7 +148,10 @@ CLASS_ART = [
 
 CLASS_NAMES = [name[:1].upper() + name[1:] for name in CLASS_ART]
 
-CLASS_IMAGES = {name: "/assets/img/classes/%s.jpg" % art for name, art in zip(CLASS_NAMES, CLASS_ART)}
+# WebP: the illustrations are the heaviest thing on a card, and every browser
+# that runs Resurrected's site can read them. The same pixels at about half the
+# bytes of the JPEGs they replaced.
+CLASS_IMAGES = {name: "/assets/img/classes/%s.webp" % art for name, art in zip(CLASS_NAMES, CLASS_ART)}
 
 # Real pixel sizes of the illustrations, so og:image:width/height are honest.
 IMAGE_SIZES = {
@@ -839,6 +843,57 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
     return '<div id="build-detail" data-static="1">' + body + "</div>"
 
 
+def heading_id(text: str, used: dict[str, int]) -> str:
+    """A stable URL id for one heading, unique on the page."""
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
+    if slug[0].isdigit():
+        slug = "s-" + slug
+    seen = used.get(slug, 0) + 1
+    used[slug] = seen
+    return slug if seen == 1 else "%s-%d" % (slug, seen)
+
+
+def guide_body_and_contents(body: str) -> tuple[str, list[tuple[str, str]]]:
+    """Give every <h2> in a guide body an id, and list them for a contents box.
+
+    A long guide is easier to scan with a short list at the top, and each
+    section gets a link a reader can copy. A heading that already carries an id
+    keeps it.
+    """
+    heads: list[tuple[str, str]] = []
+    used: dict[str, int] = {}
+
+    def mark(match: re.Match) -> str:
+        attrs, inner = match.group(1), match.group(2)
+        text = visible_text(inner)
+        if not text:
+            return match.group(0)
+        existing = re.search(r'id="([^"]+)"', attrs)
+        if existing:
+            heads.append((existing.group(1), text))
+            return match.group(0)
+        entry = heading_id(text, used)
+        heads.append((entry, text))
+        return '<h2%s id="%s">%s</h2>' % (attrs, entry, inner)
+
+    return re.sub(r"<h2([^>]*)>(.*?)</h2>", mark, body, flags=re.S), heads
+
+
+def contents_block(heads: list[tuple[str, str]]) -> str:
+    """The contents list for a guide, or nothing when it has few sections."""
+    if len(heads) < 3:
+        return ""
+    items = "".join(
+        '<li><a href="#%s">%s</a></li>' % (html.escape(entry), html.escape(text))
+        for entry, text in heads
+    )
+    return (
+        '<nav class="toc" aria-labelledby="toc-head">'
+        '<h2 class="toc-head" id="toc-head">On this page</h2>'
+        "<ol>%s</ol></nav>" % items
+    )
+
+
 def guide_static(meta: dict[str, str], fields: dict[str, str], related: list) -> str:
     """The whole guide page: head, banner, the article body from data.js."""
     image = meta["image"]
@@ -849,6 +904,7 @@ def guide_static(meta: dict[str, str], fields: dict[str, str], related: list) ->
         tail += " · %s minute read" % fields["readTime"]
     if fields.get("updated"):
         tail += " · Updated " + pretty_date(fields["updated"])
+    body_html, heads = guide_body_and_contents(fields.get("body", ""))
     body = (
         '<div class="wrap"><article class="article">'
         '<p class="breadcrumb"><a href="/guides">Guides</a><span>/</span>' + html.escape(category) + "</p>"
@@ -857,7 +913,8 @@ def guide_static(meta: dict[str, str], fields: dict[str, str], related: list) ->
         '<p class="muted mono">' + html.escape(tail) + "</p>"
         '<figure class="guide-art"><img src="' + image + '" alt="' + html.escape(category)
         + ' illustration" width="' + str(width) + '" height="' + str(height) + '"></figure>'
-        + fields.get("body", "")
+        + contents_block(heads)
+        + body_html
         + related_block(related) +
         '<p class="muted">Keep reading: <a href="/guides">every guide</a> · '
         '<a href="/builds">every build</a> · <a href="/metrics">the tables behind them</a>.</p>'
@@ -1593,6 +1650,7 @@ def check(
     chronicle_data: dict[str, dict] | None = None,
     sitemap_urls: list[tuple[str, str]] | None = None,
     source_data: str = "",
+    max_age_days: int = 365,
 ) -> list[str]:
     build_fields = build_fields or {}
     chronicle_fields = chronicle_fields or {}
@@ -1651,7 +1709,7 @@ def check(
                 problems.append("css image missing: %s (%s)" % (target, url))
 
     # data.js links built at runtime and in guide bodies
-    data_js = read(out / "assets/js/data.js")
+    data_js = "".join(read(path) for path in sorted((out / "assets/js").glob("data*.js")))
     for build_id in re.findall(r"/build/([A-Za-z0-9_-]+)", data_js):
         if build_id not in build_ids:
             problems.append("data.js links unknown build %r" % build_id)
@@ -1661,8 +1719,8 @@ def check(
 
     # class illustrations the cards expect
     for cls in CLASS_ART:
-        if not (out / "assets/img/classes" / (cls + ".jpg")).exists():
-            problems.append("missing class art: assets/img/classes/%s.jpg" % cls)
+        if not any((out / "assets/img/classes").glob(cls + ".*")):
+            problems.append("missing class art: assets/img/classes/%s.webp" % cls)
 
     # head metadata on the static pages
     for page in PAGE_FILES:
@@ -1733,6 +1791,33 @@ def check(
                 problems.append("%s has no body in data.js" % rel)
             elif heading and heading not in text:
                 problems.append("%s is missing its guide body (no %r)" % (rel, heading))
+
+    # the prerendered build page and app.js draw the same page: a section one of
+    # them gains or loses is a difference between what a crawler reads and what a
+    # reader on an old ?b= link sees
+    if builds:
+        app_js = "".join(read(path) for path in sorted((out / "assets/js").glob("app*.js")))
+        start = app_js.find("function renderBuildDetail(")
+        end = app_js.find("\n  function ", start + 10)
+        scripted = [
+            visible_text(m).strip()
+            for m in re.findall(r"<h2[^>]*>(.*?)</h2>", app_js[start:end], re.S)
+        ]
+        # Only the article itself: the footer carries its own h2 column heads,
+        # and "Keep reading" is added by the prerendered page on purpose.
+        page = read(out / "build" / (builds[0] + ".html"))
+        article = page[page.find('<div id="build-detail"') : page.find("</main>")]
+        static_heads = [
+            visible_text(m).strip()
+            for m in re.findall(r"<h2[^>]*>(.*?)</h2>", article, re.S)
+            if visible_text(m).strip() != "Keep reading"
+        ]
+        for heading in scripted:
+            if heading not in static_heads:
+                problems.append("app.js draws a %r section that the build pages do not" % heading)
+        for heading in static_heads:
+            if heading not in scripted:
+                problems.append("build pages show %r, which app.js does not draw" % heading)
 
     # structured data: the trail on every indexable page, the article on guides
     for file in all_pages:
@@ -1827,6 +1912,13 @@ def check(
                     problems.append("%s %s has no %s date" % (kind, entry_id, key))
                 elif value > date.today().isoformat():
                     problems.append("%s %s has a %s in the future (%s)" % (kind, entry_id, key, value))
+                else:
+                    age = (date.today() - date.fromisoformat(value)).days
+                    if age > max_age_days:
+                        problems.append(
+                            "%s %s was last checked %d days ago (%s); check it again, or raise --max-age-days"
+                            % (kind, entry_id, age, value)
+                        )
 
     # every class the site names has a row in both breakpoint tables: the
     # metrics page and the build copy quote them, so a class without one is a
@@ -1901,6 +1993,35 @@ def check(
                     problems.append(
                         "RUNE_UPGRADES %s to %s also needs %s, not %r"
                         % (src, dst, gems[index] or "no gem", gem or "nothing")
+                    )
+
+        # every runeword names the source its recipe was checked against, and the
+        # name is one the metrics page can turn into a link. A row without one is
+        # a recipe a reader has to take on trust.
+        marker = "const RUNEWORDS = ["
+        if marker not in source_data:
+            problems.append("data.js has no RUNEWORDS")
+        else:
+            start = source_data.index(marker)
+            block = source_data[start : source_data.index("\n];", start)]
+            rows = re.findall(r'\{ name: "([^"]+)",([^\n]*)', block)
+            source_block = re.search(
+                r"const RUNEWORD_SOURCES = \{(.*?)\n\};", source_data, re.S
+            )
+            known = set(
+                re.findall(r'^\s+"?([a-z0-9]+)"?: \{ label:', source_block.group(1), re.M)
+            ) if source_block else set()
+            if not known:
+                problems.append("data.js has no RUNEWORD_SOURCES")
+            if len(rows) < 40:
+                problems.append("RUNEWORDS has %d rows, not the site's list" % len(rows))
+            for name, rest in rows:
+                match = re.search(r'src: "([^"]*)"', rest)
+                if not match:
+                    problems.append("runeword %s does not say where its recipe was checked" % name)
+                elif match.group(1) not in known:
+                    problems.append(
+                        "runeword %s names the unknown source %r" % (name, match.group(1))
                     )
 
         # a class path only links builds of its own class, and no build page is
@@ -2127,10 +2248,59 @@ def check(
     return problems
 
 
+def hash_assets(out: Path) -> list[tuple[str, str]]:
+    """Rename CSS, JS, fonts and illustrations to names that carry a hash.
+
+    A fingerprinted file never changes under one name, so _headers can keep it
+    for a year. The HTML, JSON and share cards that name these files still
+    revalidate on every visit. Share cards keep their fixed names: a crawler has
+    to re-read a card when the page it belongs to is rewritten.
+    """
+    targets: list[Path] = []
+    for folder in ("css", "js", "fonts", "img"):
+        for path in sorted((out / "assets" / folder).rglob("*")):
+            if not path.is_file():
+                continue
+            if path.relative_to(out).as_posix().startswith("assets/img/og/"):
+                continue
+            targets.append(path)
+
+    renamed: list[tuple[str, str]] = []
+    for path in targets:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+        hashed = path.with_name("%s.%s%s" % (path.stem, digest, path.suffix))
+        path.rename(hashed)
+        renamed.append(
+            (
+                path.relative_to(out / "assets").as_posix(),
+                hashed.relative_to(out / "assets").as_posix(),
+            )
+        )
+    if not renamed:
+        return renamed
+
+    for file in sorted(out.rglob("*")):
+        if not file.is_file() or file.suffix not in {".html", ".css", ".js", ".json", ".txt", ".xml"}:
+            continue
+        text = read(file)
+        updated = text
+        for old, new in renamed:
+            updated = updated.replace(old, new)
+        if updated != text:
+            file.write_text(updated, encoding="utf-8")
+    return renamed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the Cloudflare folder for Meta Moo.")
     parser.add_argument("--origin", required=True, help="site origin, e.g. https://metamoo.solorpgdungeon.com")
     parser.add_argument("--out", default="dist", help="output folder (default: dist)")
+    parser.add_argument(
+        "--max-age-days",
+        type=int,
+        default=365,
+        help="fail when a page was last checked longer ago than this (default: 365)",
+    )
     parser.add_argument(
         "--og-cards",
         action="store_true",
@@ -2337,6 +2507,7 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    hashed = hash_assets(out)
     problems = check(
         out,
         origin,
@@ -2351,6 +2522,7 @@ def main() -> int:
         chronicle_data=chronicle_data,
         sitemap_urls=sitemap_urls,
         source_data=source_data,
+        max_age_days=args.max_age_days,
     )
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)
@@ -2367,6 +2539,7 @@ def main() -> int:
         % (len(builds), len(guides), len(chronicles))
     )
     print("size:     %.1f MiB" % (size / 1048576))
+    print("assets:   %d files renamed to a content hash" % len(hashed))
     if problems:
         print("\nFAILED checks (%d):" % len(problems), file=sys.stderr)
         for problem in problems:

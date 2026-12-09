@@ -113,14 +113,14 @@
 
   /* Original class illustrations. A build can point at its own image with build.art. */
   const CLASS_ART = {
-    Amazon: "assets/img/classes/amazon.jpg",
-    Assassin: "assets/img/classes/assassin.jpg",
-    Barbarian: "assets/img/classes/barbarian.jpg",
-    Druid: "assets/img/classes/druid.jpg",
-    Necromancer: "assets/img/classes/necromancer.jpg",
-    Paladin: "assets/img/classes/paladin.jpg",
-    Sorceress: "assets/img/classes/sorceress.jpg",
-    Warlock: "assets/img/classes/warlock.jpg",
+    Amazon: "assets/img/classes/amazon.webp",
+    Assassin: "assets/img/classes/assassin.webp",
+    Barbarian: "assets/img/classes/barbarian.webp",
+    Druid: "assets/img/classes/druid.webp",
+    Necromancer: "assets/img/classes/necromancer.webp",
+    Paladin: "assets/img/classes/paladin.webp",
+    Sorceress: "assets/img/classes/sorceress.webp",
+    Warlock: "assets/img/classes/warlock.webp",
   };
 
   function artFor(build) {
@@ -1688,6 +1688,19 @@
         )
         .join("");
 
+      /* The recipe's source, as a small link at the end of the rune list. Every
+         row names one; the build fails if a row names a source that is not in
+         RUNEWORD_SOURCES. */
+      function rwSource(code) {
+        const source = (typeof RUNEWORD_SOURCES !== "undefined" && RUNEWORD_SOURCES[code]) || null;
+        if (!source) return "";
+        return (
+          ' <a class="rw-src" href="' + esc(source.url) + '" rel="nofollow noopener" title="Recipe source: ' +
+          esc(source.label) + '"><span aria-hidden="true">↗</span><span class="sr-only">Recipe source: ' +
+          esc(source.label) + "</span></a>"
+        );
+      }
+
       function drawRunes() {
         const q = (rwSearch.value || "").toLowerCase().trim();
         const rows = RUNEWORDS.filter((r) => {
@@ -1700,7 +1713,7 @@
               .map(
                 (r) =>
                   '<tr><td class="strong">' + esc(r.name) + "</td>" +
-                  '<td class="runes">' + esc(r.runes) + "</td>" +
+                  '<td class="runes">' + esc(r.runes) + rwSource(r.src) + "</td>" +
                   "<td>" + esc(r.base) + "</td>" +
                   "<td>" + esc(r.effect) + "</td></tr>"
               )

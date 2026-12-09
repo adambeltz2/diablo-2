@@ -1,0 +1,149 @@
+/* Keep list on /build-planner. Loaded only by that page, after styles.css,
+   and built on the same custom properties and panel shell. */
+
+.keep {
+  margin-top: 30px;
+}
+
+.keep > h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  margin: 0 0 12px;
+}
+
+.keep-lede {
+  max-width: 68ch;
+  margin: 0 0 6px;
+  color: #c4b8a3;
+  font-size: 0.92rem;
+}
+
+.keep-msg {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.keep-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px 34px;
+  margin-top: 26px;
+}
+
+.keep-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.keep-group legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 10px;
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--text-strong);
+}
+
+.keep-group legend + * {
+  clear: both;
+}
+
+.keep-hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.keep-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.keep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(201, 164, 95, 0.08);
+}
+
+.keep-group li:last-child .keep-item {
+  border-bottom: 0;
+}
+
+.keep-item input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.keep-item input:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.keep-text {
+  display: block;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.keep-name {
+  display: block;
+  color: var(--text-strong);
+  font-size: 0.88rem;
+}
+
+.keep-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.keep-item input:checked + .keep-text .keep-name {
+  color: var(--gold-bright);
+}
+
+.keep-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.keep .btn {
+  min-height: 44px;
+}
+
+.keep-foot .keep-local {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+@media (max-width: 620px) {
+  .keep {
+    padding: 20px;
+  }
+  .keep-groups {
+    gap: 24px;
+  }
+}

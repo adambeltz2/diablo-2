@@ -64,6 +64,16 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
   a broken link, card, JSON-LD block or a `data.js` value missing from its page fails
   in CI instead of in production.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
+- CSS, JavaScript, fonts and illustrations are renamed to a name that carries a hash of
+  their content, and `_headers` keeps those files for a year (`immutable`). The HTML,
+  JSON and share cards keep revalidating, because they change in place. Each rule that
+  tightens the cache first removes the broad `Cache-Control` with `! Cache-Control`;
+  overlapping rules are joined with a comma, so two `max-age` values would be ambiguous.
+- `_headers` also sets a Content-Security-Policy: everything is same-origin, with
+  `'unsafe-inline'` allowed for style only (the pages carry `style` attributes).
+- The build fails when an entry's `updated` date is more than a year old, so the
+  "Last checked" line cannot quietly go stale. Raise or lower that with
+  `--max-age-days`.
 
 ## Inputs the deploy needs
 
