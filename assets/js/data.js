@@ -822,7 +822,7 @@ const BUILDS = [
     ],
     pros: ["Absurd area damage in three elements", "No immunity problem worth mentioning", "Charges never expire with two Mosaics"],
     cons: ["Two Mosaic claws is a real cost", "Melee positioning", "Charge management has a learning curve"],
-    tips: ["Mosaic is ladder-only to create in the current patch — check your season.", "Staffmods like +Phoenix Strike on the base are worth hunting."]
+    tips: ["Mosaic is made in non-ladder and offline play, not on ladder — check your mode before you spend the runes.", "Staffmods like +Phoenix Strike on the base are worth hunting."]
   },
   {
     id: "fury-druid",
@@ -2785,7 +2785,7 @@ const GUIDES = [
 {
     id: "patch-history",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-10",
     title: "What D2R changed, and when",
     category: "Mechanics",
     readTime: 8,
@@ -2836,7 +2836,7 @@ const GUIDES = [
         <li><strong>Offline single player can make the season recipes.</strong> A solo self-found run is not locked out of them by being offline.</li>
         <li><strong>Flickering Flame</strong> arrived in 2.4 as a ladder recipe and became craftable in non-ladder online play in 2.6.</li>
         <li><strong>Mosaic</strong> arrived in 2.6. It is the odd one: it cannot be made on ladder at all now, and it can be made in non-ladder and offline play. The whole Mosaic Assassin build depends on that.</li>
-        <li><strong>Metamorphosis, Cure, Bulwark, Mania, Hysteria, Ground, Temper and Hearth</strong> were unlocked for non-ladder play in the 3.3 era, together with offline.</li>
+        <li><strong>Metamorphosis, Cure, Bulwark, Mania, Hysteria, Ground, Temper and Hearth</strong> were rebalanced in the 3.3 era and held to ladder and offline play, while the rest of the season rollover opened up for non-ladder characters.</li>
         <li><strong>Some recipes still need a ladder character.</strong> The list is not worth memorising, because it changes with the season. Check the runeword's own entry in the game before you spend the runes.</li>
       </ul>
       <p>The recipes themselves, with the runes in order, are on the <a href="metrics.html#runewords">runewords tab</a>. Where each rune comes from is in <a href="guide.html?g=rune-farming">the rune farming guide</a>.</p>
@@ -2858,7 +2858,7 @@ const GUIDES = [
       </ul>
 
       <h2>How to use this page</h2>
-      <p>If a guide tells you a sunder charm fixes an immune pack, that is a 2.5-era rule and still true. If it tells you the Terror Zone rotates hourly, it is out of date: it is thirty minutes now. If it tells you a runeword is ladder-only, check, because the 3.3 era unlocked eight of them.</p>
+      <p>If a guide tells you a sunder charm fixes an immune pack, that is a 2.5-era rule and still true. If it tells you the Terror Zone rotates hourly, it is out of date: it is thirty minutes now. If it tells you a runeword is ladder-only, check, because the 3.3 era kept only eight of them that way and freed the rest.</p>
       <p>Start from <a href="builds.html">the roster</a> if you want a character that uses these systems, or from <a href="metrics.html">the numbers</a> if you want the tables behind them.</p>
     `
   },
@@ -3183,6 +3183,10 @@ const GUIDES = [
       </table></div>
       <p>The 95% figure is the part people get wrong. A sunder does not remove immunity; it puts the monster at 95% resistance, and then your -% enemy resistance effects apply at their reduced effectiveness. The <a href="guide.html?g=sunders">sunder guide</a> explains the order.</p>
 
+      <h2>Items a patch rebuilt</h2>
+      <p>Patch 3.4 rebuilt twenty items, and only for Ladder and offline play: eighteen uniques, the Isenhart's Armory set and the Eternity runeword. An online non-ladder copy keeps the old numbers, so an item's version depends on where you play.</p>
+      <p>This site lists one of those twenty. The Eternity row in the <a href="metrics.html#runewords">runeword table</a> now carries the 3.4 version: melee and missile bases, 300–390% enhanced damage, +30% attack speed and +5 Revive. None of the other nineteen is listed as a stat table, so none of their figures is printed here to go stale.</p>
+
       <h2>What this page does not cover</h2>
       <p>Breakpoints and rune recipes are not here. They change slowly and each page states its own date, so the guide that uses a number also carries it. No patch note I found between 3.0 and 3.4 changes a breakpoint table or a runeword recipe. If you find one that does, the guide that quotes it is the page that needs the edit.</p>
 
@@ -3197,9 +3201,10 @@ const GUIDES = [
         <li><a href="https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded">Blizzard: Ladder Season Two</a> — Terror Zones, the level cap table and the six sunder charms.</li>
         <li><a href="https://news.blizzard.com/en-us/article/24243863/rain-annihilation-in-reign-of-the-warlock">Blizzard: Reign of the Warlock</a> — "changing every 30 minutes rather than every hour".</li>
         <li><a href="https://news.blizzard.com/en-us/article/24296140/diablo-ii-resurrected-ladder-season-15-coming-soon">Blizzard: Season 15 notes (3.3)</a> — the Latent sunder minimum drop level and the magic find rules.</li>
+        <li><a href="https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16">Blizzard: Season 16 notes (3.4)</a> — the twenty rebuilt items and the Eternity change.</li>
         <li><a href="https://maxroll.gg/d2/resources/damage-reductions">Maxroll: damage reductions</a> — the resistance penalties, the 75% cap and the 95% ceiling.</li>
       </ul>
-      <p>If a number here disagrees with the game in front of you, the game is right. Tell me on the site's issue tracker and I will change this page, not the source that saved me the trouble.</p>
+      <p>If a number here disagrees with the game in front of you, the game is right. <a href="https://github.com/adambeltz2/diablo-2/issues">Open an issue on the site's tracker</a> and I will change this page.</p>
     `
   },
   {
@@ -3424,7 +3429,7 @@ const RUNEWORDS = [
   { name: "Fury", runes: "Jah · Gul · Eth", base: "3-socket weapon", tier: "endgame", effect: "Fury, Open Wounds and very high damage.", bestFor: "Whirlwind Barbarian", src: "original" },
   { name: "Silence", runes: "Dol · Eld · Hel · Ist · Tir · Vex", base: "6-socket weapon", tier: "endgame", effect: "+2 skills, 20% FHR, huge resistances.", bestFor: "Melee", src: "original" },
   { name: "Hand of Justice", runes: "Sur · Cham · Amn · Lo", base: "4-socket weapon", tier: "endgame", effect: "-20% enemy fire resistance and Holy Fire.", bestFor: "Fire Sorceress", src: "110" },
-  { name: "Eternity", runes: "Amn · Ber · Ist · Sol · Sur", base: "5-socket melee weapon", tier: "endgame", effect: "Indestructible, Revive charges, cannot be frozen.", bestFor: "Melee", src: "d2r" },
+  { name: "Eternity", runes: "Amn · Ber · Ist · Sol · Sur", base: "5-socket melee or missile weapon", tier: "endgame", effect: "Indestructible, 300–390% damage, +30% IAS, max damage by level, +5 Revive. Ladder and offline only; a non-ladder copy keeps the old 260–310% and Revive charges.", bestFor: "Melee", src: "34" },
   { name: "Honor", runes: "Amn · El · Ith · Tir · Sol", base: "5-socket melee weapon", tier: "levelling", effect: "+1 skills, 25% Deadly Strike, life leech.", bestFor: "Melee", src: "original" },
   { name: "Strength", runes: "Amn · Tir", base: "2-socket melee weapon", tier: "levelling", effect: "25% Crushing Blow and life leech for two runes.", bestFor: "Smiter", src: "original" },
   { name: "Malice", runes: "Ith · El · Eth", base: "3-socket melee weapon", tier: "levelling", effect: "Prevent Monster Heal and Open Wounds — the cheap boss weapon.", bestFor: "Melee", src: "original" },
@@ -3489,7 +3494,8 @@ const RUNEWORD_SOURCES = {
   original: { label: "Arreat Summit — original runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-original.shtml" },
   "110": { label: "Arreat Summit — patch 1.10 runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-110.shtml" },
   "111": { label: "Arreat Summit — patch 1.11 runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-111.shtml" },
-  d2r: { label: "Maxroll — Diablo II: Resurrected runewords", url: "https://maxroll.gg/d2/items/runewords" }
+  d2r: { label: "Maxroll — Diablo II: Resurrected runewords", url: "https://maxroll.gg/d2/items/runewords" },
+  "34": { label: "Blizzard — Ladder Season 16 notes (patch 3.4)", url: "https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16" }
 };
 
 
