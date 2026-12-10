@@ -691,8 +691,12 @@ def focusable_tables(text: str) -> str:
 
 
 def without_data_script(text: str) -> str:
-    """Drop data.js from a page whose whole article is already in the file."""
-    return text.replace('<script src="assets/js/data.js"></script>', "")
+    """Drop data.js from a page whose whole article is already in the file.
+
+    Runs before and after the attribute rewrite, so the src may be relative or
+    root-relative by the time it gets here.
+    """
+    return re.sub(r'\n?<script src="/?assets/js/data\.js"></script>', "", text)
 
 
 def title_within(name: str, tails: tuple[str, ...]) -> str:
@@ -1043,6 +1047,245 @@ def chronicle_static(meta: dict[str, str], fields: dict[str, str], rows: dict, r
         "</aside></div></div>"
     )
     return '<div id="chronicle-detail" data-static="1">' + body + "</div>"
+
+
+# The guides the hub lists under "After the Worldstone", in this order. The
+# rest of the list follows data.js order. Mirrors ENDGAME_GUIDES in app.js.
+ENDGAME_GUIDES = ("ubers", "magic-find", "rune-farming", "sunders", "crafting", "diablo-clone")
+
+
+def meters(value: str, maximum: int = 5) -> str:
+    """The five-pip meter app.js draws beside power and gear need."""
+    filled = int(value or 0)
+    pips = "".join('<i class="on"></i>' if i <= filled else "<i></i>" for i in range(1, maximum + 1))
+    return '<span class="meter">%s</span>' % pips
+
+
+def card_art(cls: str) -> str:
+    """The 16:9 crop a hub card loads, or "" for a class without art."""
+    image = CLASS_IMAGES.get(cls, "")
+    return image.replace(".webp", "-card.webp") if image else ""
+
+
+def build_card(entry_id: str, fields: dict[str, str], rows: dict) -> str:
+    """One build card: the markup buildCard in app.js draws.
+
+    `data-class`, `data-early`, `data-solo` and `data-hay` are what the filter
+    bar reads once the page has no data.js to filter from.
+    """
+    cls = fields.get("class", "")
+    chips = "".join(
+        '<span class="chip" data-dmg="%s">%s damage</span>' % (html.escape(d), html.escape(d))
+        for d in rows.get("damage", [])
+    )
+    if fields.get("onlineBy"):
+        chips += '<span class="chip">%s</span>' % html.escape(online_label(int(fields["onlineBy"])))
+    if fields.get("solo"):
+        chips += '<span class="chip chip-solo">Solo %s/5</span>' % html.escape(fields["solo"])
+    hay = " ".join(
+        [
+            fields.get("name", ""),
+            cls,
+            fields.get("archetype", ""),
+            " ".join(rows.get("damage", [])),
+            fields.get("summary", ""),
+        ]
+    ).lower()
+    return (
+        '<article class="build-card reveal" style="--accent:%s" data-class="%s" data-early="%s"'
+        ' data-solo="%s" data-hay="%s">'
+        '<figure class="card-art"><img src="%s" alt="%s illustration" loading="lazy" width="728" height="410"></figure>'
+        '<div class="build-card-top"><span class="class-tag">%s</span><span class="chip">%s</span></div>'
+        '<h3><a href="/build/%s">%s</a></h3>'
+        '<div class="chip-row">%s</div>'
+        "<p>%s</p>"
+        '<div class="card-foot"><span class="meter-label">Power %s</span><span>Gear %s</span></div>'
+        "</article>"
+        % (
+            ACCENTS.get(cls, "#c9a45f"),
+            html.escape(cls, quote=True),
+            "1" if int(fields.get("onlineBy") or 99) <= 24 else "0",
+            "1" if int(fields.get("solo") or 0) >= 4 else "0",
+            html.escape(hay, quote=True),
+            card_art(cls),
+            html.escape(cls),
+            html.escape(cls),
+            html.escape(fields.get("archetype", "")),
+            html.escape(entry_id),
+            html.escape(fields.get("name", entry_id)),
+            chips,
+            html.escape(fields.get("summary", "")),
+            meters(fields.get("power", "")),
+            meters(fields.get("gearNeed", "")),
+        )
+    )
+
+
+def guide_item(entry_id: str, fields: dict[str, str]) -> str:
+    """One row of the guides hub: the markup renderGuidesIndex draws."""
+    return (
+        '<article class="guide-item"><span class="cat">%s</span>'
+        '<div><h3><a href="/guide/%s">%s</a></h3><p>%s</p></div>'
+        '<span class="time">%s min read</span></article>'
+    ) % (
+        html.escape(fields.get("category", "")),
+        html.escape(entry_id),
+        html.escape(fields.get("title", entry_id)),
+        html.escape(fields.get("summary", "")),
+        html.escape(fields.get("readTime", "")),
+    )
+
+
+def chronicle_card(entry_id: str, fields: dict[str, str], build_fields: dict, rows: dict) -> str:
+    """One chronicle card: the markup chronicleCard in app.js draws."""
+    build = build_fields.get(fields.get("build", ""), {})
+    cls = build.get("class") or fields.get("className", "")
+    played = (
+        "<span>Played as the %s</span>" % html.escape(build["name"]) if build.get("name") else ""
+    )
+    return (
+        '<article class="chronicle-card reveal">'
+        '<img class="chronicle-portrait" src="%s" alt="%s portrait" loading="lazy" width="880" height="1184">'
+        '<span class="who">%s \u00b7 %s</span>'
+        '<h3><a href="/chronicle/%s">%s</a></h3>'
+        '<p class="quote">\u201c%s\u201d</p>'
+        '<p class="sum">%s</p>'
+        '<div class="meta"><span>%s</span><span>%d entries</span>%s</div></article>'
+    ) % (
+        CLASS_IMAGES.get(cls, ""),
+        html.escape(cls),
+        html.escape(fields.get("character", "")),
+        html.escape(cls),
+        html.escape(entry_id),
+        html.escape(fields.get("title", entry_id)),
+        html.escape(fields.get("quote", "")),
+        html.escape(fields.get("tagline", "")),
+        html.escape(fields.get("era", "")),
+        len(rows.get("chapters", [])),
+        played,
+    )
+
+
+def chronicle_prompts(source: str) -> dict[str, list[str]]:
+    """The scene prompts, so the chronicles hub needs no data.js to draw one."""
+    marker = "const CHRONICLE_PROMPTS = {"
+    if marker not in source:
+        return {}
+    start = source.index(marker)
+    end = source.index("\n};", start)
+    body = source[start + len(marker) : end]
+    return {m.group(1): js_strings(m.group(2)) for m in re.finditer(r"\b(\w+): \[(.*?)\]", body, re.S)}
+
+
+def prerender_hub(
+    page: str,
+    text: str,
+    builds: list[str],
+    build_fields: dict[str, dict[str, str]],
+    build_data: dict[str, dict],
+    guides: list[str],
+    guide_fields: dict[str, dict[str, str]],
+    chronicles: list[str],
+    chronicle_fields: dict[str, dict[str, str]],
+    chronicle_data: dict[str, dict],
+    class_order: list[str],
+    prompts: dict[str, list[str]],
+) -> str:
+    """Fill a hub page with the cards app.js used to draw, and drop data.js.
+
+    The cards and the filter buttons land in the HTML, so the page needs no
+    data file. The filter bar still works: renderBuildsIndex filters the cards
+    that are already in the document instead of rebuilding them from data.
+    """
+    if page == "builds.html":
+        cards = "".join(
+            build_card(entry_id, build_fields.get(entry_id, {}), build_data.get(entry_id, {}))
+            for entry_id in builds
+        )
+        classes = [
+            cls for cls in class_order if any(build_fields.get(b, {}).get("class") == cls for b in builds)
+        ]
+        class_buttons = '<button class="filter-btn" type="button" data-class="All" aria-pressed="true">All classes</button>'
+        class_buttons += "".join(
+            '<button class="filter-btn" type="button" data-class="%s" aria-pressed="false">%s</button>'
+            % (html.escape(cls, quote=True), html.escape(cls))
+            for cls in classes
+        )
+        modes = (
+            ("all", "Every build", ""),
+            ("early", "Early game (by level 24)", "Builds that get their main skill by character level 24"),
+            ("solo", "Solo self-found 4+", ""),
+        )
+        mode_buttons = "".join(
+            '<button class="filter-btn" type="button" data-mode="%s" aria-pressed="%s"%s>%s</button>'
+            % (
+                mode,
+                "true" if mode == "all" else "false",
+                ' title="%s"' % html.escape(hint, quote=True) if hint else "",
+                html.escape(label),
+            )
+            for mode, label, hint in modes
+        )
+        text = re.sub(
+            r'(<div id="class-filters"[^>]*>)</div>',
+            lambda m: m.group(1) + class_buttons + "</div>",
+            text,
+        )
+        text = re.sub(
+            r'(<div class="filter-row" id="mode-filters"[^>]*>)</div>',
+            lambda m: m.group(1) + mode_buttons + "</div>",
+            text,
+        )
+        text = text.replace(
+            '<div class="grid grid-3" id="build-grid"></div>',
+            '<div class="grid grid-3" id="build-grid" data-static="1">%s</div>' % cards,
+        )
+        text = text.replace(
+            '<span class="result-count" id="build-count" aria-live="polite"></span>',
+            '<span class="result-count" id="build-count" aria-live="polite">%d builds</span>' % len(builds),
+        )
+    elif page == "guides.html":
+        endgame = "".join(
+            guide_item(entry_id, guide_fields.get(entry_id, {}))
+            for entry_id in ENDGAME_GUIDES
+            if entry_id in guide_fields
+        )
+        rest = "".join(
+            guide_item(entry_id, guide_fields.get(entry_id, {}))
+            for entry_id in guides
+            if entry_id not in ENDGAME_GUIDES
+        )
+        text = text.replace(
+            '<div class="guide-list" id="guide-list"></div>',
+            '<div class="guide-list" id="guide-list" data-static="1">%s</div>' % rest,
+        )
+        text = text.replace(
+            '<div class="guide-list" id="endgame-list"></div>',
+            '<div class="guide-list" id="endgame-list" data-static="1">%s</div>' % endgame,
+        )
+    elif page == "chronicles.html":
+        cards = "".join(
+            chronicle_card(
+                entry_id,
+                chronicle_fields.get(entry_id, {}),
+                build_fields,
+                chronicle_data.get(entry_id, {}),
+            )
+            for entry_id in chronicles
+        )
+        text = text.replace(
+            '<div class="chronicle-grid" id="chronicle-grid"></div>',
+            '<div class="chronicle-grid" id="chronicle-grid" data-static="1">%s</div>' % cards,
+        )
+        payload = json.dumps(prompts, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        text = text.replace(
+            "</main>",
+            '<script type="application/json" id="chronicle-prompts">%s</script>\n</main>' % payload,
+            1,
+        )
+    else:
+        return text
+    return without_data_script(text)
 
 
 def static_page(kind: str, meta: dict[str, str], fields: dict[str, str], rows: dict, related: list, run: dict | None = None) -> str:
@@ -1801,6 +2044,21 @@ def check(
             problems.append("%s has no canonical" % page)
         if 'property="og:image"' not in text:
             problems.append("%s has no og:image" % page)
+
+    # The hubs app.js used to draw are prerendered too, so the 400 KB data file
+    # stays off them; their filter bar works on the cards already in the page.
+    hub_cards = {
+        "builds.html": ('class="build-card reveal"', len(builds)),
+        "guides.html": ('class="guide-item"', len(guides)),
+        "chronicles.html": ('class="chronicle-card', len(chronicles)),
+    }
+    for page, (needle, expected) in hub_cards.items():
+        text = read(out / page)
+        if "assets/js/data." in text:
+            problems.append("%s is prerendered and should not load data.js" % page)
+        found = text.count(needle)
+        if found < expected:
+            problems.append("%s lists %d of the %d entries" % (page, found, expected))
 
     # one page per build and per guide, each with its own composed share card
     expected_cards = {
@@ -2591,11 +2849,28 @@ def main() -> int:
         ],
     }
 
+    class_order = class_names(source_data)
+    prompts = chronicle_prompts(source_data)
     for page in PAGE_FILES:
         text = read(ROOT / page)
         if page in UNINDEXED_PAGES:
             text = text.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
-        (out / page).write_text(rewrite_page(text, page, origin, catalog), encoding="utf-8")
+        text = rewrite_page(text, page, origin, catalog)
+        text = prerender_hub(
+            page,
+            text,
+            builds,
+            build_fields,
+            build_data,
+            guides,
+            guide_fields,
+            chronicles,
+            chronicle_fields,
+            chronicle_data,
+            class_order,
+            prompts,
+        )
+        (out / page).write_text(text, encoding="utf-8")
 
     # One real page per build, guide and chronicle, with its own head and page.
     titles: dict[str, str] = {}

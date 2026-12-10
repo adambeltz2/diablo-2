@@ -137,10 +137,18 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   guide and chronicle titles drop their brand suffix the same way. There is no
   `— Meta Moo` on a detail page. The build fails on a title over the limit, so a
   new entry with a long name drops its tail instead of being cut off.
-- A prerendered detail page carries its whole article, so it does **not** load
-  `assets/js/data.js`; only the pages `app.js` renders from data (`/builds`,
-  `/guides`, `/metrics`, the planner and so on) do. The build fails if a detail
-  page loads it, because that is 400 KB a phone does not need.
+- A prerendered page carries its whole article, so it does **not** load
+  `assets/js/data.js`. That covers `/build/<id>`, `/guide/<id>`,
+  `/chronicle/<id>` and the three hubs that list them (`/builds`, `/guides`,
+  `/chronicles`). Only the pages `app.js` still draws from data (`/`, `/start`,
+  `/metrics`, `/runes`, `/skill-tree`, the planner and `/plan`) load it. The
+  build fails if a prerendered page loads it, because that is 400 KB a phone
+  does not need.
+- A prerendered hub keeps its filters. The cards carry `data-class`,
+  `data-early`, `data-solo` and `data-hay`, and the filter bar is written into
+  the page; `renderBuildsIndex` then shows and hides those cards instead of
+  rebuilding them from `BUILDS`. The chronicles hub carries its scene prompts
+  as a JSON block (`#chronicle-prompts`) for the same reason.
 - The hub cards show a 16:9 crop at about 364 px wide, so `assets/img/classes/`
   holds a `<class>-card.webp` next to each 880x1184 portrait. The cards load the
   crop with `loading="lazy"`; the build page keeps the portrait. Redrawing a

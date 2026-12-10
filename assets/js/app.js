@@ -238,6 +238,85 @@
     const grid = $("#build-grid");
     if (!grid) return;
 
+    /* The build script drew the cards and the filter buttons, so this page has
+       no data.js. Filter the cards that are already in the document. */
+    if (grid.hasAttribute("data-static")) {
+      const cards = $$(".build-card", grid);
+      const filterWrap = $("#class-filters");
+      const modeWrap = $("#mode-filters");
+      const count = $("#build-count");
+      let activeClass = "All";
+      let activeMode = new URLSearchParams(location.search).get("mode") || "all";
+      if (["all", "early", "solo"].indexOf(activeMode) === -1) activeMode = "all";
+      let query = "";
+
+      function draw() {
+        let shown = 0;
+        cards.forEach((card) => {
+          const okClass = activeClass === "All" || card.dataset.class === activeClass;
+          const okMode =
+            activeMode === "all" ||
+            (activeMode === "early" && card.dataset.early === "1") ||
+            (activeMode === "solo" && card.dataset.solo === "1");
+          const okQuery = !query || card.dataset.hay.indexOf(query) !== -1;
+          const show = okClass && okMode && okQuery;
+          card.style.display = show ? "" : "none";
+          if (show) shown += 1;
+        });
+        let empty = $(".empty", grid);
+        if (!shown && !empty) {
+          empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No builds match that filter.";
+          grid.appendChild(empty);
+        } else if (shown && empty) {
+          empty.remove();
+        }
+        if (count) count.textContent = shown + (shown === 1 ? " build" : " builds");
+      }
+
+      if (filterWrap) {
+        filterWrap.addEventListener("click", (event) => {
+          const button = event.target.closest(".filter-btn");
+          if (!button) return;
+          activeClass = button.dataset.class;
+          $$(".filter-btn", filterWrap).forEach((other) =>
+            other.setAttribute("aria-pressed", String(other === button))
+          );
+          draw();
+        });
+      }
+
+      if (modeWrap) {
+        const start = $('[data-mode="' + activeMode + '"]', modeWrap);
+        if (start) {
+          $$(".filter-btn", modeWrap).forEach((other) =>
+            other.setAttribute("aria-pressed", String(other === start))
+          );
+        }
+        modeWrap.addEventListener("click", (event) => {
+          const button = event.target.closest(".filter-btn");
+          if (!button) return;
+          activeMode = button.dataset.mode;
+          $$(".filter-btn", modeWrap).forEach((other) =>
+            other.setAttribute("aria-pressed", String(other === button))
+          );
+          draw();
+        });
+      }
+
+      const search = $("#build-search");
+      if (search) {
+        search.addEventListener("input", () => {
+          query = search.value.trim().toLowerCase();
+          draw();
+        });
+      }
+
+      draw();
+      return;
+    }
+
     let activeClass = "All";
     let activeMode = new URLSearchParams(location.search).get("mode") || "all";
     if (["all", "early", "solo"].indexOf(activeMode) === -1) activeMode = "all";
@@ -441,6 +520,8 @@
   function renderGuidesIndex() {
     const list = $("#guide-list");
     if (!list) return;
+    /* The build script wrote both lists; there is no data.js on this page. */
+    if (list.hasAttribute("data-static")) return;
 
     const item = (g) =>
       '<article class="guide-item">' +
@@ -505,7 +586,22 @@
   function renderChroniclesIndex() {
     const grid = $("#chronicle-grid");
     if (!grid) return;
+    /* The build script wrote the cards; there is no data.js on this page. */
+    if (grid.hasAttribute("data-static")) return;
     grid.innerHTML = CHRONICLES.map(chronicleCard).join("");
+  }
+
+  /* The prompts ride along as JSON, so the hub can draw a scene without
+     loading the data file. The old ?b= shells still have CHRONICLE_PROMPTS. */
+  function chroniclePrompts() {
+    if (typeof CHRONICLE_PROMPTS !== "undefined") return CHRONICLE_PROMPTS;
+    const block = document.getElementById("chronicle-prompts");
+    if (!block) return {};
+    try {
+      return JSON.parse(block.textContent);
+    } catch (e) {
+      return {};
+    }
   }
 
   function renderChronicleDetail() {
@@ -582,7 +678,7 @@
     const levels = { early: 14, mid: 48, late: 88 };
 
     function draw() {
-      const list = CHRONICLE_PROMPTS[stage.value] || [];
+      const list = chroniclePrompts()[stage.value] || [];
       if (!list.length) return;
       const pick = list[Math.floor(Math.random() * list.length)];
       out.innerHTML =
