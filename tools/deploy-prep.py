@@ -694,13 +694,66 @@ def rewrite_js(text: str) -> str:
     return text
 
 
+FOCUS_TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*?)(/?)>")
+
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
+
+
+def tables_without_tab_stop(text: str) -> list[str]:
+    """Tables a keyboard cannot reach: no tab stop of their own, no wrapper that has one.
+
+    On a narrow screen the stylesheet turns every article table into its own
+    scroll box, so an unwrapped table needs a tab stop as much as a wrapped one.
+    """
+    problems: list[str] = []
+    stack: list[bool] = []
+    for match in FOCUS_TAG_RE.finditer(text):
+        closing, name, attrs = match.group(1), match.group(2).lower(), match.group(3)
+        if closing:
+            if stack:
+                stack.pop()
+            continue
+        focusable = "tabindex=" in attrs
+        if name == "table" and not any(stack) and not focusable:
+            problems.append(match.group(0)[:80])
+        if name in VOID_TAGS or match.group(4) == "/":
+            continue
+        stack.append(focusable)
+    return problems
+
+
 def focusable_tables(text: str) -> str:
     """Give every wide table a tab stop.
 
     A table wider than its column scrolls inside .table-wrap. Without a tab
     stop a keyboard user cannot reach it and the outer columns stay cut off.
+    A table with no wrapper at all becomes its own scroll box on a phone, so it
+    gets the tab stop directly.
     """
-    return text.replace('<div class="table-wrap">', '<div class="table-wrap" tabindex="0">')
+    text = text.replace('<div class="table-wrap">', '<div class="table-wrap" tabindex="0">')
+    parts: list[str] = []
+    last = 0
+    stack: list[bool] = []
+    for match in FOCUS_TAG_RE.finditer(text):
+        closing, name, attrs = match.group(1), match.group(2).lower(), match.group(3)
+        if closing:
+            if stack:
+                stack.pop()
+            continue
+        focusable = "tabindex=" in attrs
+        if name == "table" and not any(stack) and not focusable:
+            parts.append(text[last:match.start()])
+            parts.append("<table" + attrs.rstrip() + ' tabindex="0"' + match.group(4) + ">")
+            last = match.end()
+            focusable = True
+        if name in VOID_TAGS or match.group(4) == "/":
+            continue
+        stack.append(focusable)
+    parts.append(text[last:])
+    return "".join(parts)
 
 
 def without_data_script(text: str) -> str:
@@ -2626,6 +2679,11 @@ def check(
             problems.append("%s is prerendered and should not load data.js" % rel)
         if '<div class="table-wrap">' in text:
             problems.append("%s has a wide table the keyboard cannot reach" % rel)
+        unreachable = tables_without_tab_stop(text)
+        if unreachable:
+            problems.append(
+                "%s has %d table(s) the keyboard cannot reach" % (rel, len(unreachable))
+            )
         if card_owners.get(card):
             problems.append("%s and %s share the share card %s" % (card_owners[card], rel, card))
         card_owners[card] = rel
@@ -2676,6 +2734,12 @@ def check(
     for file in all_pages:
         rel = file.relative_to(out).as_posix()
         text = read(file)
+        unreachable = tables_without_tab_stop(text)
+        if unreachable:
+            problems.append(
+                "%s has %d table(s) the keyboard cannot reach (no tab stop)"
+                % (rel, len(unreachable))
+            )
         if rel == "404.html" or rel in UNINDEXED_PAGES:
             if JSON_LD_RE.search(text):
                 problems.append("%s is noindex and should not carry structured data" % rel)
@@ -3465,7 +3529,11 @@ def main() -> int:
                 related(entry_id),
                 run,
             )
-            (folder / (entry_id + ".html")).write_text(page, encoding="utf-8")
+            # A guide's tables come straight from data.js, so they get the tab
+            # stop here rather than in the body copy.
+            (folder / (entry_id + ".html")).write_text(
+                focusable_tables(page), encoding="utf-8"
+            )
             titles[meta["path"]] = meta["title"]
 
     not_found = read(ROOT / "404.html")
@@ -3476,7 +3544,7 @@ def main() -> int:
     )
     # Workers serves this file for any unmatched path, so its links have to be
     # root-relative: a relative assets/ URL would resolve under /deep/path/.
-    not_found = ATTR_RE.sub(rewrite_attr, not_found)
+    not_found = focusable_tables(ATTR_RE.sub(rewrite_attr, not_found))
     (out / "404.html").write_text(not_found, encoding="utf-8")
 
     site_updated = max(

@@ -160,9 +160,7 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   holds a `<class>-card.webp` next to each 880x1184 portrait. The cards load the
   crop with `loading="lazy"`; the build page keeps the portrait. Redrawing a
   class illustration means redrawing both.
-- Every wide table scrolls inside `.table-wrap`, which needs `tabindex="0"` or a
-  keyboard user cannot reach it. The build adds the attribute and fails if a
-  prerendered page still has a `.table-wrap` without it.
+- Every wide table scrolls inside `.table-wrap`, which needs `tabindex="0"` or a keyboard user cannot reach it. A table with no wrapper becomes its own scroll box on a phone, so the build gives it the tab stop directly. `focusable_tables` runs on static pages, build pages, guide pages, chronicle pages and `404.html`; the build fails when any table has neither its own tab stop nor a wrapper that has one. Guide bodies need no `tabindex` of their own — the build adds it.
 
 ## Content lives in `assets/js/data.js`
 

@@ -252,6 +252,10 @@ commit in the dashboard. CI (`build`) passing does not mean the site changed.
   so `style-src` needs `'unsafe-inline'`; `script-src` is `'self'`. The JSON-LD blocks
   are `application/ld+json`, not scripts, so the policy does not touch them. The rest
   of the policy is in `_headers` and served on every response.
+- **Cloudflare Web Analytics is allowed but not switched on in code.** `script-src`
+  lists `https://static.cloudflareinsights.com` and `connect-src` lists
+  `https://cloudflareinsights.com`, because the beacon is blocked without them.
+  Analytics itself is a dashboard setting, so the site carries no analytics tag.
 - **The cache split is three rules doing one job.** `_headers` sets
   `Cache-Control: public, max-age=0, must-revalidate` on `/*`, then detaches it before
   `/assets/*` (a year, immutable, hashed names) and `/assets/img/og/*` (revalidate,

@@ -1903,7 +1903,7 @@ const GUIDES = [
       </ul>
 
       <h2>Nightmare → Hell: leave at 65–72</h2>
-      <p>Hell carries a −100% resistance penalty, and Nightmare already carries −40% underneath it. Those penalties are hidden: the panel shows the capped number, so a character at the 75% cap in Nightmare is holding 115 raw resistance and walks into Hell at <strong>+15%</strong>. Check your resistances the moment you arrive, because +15% is thin, and every cursed or extra-strong pack eats into it. Do not enter Hell with negative fire, cold and lightning and expect potions to solve it.</p>
+      <p>Hell's penalty is −100% in total, not added to Nightmare's −40%. Nightmare's 40 is replaced by Hell's 100, not stacked on it. The penalty is hidden either way: the panel shows the capped number, so a character at the 75% cap in Nightmare is holding 115 raw resistance and walks into Hell at <strong>+15%</strong>. Check your resistances the moment you arrive, because +15% is thin, and every cursed or extra-strong pack eats into it. Do not enter Hell with negative fire, cold and lightning and expect potions to solve it.</p>
       <ul>
         <li>Casters can go at 65 if their damage skill is maxed. Melee, and anything that has to stand still, wants 70–72.</li>
         <li>Sunder charms only drop from Terror Zone monsters and only once you are level 75 — Hell is where they begin.</li>
@@ -3157,7 +3157,7 @@ const GUIDES = [
           <tr><td class="strong">Immunity</td><td>any resistance over 100%</td><td>3.4</td></tr>
         </tbody>
       </table></div>
-      <p>The three penalties stack in the order the game applies them, so they are not added to each other: normal difficulty has no penalty, Nightmare takes 40, Hell takes 100. A character showing the 75% cap in Nightmare therefore carries 115 raw resistance and enters Hell at +15%. That is why the <a href="guide.html?g=hardcore">hardcore guide</a> treats the first Hell session as a gear check.</p>
+      <p>Each difficulty states its own penalty and does not add to the one before it: normal has none, Nightmare takes 40, and Hell's penalty is −100% in total, not Nightmare's 40 plus another 100. A character showing the 75% cap in Nightmare therefore carries 115 raw resistance and enters Hell at +15%. That is why the <a href="guide.html?g=hardcore">hardcore guide</a> treats the first Hell session as a gear check.</p>
 
       <h2>Terror Zones</h2>
       <div class="table-wrap" tabindex="0"><table class="data">
@@ -3330,7 +3330,7 @@ const GUIDES = [
       <h2>Build for the walk home</h2>
       <p>The builds on this site are written for softcore damage first. On hardcore, three things move ahead of damage in the order you spend gear on them.</p>
       <ul>
-        <li><strong>Resistances.</strong> Hell is a −100% penalty on top of Nightmare's −40%, so a character at the 75% cap in Nightmare enters Hell at +15%. That is the whole margin. Ancient's Pledge in a three-socket shield is still the cheapest fix in the game, and Smoke is the second.</li>
+        <li><strong>Resistances.</strong> Hell's penalty is −100% in total, not added to Nightmare's −40%, so a character at the 75% cap in Nightmare enters Hell at +15%. That is the whole margin. Ancient's Pledge in a three-socket shield is still the cheapest fix in the game, and Smoke is the second.</li>
         <li><strong>A way out.</strong> Teleport, a movement skill, or a town portal cast at the door of every room. A character that cannot leave a bad pull is a character that dies to one.</li>
         <li><strong>Life, hit recovery and cannot be frozen.</strong> Rhyme and a decent life total turn one bad frame into a walk away.</li>
       </ul>
@@ -3606,6 +3606,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-10",
+    title: "Choosing a class, said out loud",
+    body: "The class page now says how to pick a class before it lists the eight paths. Every table in a guide can also be reached and scrolled with the keyboard, and the not-found page no longer loads the whole data file.",
+    link: "/start",
+    label: "Start a class"
+  },
   {
     date: "2026-12-10",
     title: "The Ladder rule, two ways",

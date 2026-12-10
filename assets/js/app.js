@@ -1911,6 +1911,8 @@
     if (eyebrow) eyebrow.textContent = data.eyebrow;
     if (title) title.textContent = data.title;
     if (hook) hook.innerHTML = data.hook.map((p) => "<p>" + esc(p) + "</p>").join("");
+    const picker = $("#start-choose");
+    if (picker) picker.hidden = true;
 
     const startArt = $("#start-art");
     if (startArt) {

@@ -1833,12 +1833,20 @@ table.data td.runes {
 }
 
 /* A wide guide table scrolls inside its own box on a phone instead of
-   pushing the whole page sideways. */
+   pushing the whole page sideways. Inside .table-wrap the wrapper is already
+   the scroll box and it has the tab stop, so the table must not scroll too:
+   a nested box swallows the arrow keys and leaves the columns cut off. */
 @media (max-width: 720px) {
   .article table {
     display: block;
     overflow-x: auto;
     white-space: nowrap;
+  }
+
+  .article .table-wrap table {
+    display: table;
+    overflow-x: visible;
+    white-space: normal;
   }
 }
 
