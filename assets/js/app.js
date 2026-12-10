@@ -221,18 +221,20 @@
     const modeWrap = $("#mode-filters");
     const modes = [
       { id: "all", label: "Every build" },
-      { id: "early", label: "Early game (online by 24)" },
+      { id: "early", label: "Early game (by level 24)", hint: "Builds that get their main skill by character level 24" },
       { id: "solo", label: "Solo self-found 4+" }
     ];
     if (modeWrap) {
       modeWrap.innerHTML =
         '<span class="filter-label">Stage</span>' +
         modes
-          .map(
-            (m) =>
+          .map((m) => {
+            const hint = m.hint ? ' title="' + esc(m.hint) + '"' : "";
+            return (
               '<button class="filter-btn" type="button" data-mode="' + m.id + '" aria-pressed="' +
-              (m.id === activeMode) + '">' + esc(m.label) + "</button>"
-          )
+              (m.id === activeMode) + '"' + hint + ">" + esc(m.label) + "</button>"
+            );
+          })
           .join("");
     }
 
@@ -312,6 +314,13 @@
       )
       .join("");
 
+    const levelRows = (b.levels || [])
+      .map(
+        (r) =>
+          "<tr><td>" + esc(r.band) + "</td><td>" + esc(r.skills) + "</td><td>" + esc(r.stats) + "</td><td>" + esc(r.gear) + "</td></tr>"
+      )
+      .join("");
+
     const tierBlock = (label, note, items) =>
       '<div class="gear-tier"><h3>' + label + '</h3><p class="tier-note">' + note + "</p><ul>" +
       items.map((i) => "<li>" + esc(i) + "</li>").join("") +
@@ -336,6 +345,12 @@
       '<div class="detail-block"><h2>Overview</h2><p>' + esc(b.overview) + "</p></div>" +
       '<div class="detail-block"><h2>Skill plan</h2><table class="skill-table"><thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead><tbody>' +
       skillRows + "</tbody></table></div>" +
+      (levelRows
+        ? '<div class="detail-block"><h2>Level by level</h2>' +
+          '<p class="tier-lede">Every level gives one skill point and five stat points, plus the quest skill points. The skill column spends them in the order the plan above sets out. The gear column is the tier you should be wearing in that band.</p>' +
+          '<div class="table-wrap"><table class="skill-table level-table"><thead><tr><th>Levels</th><th>Skill points</th><th>Stat points</th><th>Gear</th></tr></thead><tbody>' +
+          levelRows + "</tbody></table></div></div>"
+        : "") +
       '<div class="detail-block"><h2>Gear by tier</h2>' +
       '<p class="tier-lede">Minimal is what the build needs to function. Medium is comfortable Hell farming. High is the finished character — the version you are working toward. <a href="guide.html?g=rune-farming">Where to farm the runes in each tier →</a></p>' +
       '<div class="gear-tiers">' +
@@ -728,6 +743,126 @@
       return s.pre.every((p) => rank(p) > 0);
     }
 
+    /* Synergies for this class, from assets/js/synergies.js (the game's tables). */
+    function synergyTable() {
+      return (typeof SKILL_SYNERGIES !== "undefined" && SKILL_SYNERGIES[cls]) || {};
+    }
+
+    function boosters(name) {
+      return synergyTable()[name] || [];
+    }
+
+    function boosts(name) {
+      const out = [];
+      const table = synergyTable();
+      Object.keys(table).forEach((target) => {
+        table[target].forEach((link) => {
+          if (link.from === name) out.push({ target: target, per: link.per, kind: link.kind });
+        });
+      });
+      return out;
+    }
+
+    function buildsUsing(name) {
+      return BUILDS.filter((b) => (b.skills || []).some((s) => s.name === name));
+    }
+
+    function perLabel(per, kind) {
+      return "+" + per + "% " + (kind === "length" ? "duration" : "damage") + " per point";
+    }
+
+    function detailHtml() {
+      const name = hovered || selected;
+      const s = name ? data.map[name] : null;
+      if (!s) {
+        return '<p class="inspector-empty">Pick a skill to see what points in it do, which skills boost it and which builds spend on it.</p>';
+      }
+      const r = rank(s.name);
+      const from = boosters(s.name);
+      const to = boosts(s.name);
+      const builds = buildsUsing(s.name);
+
+      const totals = {};
+      from.forEach((link) => {
+        totals[link.kind] = (totals[link.kind] || 0) + link.per * rank(link.from);
+      });
+      const totalLine = Object.keys(totals).length
+        ? Object.keys(totals)
+            .map((kind) => "+" + totals[kind] + "% " + (kind === "length" ? "duration" : "damage"))
+            .join(" and ")
+        : "none yet";
+
+      const gaps = typeof SKILL_SYNERGY_GAPS !== "undefined" ? SKILL_SYNERGY_GAPS : [];
+      const gap = gaps.indexOf(cls + "|" + s.name) !== -1;
+      const fromRows = from.length
+        ? '<ul class="syn-list">' +
+          from
+            .map((link) => {
+              const have = rank(link.from);
+              return (
+                '<li><span class="syn-skill">' + esc(link.from) + "</span>" +
+                '<span class="syn-per">' + perLabel(link.per, link.kind) + "</span>" +
+                '<span class="syn-now"' + (have ? "" : ' data-zero="1"') + ">" + have + " pts · +" + link.per * have + "%</span></li>"
+              );
+            })
+            .join("") +
+          "</ul>"
+        : gap
+          ? '<p class="syn-none">This skill has a synergy line the site does not read yet, so treat the total below as incomplete.</p>'
+          : '<p class="syn-none">The skill table lists no synergy links for this skill.</p>';
+
+      const toRows = to.length
+        ? '<ul class="syn-list">' +
+          to
+            .map(
+              (link) =>
+                '<li><span class="syn-skill">' + esc(link.target) + "</span>" +
+                '<span class="syn-per">' + perLabel(link.per, link.kind) + "</span>" +
+                '<span class="syn-now"' + (r ? "" : ' data-zero="1"') + ">your " + r + " pts · +" + link.per * r + "%</span></li>"
+            )
+            .join("") +
+          "</ul>"
+        : '<p class="syn-none">No other skill reads this one.</p>';
+
+      const missing = s.pre.filter((p) => rank(p) === 0);
+      const finish = SKILL_MAX - r;
+      const buildRows = builds.length
+        ? '<ul class="syn-list">' +
+          builds
+            .slice(0, 6)
+            .map(
+              (b) =>
+                '<li><a class="syn-skill" href="build.html?b=' + encodeURIComponent(b.id) + '">' + esc(b.name) + "</a>" +
+                '<span class="syn-now">' + esc(b.class) + "</span></li>"
+            )
+            .join("") +
+          "</ul>"
+        : '<p class="syn-none">No Meta Moo build spends on this skill.</p>';
+
+      const finishRow =
+        '<li><span class="syn-skill">This skill</span>' +
+        '<span class="syn-per">' + r + ' of ' + SKILL_MAX + '</span>' +
+        '<span class="syn-now">' + (finish ? finish + ' to go' : 'maxed') + '</span></li>' +
+        (missing.length
+          ? '<li><span class="syn-skill">Prerequisites</span><span class="syn-per">' +
+            esc(missing.join(', ')) +
+            '</span><span class="syn-now" data-zero="1">1 each</span></li>'
+          : '');
+
+      return (
+        '<div class="skill-detail-grid">' +
+        '<div class="skill-detail-col"><h4>Boosted by</h4>' + fromRows +
+        '<p class="syn-total">Your hard points give <strong>' + totalLine +
+        '</strong>. Only hard points count, so +skills from gear do not add to this.</p></div>' +
+        '<div class="skill-detail-col"><h4>Points here boost</h4>' + toRows +
+        (to.length ? '<p class="syn-total">Each point here lifts them all at once.</p>' : '') +
+        '</div>' +
+        '<div class="skill-detail-col"><h4>To finish it</h4><ul class="syn-list">' + finishRow +
+        '</ul><h4>In the builds</h4>' + buildRows + '</div>' +
+        '</div>'
+      );
+    }
+
     function stored(name) {
       try {
         return JSON.parse(localStorage.getItem("hcodex.skills." + name) || "{}") || {};
@@ -831,6 +966,8 @@
     function paintInfo() {
       const info = $("#skill-inspector");
       if (info) info.innerHTML = inspectorHtml();
+      const detail = $("#skill-detail");
+      if (detail) detail.innerHTML = detailHtml();
     }
 
     function nodeHtml(s) {
@@ -897,6 +1034,7 @@
         '<div class="share-out" id="share-out" hidden><input id="share-url" type="text" readonly aria-label="Link to this plan"><button class="filter-btn" type="button" id="share-select">Select</button></div>' +
         "</div>" +
         '<div class="skill-inspector" id="skill-inspector">' + inspectorHtml() + "</div>" +
+        '<div class="skill-detail" id="skill-detail">' + detailHtml() + "</div>" +
         '<div class="tree-grid">' + [0, 1, 2].map(treeHtml).join("") + "</div>" +
         '<div class="skill-legend">' +
         '<span><i class="k-on"></i>Invested</span>' +
@@ -1025,6 +1163,8 @@
         if (!s) return;
         selected = s.name;
         focusSkill = s.name;
+        /* A refused point still changes what the panel shows. */
+        paintInfo();
         if (mode === "remove") removePoint(s);
         else addPoint(s);
         return;
@@ -1460,30 +1600,90 @@
 
   /* ---------------- class starter path ---------------- */
 
+  /* The card on a class path that a build id points at. The play styles and the
+     class paths read the same CLASS_STARTERS data; this only finds the card. */
+  function starterCard(buildId) {
+    let found = null;
+    CLASS_ORDER.forEach((cls) => {
+      const path = CLASS_STARTERS[cls];
+      if (!path || found) return;
+      path.archetypes.forEach((a) => {
+        if (a.buildId === buildId) found = { cls, path, card: a };
+      });
+    });
+    return found;
+  }
+
   function renderClassPicker(body) {
     const eyebrow = $("#start-eyebrow");
     const title = $("#start-title");
     const hook = $("#start-hook");
     const art = $("#start-art");
+    const styles = typeof PLAYSTYLES !== "undefined" ? PLAYSTYLES : [];
+    const qs = new URLSearchParams(location.search);
+    const style = styles.find((s) => s.id === qs.get("s")) || null;
     document.title = "Start a class — Meta Moo";
-    if (eyebrow) eyebrow.textContent = "Start here · Class paths";
-    if (title) title.textContent = "So you want to be a…";
-    if (hook) {
-      hook.innerHTML =
-        "<p>Eight classes, eight solo paths. Each one has three builds, the levels to take and the ones to leave, " +
-        "and the gear you can actually find before Act 5 — no trades, no ladder-only gear, Resurrected only.</p>";
-    }
     if (art) {
       art.hidden = true;
       art.innerHTML = "";
     }
-    body.innerHTML =
-      '<section class="section"><div class="wrap">' +
-      '<div class="section-head"><div><span class="kicker">Pick a class</span><h2>Where do you want to start?</h2>' +
-      "<p>If this is a first character, the Necromancer, Hammerdin, Javazon and Lightning Trapper are the four " +
-      "that reach Hell on shopped gear.</p></div></div>" +
-      '<div class="grid grid-3">' +
-      CLASS_ORDER.filter((c) => CLASS_STARTERS[c])
+
+    /* One card per build that fits the chosen style, with the way back to its
+       class path. Everything on it comes from CLASS_STARTERS. */
+    function styleResult(buildId, repeated) {
+      const found = starterCard(buildId);
+      if (!found) return "";
+      const a = found.card;
+      return (
+        '<article class="start-card panel">' +
+        '<span class="start-tag">' +
+        esc(found.cls) +
+        "</span><h3>" +
+        esc(a.name) +
+        (repeated ? " (" + esc(found.cls) + ")" : "") +
+        '</h3><p class="start-tagline">' +
+        esc(a.tagline) +
+        '</p><p class="muted">' +
+        esc(a.body) +
+        '</p><p class="start-link"><a class="head-action" href="start.html?c=' +
+        esc(found.cls) +
+        '">' +
+        esc(found.cls) +
+        " path →</a> " +
+        '<a class="head-action" href="build.html?b=' +
+        esc(a.buildId) +
+        '">Build page →</a></p></article>'
+      );
+    }
+
+    function styleTile(s) {
+      const cards = s.builds.map(starterCard).filter(Boolean);
+      const names = cards.map((found) => {
+        const short = found.card.name.replace(/^The /, "");
+        const same = cards.some((other) => other !== found && other.card.name === found.card.name);
+        return same ? short + " (" + found.cls + ")" : short;
+      });
+      return (
+        '<article class="start-card panel">' +
+        '<span class="start-tag">' +
+        s.builds.length +
+        (s.builds.length === 1 ? " build" : " builds") +
+        '</span><h3><a href="start.html?s=' +
+        esc(s.id) +
+        '">' +
+        esc(s.name) +
+        '</a></h3><p class="start-tagline">' +
+        esc(s.question) +
+        '</p><p class="muted">' +
+        esc(names.join(" · ")) +
+        '</p><p class="start-link"><a class="head-action" href="start.html?s=' +
+        esc(s.id) +
+        '">Show these paths →</a></p></article>'
+      );
+    }
+
+    function classTiles() {
+      return CLASS_ORDER.filter((c) => CLASS_STARTERS[c])
         .map((c) => {
           const d = CLASS_STARTERS[c];
           return (
@@ -1498,8 +1698,67 @@
             "</article>"
           );
         })
-        .join("") +
-      "</div></div></section>";
+        .join("");
+    }
+
+    if (style) {
+      if (eyebrow) eyebrow.textContent = "Start here · Play style";
+      if (title) title.textContent = style.name;
+      if (hook) {
+        hook.innerHTML =
+          "<p>" + esc(style.detail) + "</p>" +
+          "<p>Every path below is the same solo self-found path: three builds, the levels to take and the ones to leave, " +
+          "and the gear you can find before Act 5.</p>";
+      }
+      body.innerHTML =
+        '<section class="section"><div class="wrap">' +
+        '<div class="section-head"><div><span class="kicker">Pick a path</span><h2>The builds that fit</h2>' +
+        "<p>Each card opens the class path it belongs to. The build page is the finished version of that card.</p></div></div>" +
+        '<div class="grid grid-3">' +
+        style.builds
+          .map((buildId) => {
+            const found = starterCard(buildId);
+            const same = found
+              ? style.builds.filter((other) => {
+                  const card = starterCard(other);
+                  return card && card.card.name === found.card.name;
+                }).length
+              : 0;
+            return styleResult(buildId, same > 1);
+          })
+          .join("") +
+        "</div>" +
+        '<p class="start-link" style="margin-top:26px">' +
+        styles
+          .filter((s) => s.id !== style.id)
+          .map((s) => '<a class="chip" href="start.html?s=' + esc(s.id) + '">' + esc(s.name) + "</a>")
+          .join(" ") +
+        ' <a class="chip" href="start.html">All play styles</a></p>' +
+        "</div></section>";
+      return;
+    }
+
+    if (eyebrow) eyebrow.textContent = "Start here · Play style";
+    if (title) title.textContent = "How do you want to fight?";
+    if (hook) {
+      hook.innerHTML =
+        "<p>Pick the way you want to play and the page shows the builds that do it. Every one is the same solo " +
+        "self-found path: three builds, the levels to take and the ones to leave, and the gear you can actually " +
+        "find before Act 5 — no trades, no ladder-only gear, Resurrected only.</p>";
+    }
+    body.innerHTML =
+      '<section class="section"><div class="wrap">' +
+      '<div class="section-head"><div><span class="kicker">Pick a style</span><h2>Five ways to play</h2>' +
+      "<p>Ranged, melee, an army, or a spell from a safe distance. Start from what you want to be doing, not from " +
+      "a class name.</p></div></div>" +
+      '<div class="grid grid-3">' + styles.map(styleTile).join("") + "</div>" +
+      "</div></section>" +
+      '<section class="section"><div class="wrap">' +
+      '<div class="section-head"><div><span class="kicker">Or pick a class</span><h2>Where do you want to start?</h2>' +
+      "<p>If this is a first character, the Necromancer, Hammerdin, Javazon and Lightning Trapper are the four " +
+      "that reach Hell on shopped gear.</p></div></div>" +
+      '<div class="grid grid-3">' + classTiles() + "</div>" +
+      "</div></section>";
   }
 
   function renderStart() {
@@ -1631,8 +1890,27 @@
       });
     });
 
-    const fromHash = location.hash.replace("#", "");
-    selectTab(fromHash && $("#panel-" + fromHash) ? fromHash : "breakpoints");
+    /* A link like metrics.html#runewords opens that tab. The panels carry no
+       id of their own, so a same-page link only changes the hash: read it here
+       and bring the tabs back into view. */
+    function tabFromHash() {
+      const name = location.hash.replace("#", "");
+      return name && $("#panel-" + name) ? name : null;
+    }
+
+    const tabBar = $(".tabs");
+    window.addEventListener("hashchange", () => {
+      const name = tabFromHash();
+      if (!name) return;
+      selectTab(name);
+      if (tabBar) {
+        /* Leave room for the sticky header, which would cover the tabs. */
+        const top = tabBar.getBoundingClientRect().top + window.scrollY - 88;
+        window.scrollTo({ top: Math.max(0, top) });
+      }
+    });
+
+    selectTab(tabFromHash() || "breakpoints");
 
     /* breakpoint calculator */
     const calcClass = $("#calc-class");
@@ -1701,11 +1979,39 @@
         );
       }
 
+      /* The runes in order, each with its picture, so the order is visible and
+         not only written down. */
+      function rwRunes(runes) {
+        return String(runes || "")
+          .split("·")
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .map(
+            (name) =>
+              '<span class="rw-rune">' + runeIcon(name) + "<span>" + esc(name) + "</span></span>"
+          )
+          .join("");
+      }
+
+      /* The base, with the item type and the exact socket count spelled out. */
+      function rwBase(base) {
+        const parts = baseParts(base);
+        if (!parts) return esc(base);
+        return (
+          '<strong>exactly ' +
+          esc(parts.sockets) +
+          " sockets</strong> " +
+          (parts.types.length === 1 ? "in " : "in one of: ") +
+          esc(parts.types.join(", ")) +
+          (parts.note ? '<span class="rw-base-note">' + esc(parts.note) + "</span>" : "")
+        );
+      }
+
       function drawRunes() {
         const q = (rwSearch.value || "").toLowerCase().trim();
         const rows = RUNEWORDS.filter((r) => {
           const okTier = tier === "all" || r.tier === tier;
-          const hay = (r.name + " " + r.runes + " " + r.base + " " + r.effect).toLowerCase();
+          const hay = (r.name + " " + r.runes + " " + r.base + " " + (r.bestFor || "") + " " + r.effect).toLowerCase();
           return okTier && hay.includes(q);
         });
         rwBody.innerHTML = rows.length
@@ -1713,12 +2019,13 @@
               .map(
                 (r) =>
                   '<tr><td class="strong">' + esc(r.name) + "</td>" +
-                  '<td class="runes">' + esc(r.runes) + rwSource(r.src) + "</td>" +
-                  "<td>" + esc(r.base) + "</td>" +
+                  '<td class="runes">' + rwRunes(r.runes) + rwSource(r.src) + "</td>" +
+                  '<td class="rw-base">' + rwBase(r.base) + "</td>" +
+                  '<td class="rw-best">' + esc(r.bestFor || "") + "</td>" +
                   "<td>" + esc(r.effect) + "</td></tr>"
               )
               .join("")
-          : '<tr><td colspan="4" class="muted">No runewords match that search.</td></tr>';
+          : '<tr><td colspan="5" class="muted">No runewords match that search.</td></tr>';
         const count = $("#runeword-count");
         if (count) count.textContent = rows.length + " runewords";
       }
@@ -2327,6 +2634,68 @@
     }
   }
 
+  /* Original marks for the 33 runes: a hex frame and three strokes picked by a
+     hash of the rune's name, so each rune keeps one face of its own. These are
+     drawn here, not taken from the game. */
+  const RUNE_STROKES = [
+    "M50 20V80", "M30 32L70 68", "M70 32L30 68", "M28 38H72", "M28 50H72", "M28 62H72",
+    "M50 20L36 50L50 80", "M50 20L64 50L50 80", "M36 28V72", "M64 28V72",
+    "M36 32L64 68", "M64 32L36 68", "M36 50L50 26L64 50L50 74Z", "M38 40H62V60H38Z",
+    "M50 22V48L38 78", "M50 22V48L62 78",
+  ];
+  const runeSigils = {};
+  const runeSigilKeys = {};
+
+  function runeSigil(name) {
+    if (runeSigils[name]) return runeSigils[name];
+    let seed = 7;
+    for (let index = 0; index < name.length; index++) {
+      seed = (seed * 31 + name.charCodeAt(index)) % 100003;
+    }
+    let strokes = [];
+    for (let attempt = 0; attempt < 60 && !strokes.length; attempt++) {
+      const picks = [];
+      let state = seed + attempt * 977;
+      while (picks.length < 3) {
+        state = (state * 73 + 19) % 100003;
+        const pick = state % RUNE_STROKES.length;
+        if (picks.indexOf(pick) === -1) picks.push(pick);
+      }
+      const key = picks.slice().sort((a, b) => a - b).join(",");
+      if (!runeSigilKeys[key]) {
+        runeSigilKeys[key] = name;
+        strokes = picks.map((pick) => RUNE_STROKES[pick]);
+      }
+    }
+    runeSigils[name] = strokes;
+    return strokes;
+  }
+
+  /* "<n>-socket <type>[ or <type>]" from a runeword row, with the note that
+     says what the type covers. The rune checker and the metrics table both
+     read a base through this. */
+  function baseParts(base) {
+    const match = String(base || "").match(/^(\d+)-socket (.+)$/);
+    if (!match) return null;
+    const types = match[2].split(" or ");
+    const note =
+      types.length === 1 && typeof BASE_TYPES !== "undefined" ? BASE_TYPES[types[0]] || "" : "";
+    return { sockets: match[1], types, note };
+  }
+
+  function runeIcon(name, extra) {
+    return (
+      '<svg class="rune-sigil' +
+      (extra ? " " + extra : "") +
+      '" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<polygon class="rune-sigil-frame" points="50,6 88,28 88,72 50,94 12,72 12,28"/>' +
+      runeSigil(name)
+        .map((d) => '<path d="' + d + '"/>')
+        .join("") +
+      "</svg>"
+    );
+  }
+
   function initRuneChecker() {
     const grid = $("#rune-grid");
     if (!grid) return;
@@ -2336,6 +2705,9 @@
     const results = $("#rune-results");
     const count = $("#rune-count");
     const reset = $("#rune-reset");
+    const modeRow = $("#rune-mode");
+    /* "add" or "remove": what a click on a rune in the grid does. */
+    let mode = "add";
     const TIERS = [
       ["levelling", "Levelling words"],
       ["mid", "Mid-game words"],
@@ -2381,19 +2753,142 @@
         .map((entry) => (entry.gap > 1 ? entry.gap + " " : "") + entry.name);
     }
 
-    function row(word, note) {
+    /* How many of each rune a recipe wants, and how many of them are missing. */
+    function runeNeed(word) {
+      const need = {};
+      recipeRunes(word).forEach((name) => {
+        need[name] = (need[name] || 0) + 1;
+      });
+      return need;
+    }
+
+    /* The runes a word wants, with a picture each: gold for one you hold, amber
+       for one you still need. */
+    function needStrip(word) {
+      const need = runeNeed(word);
+      return (
+        '<ul class="rune-needs">' +
+        Object.keys(need)
+          .map((name) => {
+            const held = stash[name] || 0;
+            const short = Math.max(0, need[name] - held);
+            return (
+              '<li class="rune-need' +
+              (short ? " is-missing" : "") +
+              '">' +
+              runeIcon(name) +
+              '<span class="rune-need-body"><span class="rune-need-name">' +
+              esc(name) +
+              (need[name] > 1 ? " ×" + need[name] : "") +
+              '</span><span class="rune-need-state">' +
+              (short ? "missing " + short : "you have " + need[name]) +
+              "</span></span></li>"
+            );
+          })
+          .join("") +
+        "</ul>"
+      );
+    }
+
+    /* The base, stated the way the game checks it: one of the allowed item
+       types, and exactly the number of sockets the recipe uses. */
+    function baseLine(word) {
+      const parts = baseParts(word.base);
+      if (!parts) return "";
+      return (
+        '<p class="rune-base"><span class="rune-label">Base</span> exactly ' +
+        esc(parts.sockets) +
+        (parts.types.length === 1 ? " sockets in " : " sockets in one of: ") +
+        esc(parts.types.join(", ")) +
+        (parts.note ? " — " + esc(parts.note) : "") +
+        ".</p>"
+      );
+    }
+
+    /* What the reader does with the runes they have. */
+    function stepLine(word) {
+      const runes = recipeRunes(word);
+      return (
+        '<p class="rune-steps"><span class="rune-label">Do this</span> put ' +
+        runes
+          .map((name, index) => (index === 0 ? "" : "then ") + "<strong>" + esc(name) + "</strong>")
+          .join(", ") +
+        " into the base, in that order.</p>"
+      );
+    }
+
+    /* The cube ladder, lowest step first: 3 of a rune (2 above Pul) plus a gem
+       make the next rune up. */
+    const upStep = {};
+    RUNE_UPGRADES.forEach((row) => {
+      upStep[row[1]] = { from: row[0], size: Number(row[2]), gem: row[3] };
+    });
+
+    /* The cube route from the runes in the stash to a missing rune, or null if
+       the stash cannot pay for it. Each step remembers how many runes it needs
+       from the step below. */
+    function cubeRoute(name, copies) {
+      const route = [];
+      let current = name;
+      let want = copies;
+      for (let depth = 0; depth < 4; depth++) {
+        const step = upStep[current];
+        if (!step) return null;
+        const need = want * step.size;
+        route.push({ from: step.from, to: current, need, make: want, gem: step.gem });
+        if ((stash[step.from] || 0) >= need) return route;
+        current = step.from;
+        want = need;
+      }
+      return null;
+    }
+
+    function cubeNotes(word) {
+      const need = runeNeed(word);
+      return Object.keys(need)
+        .map((name) => {
+          const short = need[name] - (stash[name] || 0);
+          if (short <= 0) return "";
+          const route = cubeRoute(name, short);
+          if (!route) return "";
+          const steps = route
+            .slice()
+            .reverse()
+            .map(
+              (step) =>
+                "combine " +
+                step.need +
+                " × " +
+                step.from +
+                (step.gem ? " + 1 " + step.gem : "") +
+                " into " +
+                step.make +
+                " × " +
+                step.to
+            );
+          return '<p class="rune-cube"><span class="rune-label">Cube</span> ' + esc(steps.join(", then ")) + ".</p>";
+        })
+        .join("");
+    }
+
+    function row(word, short) {
       return (
         '<li class="rune-hit"><p class="rune-hit-head"><strong>' +
         esc(word.name) +
         '</strong><span class="rune-recipe">' +
         esc(word.runes) +
         sourceLink(word.src) +
-        '</span></p><p class="muted">' +
-        esc(word.base) +
-        " — " +
+        "</span>" +
+        (short ? "" : '<span class="rune-flag">You have these — make this</span>') +
+        "</p>" +
+        needStrip(word) +
+        '<p class="rune-effect">' +
         esc(word.effect) +
-        (note ? ' <span class="rune-missing">' + esc(note) + "</span>" : "") +
-        "</p></li>"
+        "</p>" +
+        baseLine(word) +
+        stepLine(word) +
+        (short ? cubeNotes(word) : "") +
+        "</li>"
       );
     }
 
@@ -2404,8 +2899,12 @@
         const held = stash[name] || 0;
         button.querySelector(".rune-count").textContent = held ? String(held) : "";
         button.classList.toggle("has", held > 0);
-        button.setAttribute("aria-label", "Add " + name + (held ? " (you have " + held + ")" : ""));
+        button.setAttribute(
+          "aria-label",
+          (mode === "remove" ? "Remove one " : "Add ") + name + (held ? " (you have " + held + ")" : "")
+        );
       });
+      grid.classList.toggle("is-removing", mode === "remove");
 
       const held = order.filter((name) => stash[name]);
       stockRow.innerHTML =
@@ -2417,6 +2916,7 @@
               '" aria-label="Remove one ' +
               esc(name) +
               '">' +
+              runeIcon(name, "rune-sigil-chip") +
               esc(name) +
               ' <span class="rune-chip-count">×' +
               stash[name] +
@@ -2434,10 +2934,17 @@
 
       const held_total = total();
       count.textContent = held_total
-        ? held_total + (held_total === 1 ? " rune" : " runes") + " · " + hits.length + " runewords you can make now"
+        ? held_total +
+          (held_total === 1 ? " rune" : " runes") +
+          " · " +
+          (hits.length
+            ? hits.length + (hits.length === 1 ? " runeword" : " runewords") + " you can make now"
+            : "no runeword yet")
         : "No runes in the stash yet.";
 
-      let out = "";
+      let out = held_total
+        ? '<p class="rune-intro">Gold is a rune you hold, amber is one you still need. A base must have a grey name — normal or superior, never magic, rare, set or unique — and exactly the socket count it says. One socket too many and the word will not form.</p>'
+        : "";
       TIERS.forEach(([key, label]) => {
         const rows = hits.filter((word) => word.tier === key);
         if (!rows.length) return;
@@ -2446,7 +2953,7 @@
       if (short.length) {
         out +=
           '<h2 class="rune-group">One or two runes short</h2><ul class="rune-list">' +
-          short.map((entry) => row(entry.word, "Missing " + entry.missing.join(", "))).join("") +
+          short.map((entry) => row(entry.word, true)).join("") +
           "</ul>";
       }
       results.innerHTML =
@@ -2460,7 +2967,9 @@
           esc(name) +
           '" aria-label="Add ' +
           esc(name) +
-          '"><span class="rune-btn-name">' +
+          '">' +
+          runeIcon(name) +
+          '<span class="rune-btn-name">' +
           esc(name) +
           '</span><span class="rune-count" aria-hidden="true"></span></button>'
       )
@@ -2468,8 +2977,20 @@
 
     grid.addEventListener("click", (event) => {
       const button = event.target.closest("[data-rune]");
-      if (button) addRune(button.dataset.rune, 1);
+      if (button) addRune(button.dataset.rune, mode === "remove" ? -1 : 1);
     });
+
+    if (modeRow) {
+      modeRow.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-mode]");
+        if (!button || button.dataset.mode === mode) return;
+        mode = button.dataset.mode;
+        modeRow.querySelectorAll("[data-mode]").forEach((other) => {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        draw();
+      });
+    }
 
     stockRow.addEventListener("click", (event) => {
       const button = event.target.closest("[data-remove]");

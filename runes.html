@@ -53,9 +53,16 @@
       <div class="panel panel-stack">
         <h2>Your runes</h2>
         <p class="muted">
-          Click a rune to add one. Click a rune in the list below to take it back. The stash stays in
-          this browser and nothing is sent anywhere.
+          Click a rune to add one. To take one back, switch to <strong>Remove</strong> and click the
+          rune again, or click a rune in the list below. The stash stays in this browser and nothing
+          is sent anywhere. Every runeword below then shows a picture of each rune it wants — amber
+          means you are missing it — the exact base it needs, and the order the runes go in.
         </p>
+        <div class="filter-row rune-mode-row" id="rune-mode" role="group" aria-label="What a click on a rune does">
+          <span class="filter-label">Click a rune:</span>
+          <button class="filter-btn" type="button" data-mode="add" aria-pressed="true">Add</button>
+          <button class="filter-btn" type="button" data-mode="remove" aria-pressed="false">Remove</button>
+        </div>
         <div class="rune-grid" id="rune-grid" role="group" aria-label="Runes, El to Zod"></div>
         <div class="rune-stock-row">
           <div class="chip-row" id="rune-stock"></div>
@@ -94,8 +101,11 @@
         <article class="panel">
           <h3>The base matters</h3>
           <p class="muted">
-            Every word needs a socketed base of the right type and the right number of sockets. A
-            four-rune recipe in a three-socket sword is three runes wasted — check the base first.
+            Every word needs a base of the right item type and <strong>exactly</strong> the right number
+            of sockets. A four-rune recipe in a three-socket sword is three runes wasted, and a
+            three-socket shield will not take a two-rune word either. The base name must be grey:
+            normal or superior. Magic, rare, set and unique items never work. Each word below names
+            its base type and its socket count.
           </p>
         </article>
       </div>

@@ -29,6 +29,13 @@ const BUILDS = [
       { name: "Redemption", pts: "1", note: "Free life and mana from corpses — solves sustain entirely." },
       { name: "Smite / Charge", pts: "1 each", note: "Boss utility and mobility." }
     ],
+    levels: [
+      { band: "1–11", skills: "One point each in Smite and Zeal and level with those; keep a few points in hand.", stats: "Every point into Vitality.", gear: "Any sword and shield you find; Lore (Ort Sol) when the runes come." },
+      { band: "12–23", skills: "Blessed Hammer to 20 from 12, then Concentration.", stats: "Strength only for what you wear; the rest Vitality.", gear: "Spirit sword (Tal Thul Ort Amn) in a Crystal Sword; Stealth (Tal Eth)." },
+      { band: "24–41", skills: "Concentration to 20, then Blessed Aim; one point each in Holy Shield and Redemption.", stats: "Strength toward 156 for a Monarch; Vitality takes the rest.", gear: "Spirit shield in a Monarch at 156 Strength; FCR rings toward 75%." },
+      { band: "42–74", skills: "Vigor to 20, then spare points into Holy Shield.", stats: "Vitality only; no Dexterity, no Energy.", gear: "Heart of the Oak (Ko Vex Pul Thul); Skin of the Vipermagi; Harlequin Crest." },
+      { band: "75–99", skills: "Everything left into Holy Shield.", stats: "Vitality; respec out of early Strength once your gear covers the Monarch.", gear: "The finished tier: Heart of the Oak, Spirit Monarch, Harlequin Crest, Arachnid Mesh." },
+    ],
     gear: {
       starter: [
         "Spirit sword (Tal Thul Ort Amn) in a Crystal Sword",
@@ -101,6 +108,13 @@ const BUILDS = [
       { name: "Teleport / Static Field / Frozen Armor", pts: "1 each", note: "Non-negotiable utility." },
       { name: "Warmth", pts: "1", note: "Mana regen; let your merc's Insight do the rest." }
     ],
+    levels: [
+      { band: "1–11", skills: "Ice Bolt carries the early levels; hold a few points for Glacial Spike.", stats: "Every point into Vitality.", gear: "Stealth (Tal Eth) when the runes come; any FCR rings." },
+      { band: "12–23", skills: "Ice Bolt and Glacial Spike take the points; one each in Static Field and Teleport when they open.", stats: "Strength only for gear; the rest Vitality.", gear: "Lore (Ort Sol) helm; Spirit sword plus any FCR shield." },
+      { band: "24–41", skills: "Blizzard to 20 from 24, then Cold Mastery.", stats: "Strength toward 156; everything else Vitality.", gear: "Insight (Ral Tir Tal Sol) on the mercenary; FCR rings to 63%." },
+      { band: "42–74", skills: "Cold Mastery to 20, then Ice Blast and Glacial Spike.", stats: "Strength to 156 for a Spirit Monarch, then Vitality.", gear: "Spirit Monarch; The Oculus or Heart of the Oak; Tal Rasha's three-piece." },
+      { band: "75–99", skills: "Ice Blast and Ice Bolt finish the synergies; spare points into Warmth.", stats: "Vitality only; Energy only if you build around Energy Shield.", gear: "The finished tier: Heart of the Oak, Spirit Monarch, Nightwing's Veil, Tal Rasha's." },
+    ],
     gear: {
       starter: [
         "Stealth (Tal Eth) plus FCR rings to 63%",
@@ -168,6 +182,13 @@ const BUILDS = [
       { name: "Charged Bolt / Lightning", pts: "remaining", note: "Nova synergies once the essentials are done." },
       { name: "Static Field / Teleport / Warmth", pts: "1 each", note: "Core utility." },
       { name: "Frozen Armor", pts: "1", note: "Defence and a slow." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Frozen Armor for safety; hold the rest for Nova at 12.", stats: "Every point into Vitality.", gear: "Any +lightning skill gear; FCR rings toward 63%." },
+      { band: "12–23", skills: "Nova from 12, then one each in Static Field, Teleport and Warmth.", stats: "Strength only for gear; the rest Vitality.", gear: "Spirit sword and any FCR shield; Insight on the mercenary." },
+      { band: "24–41", skills: "Nova to 20, then Lightning Mastery to 20.", stats: "Strength toward 156, then start moving points into Energy.", gear: "Crescent Moon (Shael Um Tir) as soon as you can make it; Skin of the Vipermagi." },
+      { band: "42–74", skills: "Telekinesis to 20, then Energy Shield.", stats: "Split Vitality and Energy; keep enough life for a mana burn.", gear: "Griffon's Eye; Arachnid Mesh; Spirit Monarch; Magefist." },
+      { band: "75–99", skills: "Charged Bolt and Lightning take every point that is left.", stats: "Whatever Vitality and Energy split your gear leaves you.", gear: "The finished tier: Crescent Moon or Heart of the Oak, Griffon's Eye, Infinity on the mercenary." },
     ],
     gear: {
       starter: [
@@ -237,6 +258,13 @@ const BUILDS = [
       { name: "Clay Golem / Golem Mastery", pts: "1 each", note: "A body that soaks hits for you." },
       { name: "Revive", pts: "1", note: "Free extra bodies from whatever you just killed." }
     ],
+    levels: [
+      { band: "1–11", skills: "Raise Skeleton first; one each in Skeleton Mastery, Amplify Damage and Clay Golem.", stats: "Strength only for what you wear; the rest Vitality.", gear: "Any +skills wand and any shield; Lore (Ort Sol) when the runes come." },
+      { band: "12–23", skills: "Raise Skeleton to 20, then Skeleton Mastery; one each in Summon Resist and Decrepify.", stats: "Strength only for gear; Vitality otherwise.", gear: "Spirit sword (Tal Thul Ort Amn); a +summoning amulet and rings." },
+      { band: "24–41", skills: "Skeleton Mastery to 20, then Corpse Explosion; one point in Golem Mastery.", stats: "Keep Strength at gear level; Vitality every level.", gear: "Smoke (Nef Lum) once resistances hurt; a +skills wand." },
+      { band: "42–74", skills: "Corpse Explosion to 20; one point in Revive.", stats: "Vitality only; no Dexterity, no Energy.", gear: "Arm of King Leoric; Homunculus or Spirit shield; Skin of the Vipermagi." },
+      { band: "75–99", skills: "Spare points into Amplify Damage and Golem Mastery.", stats: "Vitality to the end.", gear: "The finished tier: Arm of King Leoric, Spirit Monarch, Harlequin Crest, Arachnid Mesh." },
+    ],
     gear: {
       starter: [
         "Lore (Ort Sol) and a +skills wand",
@@ -302,6 +330,13 @@ const BUILDS = [
       { name: "Lower Resist", pts: "1+", note: "Cuts poison resistance and helps Corpse Explosion's fire half." },
       { name: "Corpse Explosion", pts: "20", note: "Finishes packs and clears corpses." },
       { name: "Summon Resist / Clay Golem", pts: "1 each", note: "A little safety." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Poison Dagger carries you; one point in Clay Golem to stand behind.", stats: "Every point into Vitality.", gear: "Any +poison and bone wand and shield; Lore (Ort Sol)." },
+      { band: "12–23", skills: "Poison Dagger takes the points; one each in Lower Resist and Corpse Explosion.", stats: "Strength only for gear; the rest Vitality.", gear: "A +skills amulet and rings; Insight on the mercenary for mana." },
+      { band: "24–41", skills: "Poison Nova to 20 from 30, then Poison Explosion.", stats: "Strength for gear; Vitality for the rest.", gear: "Rotting Fissure sunder as soon as you can carry one." },
+      { band: "42–74", skills: "Poison Explosion to 20, then Corpse Explosion to 20.", stats: "Vitality only; poison needs no Dexterity or Energy.", gear: "Trang-Oul's Avatar three-piece; Harlequin Crest; Bramble if the runes come." },
+      { band: "75–99", skills: "Leftover points into Lower Resist and Summon Resist.", stats: "Vitality to the end; -% enemy poison resistance is the real stat.", gear: "The finished tier: Death's Web, Bramble, Trang-Oul's, poison and bone skillers." },
     ],
     gear: {
       starter: [
@@ -369,6 +404,13 @@ const BUILDS = [
       { name: "Berserk / Natural Resistance", pts: "1+", note: "Physical immunes and resistances." },
       { name: "Battle Command / Increased Speed", pts: "1 each", note: "Free stats and pace." }
     ],
+    levels: [
+      { band: "1–11", skills: "Bash and Double Swing carry you; spare points into Battle Orders when it opens.", stats: "Every point into Vitality.", gear: "Any high-damage two-hander; Lionheart (Hel Lum Fal) or Smoke (Nef Lum) later." },
+      { band: "12–23", skills: "Battle Orders takes what you have; Whirlwind gets everything from 30.", stats: "Strength and Dexterity only for the weapon; Vitality otherwise.", gear: "Angelic ring and amulet for attack rating; leech wherever you find it." },
+      { band: "24–41", skills: "Whirlwind to 20, then the mastery for your weapon.", stats: "Enough Strength and Dexterity for your gear; the rest Vitality.", gear: "Oath (Shael Pul Mal Lum) in an ethereal elite sword; Duress (Shael Um Thul)." },
+      { band: "42–74", skills: "Mastery to 20, then Shout to 20.", stats: "Vitality every level; Dexterity only for the weapon.", gear: "Arreat's Face; String of Ears; Gore Rider; a Raven Frost." },
+      { band: "75–99", skills: "Spare points into Find Item, Berserk and Natural Resistance.", stats: "Vitality; Strength comes from gear by now.", gear: "The finished tier: Grief (Eth Tir Lo Mal Ral) Phase Blade, Fortitude, Arreat's Face." },
+    ],
     gear: {
       starter: [
         "Any high-damage elite two-hander",
@@ -434,6 +476,13 @@ const BUILDS = [
       { name: "Shout / Iron Skin", pts: "remaining", note: "Defence while Berserk has your guard down." },
       { name: "Natural Resistance", pts: "1+", note: "The council casts a lot of elemental damage." },
       { name: "Battle Command / Increased Speed", pts: "1 each", note: "Stats and pace." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Find Item from the start; Bash carries the levels.", stats: "Every point into Vitality.", gear: "Any high-damage weapon and a shield; Smoke or Lionheart when you can make them." },
+      { band: "12–23", skills: "Find Item takes the points; one in Battle Orders.", stats: "Strength and Dexterity for gear; Vitality otherwise.", gear: "Gold find rings and an amulet; Gheed's Fortune when one drops." },
+      { band: "24–41", skills: "Berserk to 20 from 30, then Find Item to 20.", stats: "Strength and Dexterity for your gear, then Vitality.", gear: "Wealth (Lem Ko Tir); Goldwrap; Chance Guards." },
+      { band: "42–74", skills: "Battle Orders to 20, then Shout with what is left.", stats: "Vitality; the shield and Battle Orders carry the rest.", gear: "Grief Phase Blade; Stormshield (Um); Dwarf Star rings." },
+      { band: "75–99", skills: "Spare points into Shout and Iron Skin; one in Natural Resistance.", stats: "Vitality to the end; gold find beats life on the jewellery.", gear: "The finished tier: Grief, Stormshield, Wealth, Crown of Thieves." },
     ],
     gear: {
       starter: [
@@ -501,6 +550,13 @@ const BUILDS = [
       { name: "Pierce", pts: "1+", note: "Every point of pierce is more Lightning Fury bolts." },
       { name: "Valkyrie / Decoy", pts: "1 each", note: "A tank that is not you." },
       { name: "Dodge / Avoid / Evade", pts: "1 each", note: "Cheap survivability." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Jab and Lightning Bolt carry you; hold the rest for Charged Strike.", stats: "Every point into Vitality.", gear: "Any javelin; Lore (Ort Sol) and a +javelin amulet when they come." },
+      { band: "12–23", skills: "Charged Strike takes the points; Lightning Fury gets everything from 30.", stats: "Strength only for gear; the rest Vitality.", gear: "Titan's Revenge, exceptional is fine; Spirit shield or any +skills shield." },
+      { band: "24–41", skills: "Lightning Fury to 20, then Charged Strike to 20.", stats: "Strength toward a Monarch; Dexterity only if you want max block.", gear: "Razortail as soon as you can wear it; Spirit shield." },
+      { band: "42–74", skills: "Lightning Bolt and Power Strike to 20; one each in Pierce, Valkyrie and Decoy.", stats: "Strength to 156 for a Spirit Monarch, then Vitality.", gear: "Spirit Monarch; Thundergod's Vigor; +2 javelin gloves." },
+      { band: "75–99", skills: "Spare points into Pierce, Dodge, Avoid and Evade.", stats: "Vitality; block only if your shield reaches it.", gear: "The finished tier: upgraded Titan's Revenge, Spirit Monarch, Razortail, Griffon's Eye." },
     ],
     gear: {
       starter: [
@@ -571,6 +627,13 @@ const BUILDS = [
       { name: "Valkyrie / Decoy", pts: "1 each", note: "A tank and a decoy." },
       { name: "Critical Strike", pts: "1+", note: "Double damage chance." }
     ],
+    levels: [
+      { band: "1–11", skills: "Multi Shot and one point in Critical Strike; do not spread them yet.", stats: "All Vitality; no stat buys bow damage this early.", gear: "Any bow you can equip; the base matters more than the mods." },
+      { band: "12–23", skills: "Multi Shot to 20, then Strafe; Strafe is the single-target answer.", stats: "Dexterity for the bow you wear; the rest Vitality.", gear: "Still any bow; nothing in the starter tier is needed to level." },
+      { band: "24–41", skills: "Strafe to 20, then Penetrate to 20 for attack rating.", stats: "Dexterity for an elite bow, Strength for armour, rest Vitality.", gear: "Any elite bow; Laying of Hands; Razortail." },
+      { band: "42–74", skills: "Penetrate to 20, then Guided Arrow and the single points.", stats: "Only what your gear asks for, then Vitality.", gear: "Treachery (Shael Thul Lem) for 45% IAS; Harmony (Tir Ith Sol Ko); Duress." },
+      { band: "75–99", skills: "Guided Arrow to 20; spare points into Pierce, Valkyrie and Decoy.", stats: "Vitality only.", gear: "The finished tier: a good elite bow, Treachery, Andariel's Visage, Laying of Hands." },
+    ],
     gear: {
       starter: [
         "Any elite bow",
@@ -637,6 +700,13 @@ const BUILDS = [
       { name: "Fire Blast", pts: "20", note: "Synergy and a fire option." },
       { name: "Cloak of Shadows", pts: "1+", note: "Blinds and lowers enemy defence." },
       { name: "Mind Blast / Fade / Shadow Master", pts: "1 each", note: "Crowd control and safety." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Fire Blast first; one point in Cloak of Shadows.", stats: "All Vitality until a claw asks for more.", gear: "Any claw or sword; Lore and Stealth are the first two runewords." },
+      { band: "12–23", skills: "Charged Bolt Sentry, then Lightning Sentry as soon as it opens.", stats: "Dexterity and Strength for your claws; rest Vitality.", gear: "Lore, Stealth, and an Insight mercenary so mana is never the limit." },
+      { band: "24–41", skills: "Lightning Sentry to 20 from 30, then Death Sentry.", stats: "Only the stats your claws need; rest Vitality.", gear: "Spirit sword and a +traps shield, or any +trap claws." },
+      { band: "42–74", skills: "Death Sentry to 20, then Charged Bolt Sentry and Shock Web for the synergy.", stats: "Vitality only.", gear: "Dual +trap claws or Spirit sword and shield; Treachery; Harlequin Crest." },
+      { band: "75–99", skills: "Shock Web and Fire Blast finish; one each in Mind Blast, Fade and Shadow Master.", stats: "Vitality only.", gear: "The finished tier: dual +trap claws, Treachery, Harlequin Crest, Arachnid Mesh." },
     ],
     gear: {
       starter: [
@@ -705,6 +775,13 @@ const BUILDS = [
       { name: "Dragon Claw", pts: "1+", note: "Your finisher." },
       { name: "Burst of Speed / Shadow Master", pts: "1 each", note: "Speed and a tank." }
     ],
+    levels: [
+      { band: "1–11", skills: "Claw Mastery and Fists of Fire, with one point in Dragon Claw.", stats: "All Vitality; an elite claw will ask for Dexterity later.", gear: "Any claws with +martial arts mods; the Mosaic runes come much later." },
+      { band: "12–23", skills: "Fists of Fire to 20, then Claws of Thunder.", stats: "Dexterity and Strength for your claws; rest Vitality.", gear: "Two +martial arts claws; Laying of Hands; Treachery for IAS." },
+      { band: "24–41", skills: "Claws of Thunder to 20, then Phoenix Strike.", stats: "Only what the claw base needs; rest Vitality.", gear: "Keep the same claws and save Mal, Gul and Amn for the first Mosaic." },
+      { band: "42–74", skills: "Phoenix Strike to 20, then Blades of Ice; one each in Burst of Speed and Shadow Master.", stats: "Check the elite base requirements, then Vitality.", gear: "Two Mosaic claws in any bases; Treachery; Laying of Hands." },
+      { band: "75–99", skills: "Blades of Ice to 20; nothing else is left in the plan.", stats: "Vitality only.", gear: "The finished tier: Mosaic in Suwayyah bases, Enigma, Harlequin Crest, Gore Rider." },
+    ],
     gear: {
       starter: [
         "Two Mosaic (Mal Gul Amn) claws — everything else is secondary",
@@ -770,6 +847,13 @@ const BUILDS = [
       { name: "Oak Sage", pts: "20", note: "A huge life pool for the whole party." },
       { name: "Feral Rage", pts: "1+", note: "Life leech and run speed." },
       { name: "Heart of Wolverine", pts: "1", note: "Damage and attack rating alternative." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Werewolf first, then Lycanthropy; you need the form before Fury.", stats: "All Vitality; the form gives you the damage.", gear: "Any fast weapon, plus life leech rings to keep you alive." },
+      { band: "12–23", skills: "Lycanthropy to 20, with one point in Feral Rage.", stats: "Strength and Dexterity for your weapon; rest Vitality.", gear: "The fastest weapon you have; the leech rings still carry you." },
+      { band: "24–41", skills: "Fury to 20, then Oak Sage.", stats: "Gear requirements only, then Vitality.", gear: "Lionheart or Smoke; any fast elite weapon; Jalal's Mane when it drops." },
+      { band: "42–74", skills: "Oak Sage to 20, with one point in Heart of Wolverine.", stats: "Vitality only.", gear: "Oath or a good elite rare; Duress; String of Ears; Gore Rider." },
+      { band: "75–99", skills: "Nothing large is left; spare points go into Feral Rage.", stats: "Vitality only.", gear: "The finished tier: Oath or a good elite rare, Duress, Jalal's Mane, Gore Rider." },
     ],
     gear: {
       starter: [
@@ -838,6 +922,13 @@ const BUILDS = [
       { name: "Oak Sage", pts: "1+", note: "More life for everyone." },
       { name: "Summon Grizzly", pts: "1", note: "A tank that also taunts." }
     ],
+    levels: [
+      { band: "1–11", skills: "Cyclone Armor first, because it is the safety net; then Twister.", stats: "All Vitality; Strength can wait for the shield.", gear: "Spirit sword as soon as the runes are there, after Lore and Stealth." },
+      { band: "12–23", skills: "Twister to 20, then Tornado as soon as it opens.", stats: "Strength only for what you wear; rest Vitality.", gear: "Lore, Stealth, Spirit sword, and an Insight mercenary." },
+      { band: "24–41", skills: "Tornado to 20, then Hurricane to 20.", stats: "Push Strength toward 156 for a Monarch; rest Vitality.", gear: "Spirit sword and Spirit shield, plus a +elemental skills amulet." },
+      { band: "42–74", skills: "Hurricane to 20, then Cyclone Armor to 20.", stats: "156 Strength for the Monarch, then Vitality only.", gear: "Heart of the Oak; Spirit Monarch; Skin of the Vipermagi." },
+      { band: "75–99", skills: "One point each in Oak Sage and Summon Grizzly; the rest into Cyclone Armor.", stats: "Vitality only.", gear: "The finished tier: Heart of the Oak, Spirit Monarch, Enigma, Harlequin Crest." },
+    ],
     gear: {
       starter: [
         "Spirit sword + Spirit shield",
@@ -904,6 +995,13 @@ const BUILDS = [
       { name: "Defiance", pts: "remaining", note: "Synergy for Holy Shield." },
       { name: "Zeal / Charge", pts: "1+", note: "Trash clearing and mobility." },
       { name: "Salvation / Resist Fire", pts: "1", note: "Resistance aura for Uber Mephisto." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Smite first, then Holy Shield; the shield is your damage.", stats: "All Vitality; Strength waits for a real shield.", gear: "Any shield with resistances, plus resistance rings and amulet." },
+      { band: "12–23", skills: "Holy Shield to 20, with one point each in Zeal, Charge and Salvation.", stats: "Strength for your shield, Dexterity for block, rest Vitality.", gear: "Black (Thul Io Nef) in a club; Smoke; Lore; a resist shield." },
+      { band: "24–41", skills: "Fanaticism to 20, then Smite to 20.", stats: "Dexterity to 75% block with Holy Shield, rest Vitality.", gear: "Any exceptional paladin shield with resists; Black in a club." },
+      { band: "42–74", skills: "Smite to 20, then Defiance with whatever is left.", stats: "Keep block at 75% as you level, then Vitality.", gear: "Grief Phase Blade; Herald of Zakarum or Spirit; Guillaume's Face; Dracul's Grasp." },
+      { band: "75–99", skills: "Defiance takes the rest; nothing else is needed.", stats: "Vitality only; re-check block after each level.", gear: "The finished tier: Grief, Herald of Zakarum, Guillaume's Face, Dracul's Grasp." },
     ],
     gear: {
       starter: [
@@ -975,6 +1073,13 @@ const BUILDS = [
       { name: "Engorge", pts: "1", note: "Sustain in a doorway, where the pack has to come to you." },
       { name: "Bind Demon", pts: "1", note: "The payoff: charm the toughest monster in the room and let it tank for the three you already have." },
       { name: "Consume", pts: "1", note: "Pays back the life you spent keeping the others alive." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Summon Goatman first; Demonic Mastery takes points as soon as it is open.", stats: "All Vitality; nothing in the tree scales off your weapon.", gear: "Any weapon with +skills and a grimoire; Lore and Stealth." },
+      { band: "12–23", skills: "Summon Tainted at 12, then Demonic Mastery to 20 and Summon Defiler at 18.", stats: "Strength and Dexterity for your gear; rest Vitality.", gear: "Lore, Stealth, a grimoire, Ancient's Pledge if you have no tome." },
+      { band: "24–41", skills: "Death Mark to 20, Bind Demon at 30, then Blood Oath.", stats: "Gear requirements only, then Vitality.", gear: "An Insight mercenary; a +skills amulet; resistance rings." },
+      { band: "42–74", skills: "Blood Oath to 20, Summon Tainted to 10, Blood Boil to 5.", stats: "Vitality only; Blood Oath spends your life.", gear: "Spirit sword and a grimoire with +skills; Smoke for Hell." },
+      { band: "75–99", skills: "The last points go to Engorge, Consume and the rest of Blood Boil.", stats: "Vitality only.", gear: "The finished tier: Heart of the Oak, a Blasphemous Grimoire, Harlequin Crest, Mara's Kaleidoscope." },
     ],
     gear: {
       starter: [
@@ -1056,6 +1161,13 @@ const BUILDS = [
       { name: "Hex: Bane", pts: "1", note: "Opens the hex line and softens a pack before you commit." },
       { name: "Hex: Siphon", pts: "1", note: "Sustain between potions." }
     ],
+    levels: [
+      { band: "1–11", skills: "Cleave takes every point; one in Blade Warp when it opens.", stats: "All Vitality; melee life comes first.", gear: "The fastest one-hander you can equip, a Lore helm, leech rings." },
+      { band: "12–23", skills: "Cleave to 20, then Echoing Strike.", stats: "Strength and Dexterity for your weapon; rest Vitality.", gear: "Stealth, Lore, Ancient's Pledge or a grimoire with +Warlock skills." },
+      { band: "24–41", skills: "Echoing Strike to 20, then Psychic Ward.", stats: "Gear requirements only, then Vitality.", gear: "Ancient's Pledge with resists, plus a ring with leech and resistances." },
+      { band: "42–74", skills: "Psychic Ward to 20, then Eldritch Blast.", stats: "Vitality only; Energy is a trap in melee.", gear: "Spirit sword or an elite fast base; Smoke or Treachery; Raven Frost." },
+      { band: "75–99", skills: "Eldritch Blast and Mirrored Blades to 20; one each in Hex: Bane and Hex: Siphon.", stats: "Vitality only.", gear: "The finished tier: Grief in a Phase Blade, Fortitude, Dracul's Grasp, Highlord's Wrath." },
+    ],
     gear: {
       starter: [
         "The fastest one-hander you can equip — base speed before damage",
@@ -1130,6 +1242,13 @@ const BUILDS = [
       { name: "Sigil: Lethargy", pts: "1", note: "Slows the pack inside your ground effects instead of letting it walk out of them." },
       { name: "Sigil: Rancor", pts: "1", note: "The prerequisite for Sigil: Death, and a cheap second layer in a doorway." },
       { name: "Sigil: Death", pts: "1", note: "One point for the prerequisite; Apocalypse is where the damage goes." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Miasma Bolt takes the first points; one point in Ring of Fire.", stats: "Strength only for what you wear, then Vitality every level.", gear: "Any wand or sword with +skills, a grimoire, Lore, Stealth." },
+      { band: "12–23", skills: "Miasma Chain from 12, Flame Wave from 18; Ring of Fire keeps taking points.", stats: "Strength only for gear, Vitality every level; base Energy.", gear: "Faster cast rate rings, a resistance amulet, Lore, Stealth." },
+      { band: "24–41", skills: "Apocalypse when it opens, straight to 20; one point in Sigil: Death.", stats: "Strength toward a Monarch if you run Spirit, rest Vitality.", gear: "Spirit sword, a grimoire with +skills, Skin of the Vipermagi, Smoke." },
+      { band: "42–74", skills: "Flame Wave and Ring of Fire to 20, then Miasma Chain and Miasma Bolt.", stats: "All Vitality from here; Strength only for the Spirit Monarch.", gear: "Spirit Monarch; Magefist; an FCR ring; Smoke until resistances are covered." },
+      { band: "75–99", skills: "Enhanced Entropy takes the last points; nothing else needs them.", stats: "All Vitality.", gear: "The finished tier: Heart of the Oak, a Blasphemous Grimoire, Harlequin Crest, Flame Rift sunder." },
     ],
     gear: {
       starter: [
@@ -1216,6 +1335,13 @@ const BUILDS = [
       { name: "Dodge / Avoid / Evade", pts: "1 each", note: "Cheap survivability for a character with no shield." },
       { name: "Critical Strike / Penetrate", pts: "1 each", note: "Attack rating for the physical part of the arrow." }
     ],
+    levels: [
+      { band: "1–11", skills: "One point each in Multiple Shot, Cold Arrow and Ice Arrow for the early levels.", stats: "Dexterity for the bow, rest Vitality; base Energy.", gear: "Any bow; Lore; Stealth; a +bow skills amulet." },
+      { band: "12–23", skills: "Cold Arrow takes every point; Freezing Arrow takes over when it opens.", stats: "Strength and Dexterity only for the bow, then Vitality.", gear: "Lore, Stealth, a +cold damage amulet, potions for mana." },
+      { band: "24–41", skills: "Freezing Arrow to 20, with one point in Pierce and one in Valkyrie.", stats: "Meet the bow requirements, then Vitality every level.", gear: "Harmony (Tir Ith Sol Ko) in a four-socket bow; Razortail as soon as it drops." },
+      { band: "42–74", skills: "Cold Arrow to 20 for the synergy, then Decoy, Dodge, Avoid, Evade and Critical Strike.", stats: "All Vitality from here.", gear: "Melody (Shael Ko Nef) in a +3 Bow Skills base; Nightwing's Veil; Snowclash." },
+      { band: "75–99", skills: "Penetrate and the last points wherever you like them.", stats: "All Vitality.", gear: "The finished tier: Melody in a better base, Nightwing's Veil, Ormus' Robes." },
+    ],
     gear: {
       starter: [
         "Harmony (Tir Ith Sol Ko) in any four-socket bow — Ko is a Nightmare Countess drop, the rest come from Normal Countess runs",
@@ -1286,6 +1412,13 @@ const BUILDS = [
       { name: "Death Sentry", pts: "1", note: "Corpse Explosion is how a single-target build clears a room." },
       { name: "Mind Blast", pts: "1", note: "Stun and convert — the crowd control that keeps you alive." },
       { name: "Dragon Flight", pts: "1", note: "Teleport-like gap closer and a kick on arrival." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Every point into Dragon Talon; one point in Burst of Speed for the speed.", stats: "Strength and Dexterity only for boots and shield, rest Vitality.", gear: "The best kick boots you can wear; Rhyme (Shael Eth) shield; Lore." },
+      { band: "12–23", skills: "Dragon Talon to 20, then Venom takes the points.", stats: "Dexterity only for the shield, Vitality every level.", gear: "Treachery (Shael Thul Lem) for 45% IAS and Fade; a ring with life leech." },
+      { band: "24–41", skills: "Venom to 20; one point each in Death Sentry, Mind Blast and Dragon Flight.", stats: "Strength and Dexterity for gear, rest Vitality.", gear: "Guillaume's Face; Gore Rider; Duress when the Um arrives." },
+      { band: "42–74", skills: "Fade gets a point; Shadow Master and more Burst of Speed take what is left.", stats: "All Vitality from here.", gear: "Dracul's Grasp for Life Tap; Stormshield for block; Raven Frost." },
+      { band: "75–99", skills: "The last points into Burst of Speed and Shadow Master.", stats: "All Vitality.", gear: "The finished tier: Guillaume's Face, Gore Rider, Dracul's Grasp, Stormshield." },
     ],
     gear: {
       starter: [
@@ -1361,6 +1494,13 @@ const BUILDS = [
       { name: "Find Item", pts: "1+", note: "A second drop roll on every corpse." },
       { name: "Bash / Stun", pts: "1 each", note: "Prerequisites, and Stun is a backup interrupt." }
     ],
+    levels: [
+      { band: "1–11", skills: "Bash and Stun carry the early levels; the first Berserk point goes in when it opens.", stats: "Strength and Dexterity for the weapon, rest Vitality.", gear: "Any high-damage weapon; Lore; Stealth; Ancient's Pledge if you use a shield." },
+      { band: "12–23", skills: "Every point into Berserk; one each in Battle Command and War Cry.", stats: "Strength and Dexterity only for gear, then Vitality.", gear: "Any life leech ring; Lore; Stealth; Ancient's Pledge." },
+      { band: "24–41", skills: "Berserk to 20, then Battle Orders to 20.", stats: "Meet the gear requirements, then Vitality every level.", gear: "Oath (Shael Pul Mal Lum) in a good base when the runes come; Lionheart or Duress." },
+      { band: "42–74", skills: "Shout to 20, then one each in Natural Resistance, Increased Speed and Find Item.", stats: "All Vitality; defence is worth nothing while you swing.", gear: "Arreat's Face; String of Ears; Highlord's Wrath; Gore Rider." },
+      { band: "75–99", skills: "Find Item and Iron Skin take what is left.", stats: "All Vitality.", gear: "The finished tier: Oath in a better base, Arreat's Face, Duress, Gore Rider." },
+    ],
     gear: {
       starter: [
         "Any high-damage weapon — Berserk converts the number on it, so the base matters more than the mods",
@@ -1433,6 +1573,13 @@ const BUILDS = [
       { name: "Raven", pts: "1", note: "Blind on hit — cheap crowd control while the pack closes." },
       { name: "Carrion Vine", pts: "1", note: "Life from corpses, so potions are for emergencies." }
     ],
+    levels: [
+      { band: "1–11", skills: "Raven gets a point, then Summon Spirit Wolf; one each in Oak Sage and Carrion Vine.", stats: "Strength and Dexterity for gear only, rest Vitality.", gear: "Any +skills helm and amulet you find; Lore." },
+      { band: "12–23", skills: "Summon Dire Wolf takes the points; Summon Grizzly gets them all from 30.", stats: "Strength only for what you wear, Vitality every level.", gear: "Spirit sword (Tal Thul Ort Amn); Lore (Ort Sol); Stealth." },
+      { band: "24–41", skills: "Summon Grizzly to 20, then Oak Sage.", stats: "Meet the gear requirements, then Vitality.", gear: "An Insight mercenary for mana; a +skills amulet; Spirit sword." },
+      { band: "42–74", skills: "Oak Sage to 20, then Summon Spirit Wolf for the synergy.", stats: "All Vitality from here; base Energy.", gear: "Heart of the Oak (Ko Vex Pul Thul); Spirit Monarch; Harlequin Crest." },
+      { band: "75–99", skills: "Heart of Wolverine takes everything left.", stats: "All Vitality.", gear: "The finished tier: Heart of the Oak, Spirit Monarch, Harlequin Crest, Arachnid Mesh." },
+    ],
     gear: {
       starter: [
         "Any +skills helm and amulet you find",
@@ -1501,6 +1648,13 @@ const BUILDS = [
       { name: "Corpse Explosion", pts: "1+", note: "One point turns a corridor of corpses into a clear." },
       { name: "Bone Armor / Clay Golem / Amplify Damage", pts: "1 each", note: "Absorb, a body, and a curse that helps the mercenary and Corpse Explosion." }
     ],
+    levels: [
+      { band: "1–11", skills: "One each in Bone Armor, Clay Golem and Amplify Damage; Teeth carries the levels.", stats: "Strength only for gear, rest Vitality; base Energy.", gear: "White (Dol Io) in a wand with +3 Bone Spear; Spirit sword; Lore; Stealth." },
+      { band: "12–23", skills: "Teeth takes the points until Bone Spear opens, then Bone Spear.", stats: "Strength toward a Monarch, rest Vitality.", gear: "FCR rings and amulet toward 75%; any +skills shield." },
+      { band: "24–41", skills: "Bone Spear to 20, then Bone Spirit and Bone Prison as they open.", stats: "156 Strength for a Monarch, then Vitality every level.", gear: "Spirit Monarch; Skin of the Vipermagi; Harlequin Crest." },
+      { band: "42–74", skills: "Bone Spirit to 20, then Bone Wall to 20.", stats: "All Vitality from here.", gear: "Heart of the Oak; Magefist; Arachnid Mesh; Black Cleft sunder." },
+      { band: "75–99", skills: "Bone Prison takes the rest of the points.", stats: "All Vitality.", gear: "The finished tier: Heart of the Oak, Spirit Monarch, Harlequin Crest, poison and bone skillers." },
+    ],
     gear: {
       starter: [
         "White (Dol Io) in a wand with +3 Bone Spear — Dol and Io come from the Countess",
@@ -1567,6 +1721,13 @@ const BUILDS = [
       { name: "Holy Shield", pts: "20", note: "Block and defence — the reason you can stand in a pack." },
       { name: "Defiance", pts: "1+", note: "Synergy for Holy Shield when the shield needs more." },
       { name: "Charge / Vigor / Redemption", pts: "1 each", note: "Mobility, movement, and life and mana from corpses." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Sacrifice first, one point in Zeal, then every point into Zeal.", stats: "Strength for the armour, Dexterity for block, rest Vitality.", gear: "Black (Thul Io Nef) in a club; Ancient's Pledge shield; Lore; Stealth." },
+      { band: "12–23", skills: "Zeal to 20; one point each in Charge and Vigor.", stats: "Dexterity toward 75% block with Holy Shield, rest Vitality.", gear: "Any life leech ring; Black club; Ancient's Pledge shield." },
+      { band: "24–41", skills: "Fanaticism to 20, then Holy Shield to 20.", stats: "Strength for the armour, then Vitality every level.", gear: "Oath (Shael Pul Mal Lum) in an ethereal sword; Spirit Monarch; Duress." },
+      { band: "42–74", skills: "Sacrifice to 20 for the damage synergy, then Defiance.", stats: "All Vitality once block is at 75%.", gear: "Herald of Zakarum; Guillaume's Face; Gore Rider; Highlord's Wrath." },
+      { band: "75–99", skills: "The last points into Redemption and Defiance.", stats: "All Vitality.", gear: "The finished tier: Grief (Eth Tir Lo Mal Ral), Herald of Zakarum, Guillaume's Face, Gore Rider." },
     ],
     gear: {
       starter: [
@@ -1636,6 +1797,13 @@ const BUILDS = [
       { name: "Fire Wall", pts: "rest", note: "Synergy, and a real skill against anything that walks at you." },
       { name: "Teleport / Static Field / Frozen Armor", pts: "1 each", note: "Mobility, boss damage, and the armour that saves you once." },
       { name: "Warmth", pts: "1", note: "Mana regeneration; Insight finishes the job." }
+    ],
+    levels: [
+      { band: "1–11", skills: "Fire Bolt and Warmth first; one point each in Teleport and Static Field.", stats: "Strength only for gear, rest Vitality; base Energy.", gear: "Stealth (Tal Eth); Lore (Ort Sol); FCR rings to 63%." },
+      { band: "12–23", skills: "Fire Ball takes every point from here; one point in Frozen Armor.", stats: "Strength for gear, Vitality every level.", gear: "Lore helm; Spirit sword; an FCR shield; Insight mercenary." },
+      { band: "24–41", skills: "Fire Ball to 20, then Meteor and Fire Mastery share the points.", stats: "Strength toward 156 for a Monarch, rest Vitality.", gear: "The Oculus or Heart of the Oak; Spirit Monarch; Magefist." },
+      { band: "42–74", skills: "Fire Mastery and Meteor to 20, then Fire Bolt.", stats: "156 Strength, then Vitality; base Energy.", gear: "Tal Rasha's three-piece; Arachnid Mesh; Flame Rift sunder." },
+      { band: "75–99", skills: "Fire Wall takes the rest of the points.", stats: "All Vitality.", gear: "The finished tier: Heart of the Oak, Spirit Monarch, Tal Rasha's, Flame Rift sunder." },
     ],
     gear: {
       starter: [
@@ -1790,13 +1958,19 @@ const GUIDES = [
   {
     id: "levelling",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-10",
     title: "From Rogue Encampment to Hell",
     category: "Progression",
-    readTime: 8,
-    summary: "A levelling roadmap that skips the wandering: what to do at each level band, which quests are worth the detour, and when to start farming.",
+    readTime: 9,
+    summary: "A levelling roadmap for solo self-found play that skips the wandering: what to do at each level band, which quests are worth the detour, and when to start farming.",
     body: `
       <p>Levelling in D2R is mostly about not wasting time. The game gives you enormous experience for finishing quests and almost nothing for killing random monsters in the wrong area. Follow the quest line, take the rewards that matter, and only start farming when farming is actually better than progressing.</p>
+      <p><strong>This guide is for solo self-found play.</strong> One character, no party, no trades, and no public games. Every route below assumes you are alone, and the one place where online play changes the plan is the player count.</p>
+      <h2>Solo first: the player count</h2>
+      <h3>Offline: set /players</h3>
+      <p>In an offline single-player game you can type <code>/players 1</code> to <code>/players 8</code> in the chat box at any time. Each extra player makes monsters live longer and gives more experience, and it improves how much they drop. It does not raise the area level, so it does not change which items can drop. Treat it as a difficulty slider: raise it while your character clears quickly, lower it when kills get slow. Experience per hour is the only number that matters, and a fast <code>/players 3</code> beats a slow <code>/players 8</code>.</p>
+      <h3>Online: no /players, and no Tristram runs here</h3>
+      <p>The command does not work online. The online answer to slow levelling is a public game — Tristram runs in Act I, Tomb runs in Act II, Baal runs later — and that is a different game: shared drops, someone else's pace, and no control over the player count. This guide does not cover those routes. If you play online alone, follow the same quest order below and ignore the player-count advice.</p>
       <h2>Levels 1–20: Act I, no farming</h2>
       <p>Clear the Den of Evil immediately — it is worth a skill point. Push through the Cold Plains and Stony Field, and take every waypoint you pass. This is also when you start collecting the runes for the cheap runewords: the Countess in the Forgotten Tower drops Tal, Eth, Ral, Ort and Thul regularly.</p>
       <ul>
@@ -1814,9 +1988,9 @@ const GUIDES = [
         <li><strong>The Golden Bird</strong> — +20 life.</li>
         <li><strong>Frozen Anya</strong> — +10% all resistance.</li>
       </ul>
-      <p>Baal in Normal is the first real experience farm. Public Baal runs will carry you from the low 30s to 40+ in a handful of games.</p>
+      <p>Baal in Normal is the first real experience farm. Solo, that means clearing the Worldstone Keep and the five minion waves yourself, at the highest player count you can still clear quickly. That carries you from the low 30s to 40+.</p>
       <h2>Levels 40–70: Nightmare</h2>
-      <p>Quest through Nightmare normally. Nightmare Countess is the best mid-rune source in the game, Nightmare Andariel and Mephisto drop the gear that carries you into Hell, and Nightmare Baal runs are the standard 60–75 grind. This is the band where you finish your starter runewords and your resistances.</p>
+      <p>Quest through Nightmare normally. Nightmare Countess is the best mid-rune source in the game, Nightmare Andariel and Mephisto drop the gear that carries you into Hell, and Nightmare Baal's minion waves are the standard 60–75 grind — run them alone, at the highest player count you can clear fast. This is the band where you finish your starter runewords and your resistances.</p>
       <h2>Levels 70+: Hell and the real game</h2>
       <p>Enter Hell at 70 if your resistances are positive and you have a plan for immunities. The first priority is reaching 75 so you can equip a sunder charm, then finding the Terror Zones and level 85 areas your build can actually clear. See the metrics page for the area list and the farming guide for target selection.</p>
       <h3>Respecs</h3>
@@ -2120,7 +2294,7 @@ const GUIDES = [
   {
     id: "ubers",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-10",
     title: "Uber Tristram, Start to Finish",
     category: "Endgame",
     readTime: 8,
@@ -2129,13 +2303,14 @@ const GUIDES = [
       <p>Uber Tristram is the endgame encounter in D2R and the only source of the Hellfire Torch. It is not hard once you know the chain — it is just unforgiving of bad preparation.</p>
       <h2>Step 1: collect keys</h2>
       <table>
-        <thead><tr><th>Key</th><th>Boss</th><th>Location</th></tr></thead>
+        <thead><tr><th>Key</th><th>Boss</th><th>Location</th><th>Act</th><th>Nearest waypoint</th></tr></thead>
         <tbody>
-          <tr><td>Terror Key</td><td>The Countess</td><td>Forgotten Tower, Level 5 (Black Marsh)</td></tr>
-          <tr><td>Hate Key</td><td>The Summoner</td><td>Arcane Sanctuary</td></tr>
-          <tr><td>Destruction Key</td><td>Nihlathak</td><td>Halls of Vaught</td></tr>
+          <tr><td>Terror Key</td><td>The Countess</td><td>Forgotten Tower, Level 5 (Black Marsh)</td><td>Act&nbsp;I</td><td>Black Marsh</td></tr>
+          <tr><td>Hate Key</td><td>The Summoner</td><td>Arcane Sanctuary</td><td>Act&nbsp;II</td><td>Arcane Sanctuary</td></tr>
+          <tr><td>Destruction Key</td><td>Nihlathak</td><td>Halls of Vaught</td><td>Act&nbsp;V</td><td>Halls of Pain</td></tr>
         </tbody>
       </table>
+      <p>The Black Marsh waypoint is a short walk from the tower. The Arcane Sanctuary waypoint is inside the Sanctuary itself. The Halls of Pain waypoint is one level above Nihlathak, so you take the stairs down from it.</p>
       <p>You need three full sets — nine keys in total — to make the three organ portals. Keys are tradeable and are a reasonable thing to buy if you hate the runs.</p>
       <h2>Step 2: the three organ bosses</h2>
       <p>Cube one of each key in the Horadric Cube in Act V to open a portal to one of three mini-uber zones:</p>
@@ -2196,6 +2371,153 @@ const GUIDES = [
       <p>Safety crafts, most helm and boot crafts, and anything that costs a high rune for a random result. The hit rate is too low to be worth the materials unless you are chasing one specific item for a video.</p>
       <h2>Tokens of Absolution</h2>
       <p>Not a craft, but the most useful cube recipe in the game: Twisted Essence of Suffering (Andariel/Duriel), Charged Essence of Hatred (Mephisto), Burning Essence of Terror (Diablo) and Festering Essence of Destruction (Baal) combine into a Token of Absolution, which grants a full respec. Keep one in your stash at all times.</p>
+      <p>The rest of the cube — gem upgrades, socket rolls, item tier upgrades and the repair recipes — is in <a href="guide.html?g=horadric-cube">the cube recipe guide</a>.</p>
+    `
+  },
+  {
+    id: "gemstones",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    title: "Gemstones: every gem, every quality",
+    category: "Gear",
+    readTime: 6,
+    summary: "What each of the seven gems gives in a weapon, a helm or armour and a shield, the five qualities, and the ladder from chipped to perfect.",
+    body: `
+      <p>Gems are the one thing you never run out of. They drop in every act, they come out of chests and urns, and almost every one you find is useful for something: a socket, a craft or the next gem up.</p>
+      <h2>What a perfect gem gives</h2>
+      <p>The same gem is three different items depending on where you put it, so the socket decides what you keep. These are the perfect values; every step down the ladder is weaker.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Gem</th><th>In a weapon</th><th>In a helm or body armour</th><th>In a shield</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Ruby</td><td>15–20 fire damage</td><td>+38 life</td><td>40% fire resistance</td></tr>
+          <tr><td class="strong">Sapphire</td><td>10–14 cold damage</td><td>+38 maximum mana</td><td>40% cold resistance</td></tr>
+          <tr><td class="strong">Topaz</td><td>1–40 lightning damage</td><td>24% better chance of magic items</td><td>40% lightning resistance</td></tr>
+          <tr><td class="strong">Emerald</td><td>100 poison damage over 7 seconds</td><td>+10 Dexterity</td><td>40% poison resistance</td></tr>
+          <tr><td class="strong">Amethyst</td><td>+150 attack rating</td><td>+10 Strength</td><td>+30 defence</td></tr>
+          <tr><td class="strong">Diamond</td><td>+68% damage to undead</td><td>+100 attack rating</td><td>+19% all resistances</td></tr>
+          <tr><td class="strong">Skull</td><td>4% life steal and 3% mana steal</td><td>replenish life 5, regenerate 19% mana</td><td>attacker takes 20 damage</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>The five qualities</h2>
+      <p>Every gem comes in five qualities: chipped, flawed, normal, flawless and perfect. The game asks level 1 for a chipped gem, then 5, 12, 15 and 18 for a perfect one, so a perfect gem is usable long before your character is finished.</p>
+      <ul>
+        <li><strong>Upgrade</strong> — three gems of the same type and quality make one of the next quality. Three chipped make one flawed, three flawed make one normal, and so on up to three flawless for one perfect.</li>
+        <li><strong>The cost in chipped gems</strong> — 81 chipped gems of one type make one perfect gem of that type. That sounds like a lot until you look at a full stash after twenty levels.</li>
+        <li><strong>No way down</strong> — the cube only upgrades gems. There is no recipe that turns a perfect gem back into a flawless one, so do not burn a perfect on a socket you will replace next act.</li>
+        <li><strong>Gem shrines</strong> — a gem shrine upgrades one gem you are carrying. Walk into it with the type you are shortest of.</li>
+      </ul>
+
+      <h2>What each one is for</h2>
+      <ul>
+        <li><strong>Topaz</strong> — magic find in a helm or armour, lightning resistance in a shield. A three socket helm full of perfect topazes is the cheapest magic find gear in the game.</li>
+        <li><strong>Ruby</strong> — life in armour and helm, fire resistance in a shield. It is also the gem for blood crafts.</li>
+        <li><strong>Amethyst</strong> — Strength in a helm or armour when a base asks for more than you have, attack rating in a weapon, and the gem for caster crafts.</li>
+        <li><strong>Diamond</strong> — all resistances in a shield. Three perfect diamonds in a three socket shield is 57% to every resistance, which fixes a bad Hell start on its own.</li>
+        <li><strong>Sapphire</strong> — mana in a helm or armour, cold resistance in a shield, and the cost of the hit power craft.</li>
+        <li><strong>Emerald</strong> — Dexterity in armour, poison resistance in a shield, and the gem for safety crafts.</li>
+        <li><strong>Skull</strong> — life and mana leech in a weapon, regeneration in a helm. Perfect skulls are also the price of rerolling a rare item.</li>
+      </ul>
+
+      <h2>What to socket, and what not to</h2>
+      <p>A gem in a socket is spent unless you pay to get it back. The cube empties a socketed item with a Hel rune and a Scroll of Town Portal, and that recipe destroys what was inside. So socket for the next twenty levels, not for the next hour.</p>
+      <ul>
+        <li>Magic find first: topazes in a helm you already wear.</li>
+        <li>Life next: rubies in body armour, because every build is short of life in Hell.</li>
+        <li>Resistances when they are negative: diamonds in a shield, one element at a time in the others.</li>
+        <li>Do not socket chipped or flawed gems past Act I. Upgrade them instead.</li>
+      </ul>
+
+      <h2>Keep them, do not sell them</h2>
+      <p>Gems sell for very little and buy recipes you cannot get any other way. Keep a pile of every type, upgrade as the stash fills, and spend the perfect ones on sockets, crafts and rerolls. The recipes that use them are in <a href="guide.html?g=horadric-cube">the cube guide</a>; which jewels and charms earn a slot is in <a href="guide.html?g=gems-jewels-charms">the stash guide</a>; the socket recipes for white bases are in <a href="guide.html?g=bases-and-sockets">the bases guide</a>.</p>
+    `
+  },
+  {
+    id: "horadric-cube",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    title: "Horadric Cube: the recipes that matter",
+    category: "Mechanics",
+    readTime: 8,
+    summary: "Gem upgrades, socket rolls, item tier upgrades, rerolls, repairs and potions: every cube recipe a solo player actually uses, with the runes and gems each one costs.",
+    body: `
+      <p>The Horadric Cube is the only crafting station in the game. Most of its recipes are not worth the ingredients, but a dozen of them decide what your character can wear. This page lists those, with the exact cost, so you can stop guessing at the cube screen.</p>
+
+      <h2>Gems and runes</h2>
+      <ul>
+        <li><strong>Gem upgrade</strong> — three gems of the same type and quality make one of the next quality, up to perfect. There is no recipe that goes the other way.</li>
+        <li><strong>Rune upgrade</strong> — three runes of one type make one of the next type up, from El to Zod. The full ladder, and what you already own, is on the <a href="runes.html">rune checker</a>.</li>
+        <li><strong>Low quality to normal</strong> — a low quality weapon plus an Eld rune and a chipped gem becomes a normal weapon. A low quality armour plus an El rune and a chipped gem becomes a normal armour.</li>
+      </ul>
+
+      <h2>Sockets in a white base</h2>
+      <p>These four recipes work on a normal or ethereal base with no sockets. They roll a random number of sockets, from one up to the maximum that base can hold at its item level. Superior items and items that already have sockets cannot be used.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Base</th><th>Runes and gem</th><th>Sockets</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Weapon</td><td>Ral + Amn + perfect amethyst</td><td>1 to 6</td></tr>
+          <tr><td class="strong">Body armour</td><td>Tal + Thul + perfect topaz</td><td>1 to 4</td></tr>
+          <tr><td class="strong">Helm</td><td>Ral + Thul + perfect sapphire</td><td>1 to 3</td></tr>
+          <tr><td class="strong">Shield</td><td>Tal + Amn + perfect ruby</td><td>1 to 4</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Magic weapon</strong> — three chipped gems plus a magic weapon give a socketed magic weapon with one or two sockets. The item is rerolled, so it is a levelling trick, not an endgame one.</li>
+        <li><strong>Empty a socketed item</strong> — a Hel rune plus a Scroll of Town Portal empties the sockets and destroys whatever was in them.</li>
+      </ul>
+      <p>Larzuk gives the maximum socket count with no roll. When to use the quest and when to gamble on the cube is in <a href="guide.html?g=bases-and-sockets">the bases guide</a>.</p>
+
+      <h2>Upgrade an item's base</h2>
+      <p>These recipes keep every property the item had and move it to a better base. Ethereal items stay ethereal, and sockets and their contents stay in place. This is how a low level unique becomes usable in Hell.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Item</th><th>From</th><th>To</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Unique weapon</td><td>normal</td><td>exceptional</td><td>Ral + Sol + perfect emerald</td></tr>
+          <tr><td class="strong">Unique weapon</td><td>exceptional</td><td>elite</td><td>Lum + Pul + perfect emerald</td></tr>
+          <tr><td class="strong">Unique armour, helm or shield</td><td>normal</td><td>exceptional</td><td>Tal + Shael + perfect diamond</td></tr>
+          <tr><td class="strong">Unique armour, helm or shield</td><td>exceptional</td><td>elite</td><td>Ko + Lem + perfect diamond</td></tr>
+          <tr><td class="strong">Set weapon</td><td>normal</td><td>exceptional</td><td>Ral + Sol + perfect emerald</td></tr>
+          <tr><td class="strong">Set weapon</td><td>exceptional</td><td>elite</td><td>Lum + Pul + perfect emerald</td></tr>
+          <tr><td class="strong">Set armour, helm or shield</td><td>normal</td><td>exceptional</td><td>Tal + Shael + perfect diamond</td></tr>
+          <tr><td class="strong">Set armour, helm or shield</td><td>exceptional</td><td>elite</td><td>Ko + Lem + perfect diamond</td></tr>
+          <tr><td class="strong">Rare weapon</td><td>normal</td><td>exceptional</td><td>Ort + Amn + perfect sapphire</td></tr>
+          <tr><td class="strong">Rare weapon</td><td>exceptional</td><td>elite</td><td>Fal + Um + perfect sapphire</td></tr>
+          <tr><td class="strong">Rare armour, helm or shield</td><td>normal</td><td>exceptional</td><td>Ral + Thul + perfect amethyst</td></tr>
+          <tr><td class="strong">Rare armour, helm or shield</td><td>exceptional</td><td>elite</td><td>Ko + Pul + perfect amethyst</td></tr>
+        </tbody>
+      </table></div>
+      <p>Check the Strength and Dexterity of the new base before you spend the runes. An upgraded armour that you cannot wear is worse than the one you started with.</p>
+
+      <h2>Reroll an item</h2>
+      <ul>
+        <li><strong>Magic item</strong> — three perfect gems of any types plus a magic item produce a new magic item of the same type, at the same item level. This works on charms and jewels too, which is how a grand charm you like gets a second roll.</li>
+        <li><strong>Rare item</strong> — six perfect skulls plus a rare item produce a new rare of the same type, but the item level drops. Use it on a rare you found early, not on one from a Terror Zone.</li>
+        <li><strong>Rare item, higher item level</strong> — a perfect skull plus a rare item plus a Stone of Jordan. Two Stones of Jordan are not worth the roll for most players.</li>
+        <li><strong>One socket in a rare</strong> — three perfect skulls plus a rare item plus a Stone of Jordan. Only rare items can be given a socket this way, and only one.</li>
+      </ul>
+
+      <h2>Repair and recharge</h2>
+      <ul>
+        <li><strong>Weapon</strong> — an Ort rune repairs any non-ethereal weapon.</li>
+        <li><strong>Armour</strong> — a Ral rune repairs any non-ethereal armour, including helms and shields.</li>
+        <li><strong>Recharge</strong> — a weapon plus an Ort rune and a chipped gem repairs and recharges it. Armour plus a Ral rune and a flawed gem does the same.</li>
+      </ul>
+      <p>Repairs cost gold at a vendor, so these recipes are for the item you are carrying in the field or for a charged staff you rely on.</p>
+
+      <h2>Potions</h2>
+      <ul>
+        <li>Three healing potions plus three mana potions plus a chipped gem make a rejuvenation potion.</li>
+        <li>The same six potions plus a normal gem make a full rejuvenation potion.</li>
+        <li>Three rejuvenation potions make one full rejuvenation potion.</li>
+      </ul>
+
+      <h2>Crafts, tokens and sunder charms</h2>
+      <ul>
+        <li><strong>The four crafts</strong> — blood uses a perfect ruby, caster a perfect amethyst, hit power a perfect sapphire and safety a perfect emerald, each with one rune and one jewel on a magic base. Which bases and which runes is in <a href="guide.html?g=crafting">the crafting guide</a>.</li>
+        <li><strong>Token of Absolution</strong> — the four essences from Andariel and Duriel, Mephisto, Diablo and Baal combine into a full respec. Keep one.</li>
+        <li><strong>A latent sunder charm</strong> — a Latent charm plus its perfect gem, a rune and a Worldstone shard becomes a usable sunder charm. What the charms do and what they cost you is in <a href="guide.html?g=sunders">the sunder guide</a>.</li>
+      </ul>
+      <p>Everything else in the cube is a gamble with a high rune inside it. If a recipe costs a rune you had to cube up to, and the result is random, skip it until the character is finished.</p>
     `
   },
   {
@@ -2503,6 +2825,7 @@ const GUIDES = [
         <li>Perfect gems are the ones the good recipes want, and the ones worth a socket.</li>
         <li>Keep a separate pile of perfect amethysts, topazes, sapphires and rubies for the socket recipes from <a href="guide.html?g=bases-and-sockets">the bases guide</a>.</li>
       </ul>
+      <p>The numbers each perfect gem gives in a weapon, a helm or armour and a shield are in <a href="guide.html?g=gemstones">the gemstone guide</a>.</p>
 
       <h2>Jewels: the good, the bad and the socket filler</h2>
       <p>A jewel is a one-socket item. Most of them are worse than a perfect gem, but a few are better than anything else in the game for a specific build.</p>
@@ -2778,72 +3101,97 @@ const IAS_TABLES = [
 ];
 
 const RUNEWORDS = [
-  { name: "Stealth", runes: "Tal · Eth", base: "2-socket body armour", tier: "levelling", effect: "25% FCR, 25% run/walk speed. The first two runes you will find.", src: "original" },
-  { name: "Lore", runes: "Ort · Sol", base: "2-socket helm", tier: "levelling", effect: "+1 all skills, +10 Energy. Level 27 and still useful at 90.", src: "original" },
-  { name: "Ancient's Pledge", runes: "Ral · Ort · Tal", base: "3-socket shield", tier: "levelling", effect: "+43–48% all resistance. The act 2 staple.", src: "original" },
-  { name: "Spirit", runes: "Tal · Thul · Ort · Amn", base: "4-socket sword or shield", tier: "mid", effect: "+2 skills, 25–35% FCR, 55% FHR. The best value item in the game.", src: "110" },
-  { name: "Insight", runes: "Ral · Tir · Tal · Sol", base: "4-socket polearm or staff", tier: "levelling", effect: "Level 12–17 Meditation. Solves mana for the whole party.", src: "110" },
-  { name: "Rhyme", runes: "Shael · Eth", base: "2-socket shield", tier: "levelling", effect: "Cannot be frozen, +25% all res, 25% MF.", src: "original" },
-  { name: "Smoke", runes: "Nef · Lum", base: "2-socket body armour", tier: "levelling", effect: "+50% all resistance. The cheapest Hell survivability fix.", src: "original" },
-  { name: "Treachery", runes: "Shael · Thul · Lem", base: "3-socket body armour", tier: "mid", effect: "45% IAS and Fade — resistance plus damage reduction.", src: "111" },
-  { name: "Duress", runes: "Shael · Um · Thul", base: "3-socket body armour", tier: "mid", effect: "Crushing Blow, cold damage and resistances.", src: "110" },
-  { name: "Wealth", runes: "Lem · Ko · Tir", base: "3-socket body armour", tier: "mid", effect: "100% magic find, 300% gold find.", src: "original" },
-  { name: "Peace", runes: "Shael · Thul · Amn", base: "3-socket body armour", tier: "mid", effect: "+2 Amazon skills and a chance to cast Valkyrie.", src: "111" },
-  { name: "Myth", runes: "Hel · Amn · Nef", base: "3-socket body armour", tier: "levelling", effect: "+2 Barbarian skills, replenish life.", src: "111" },
-  { name: "Lionheart", runes: "Hel · Lum · Fal", base: "3-socket body armour", tier: "mid", effect: "+25 Str, +15 Dex, +20 Vit, +10 Energy, +50 life, +30 all resistances.", src: "original" },
-  { name: "Bone", runes: "Sol · Um · Um", base: "3-socket body armour", tier: "mid", effect: "+2 Necromancer skills, mana and resistances.", src: "111" },
-  { name: "Chains of Honor", runes: "Dol · Um · Ber · Ist", base: "4-socket body armour", tier: "endgame", effect: "+2 skills, +65% all res, damage reduction.", src: "110" },
-  { name: "Fortitude", runes: "El · Sol · Dol · Lo", base: "4-socket body armour or weapon", tier: "endgame", effect: "300% enhanced damage on a weapon; 20% ctc Chilling Armor on a body.", src: "110" },
-  { name: "Enigma", runes: "Jah · Ith · Ber", base: "3-socket body armour", tier: "endgame", effect: "+1 Teleport, +2 skills, enormous Strength.", src: "110" },
-  { name: "Bramble", runes: "Ral · Ohm · Sur · Eth", base: "4-socket body armour", tier: "endgame", effect: "+25–50% poison skill damage and Thorns.", src: "110" },
-  { name: "Grief", runes: "Eth · Tir · Lo · Mal · Ral", base: "5-socket sword or axe", tier: "endgame", effect: "+340–400 damage and 20% Deadly Strike. The physical benchmark.", src: "110" },
-  { name: "Breath of the Dying", runes: "Vex · Hel · El · Eld · Zod · Eth", base: "6-socket weapon", tier: "endgame", effect: "Huge damage, life leech, +30 to all attributes.", src: "110" },
-  { name: "Oath", runes: "Shael · Pul · Mal · Lum", base: "4-socket sword, axe or mace", tier: "mid", effect: "Indestructible, 50% IAS, very high damage for the rune cost.", src: "110" },
-  { name: "Death", runes: "Hel · El · Vex · Ort · Gul", base: "5-socket sword or axe", tier: "endgame", effect: "50% Crushing Blow and 50% Deadly Strike.", src: "110" },
-  { name: "Kingslayer", runes: "Mal · Um · Gul · Fal", base: "4-socket sword or axe", tier: "endgame", effect: "33% Crushing Blow, 50% Open Wounds, +1 Vengeance.", src: "110" },
-  { name: "Call to Arms", runes: "Amn · Ral · Mal · Ist · Ohm", base: "5-socket weapon", tier: "endgame", effect: "Battle Orders and Battle Command on swap.", src: "110" },
-  { name: "Heart of the Oak", runes: "Ko · Vex · Pul · Thul", base: "4-socket staff or mace", tier: "endgame", effect: "+3 skills, 40% FCR, resistances.", src: "110" },
-  { name: "Crescent Moon", runes: "Shael · Um · Tir", base: "3-socket axe, sword or polearm", tier: "mid", effect: "-35% enemy lightning resistance and Static Field procs.", src: "110" },
-  { name: "Lawbringer", runes: "Amn · Lem · Ko", base: "3-socket sword, hammer or scepter", tier: "mid", effect: "Sanctuary aura and Decrepify on striking.", src: "110" },
-  { name: "Beast", runes: "Ber · Tir · Um · Mal · Lum", base: "5-socket axe, scepter or hammer", tier: "endgame", effect: "Level 9 Fanaticism — for summoners and mercenaries.", src: "110" },
-  { name: "Last Wish", runes: "Jah · Mal · Jah · Sur · Jah · Ber", base: "6-socket sword, hammer or axe", tier: "endgame", effect: "Might aura, Life Tap and 20% Crushing Blow.", src: "110" },
-  { name: "Fury", runes: "Jah · Gul · Eth", base: "3-socket weapon", tier: "endgame", effect: "Fury, Open Wounds and very high damage.", src: "original" },
-  { name: "Silence", runes: "Dol · Eld · Hel · Ist · Tir · Vex", base: "6-socket weapon", tier: "endgame", effect: "+2 skills, 20% FHR, huge resistances.", src: "original" },
-  { name: "Hand of Justice", runes: "Sur · Cham · Amn · Lo", base: "4-socket weapon", tier: "endgame", effect: "-20% enemy fire resistance and Holy Fire.", src: "110" },
-  { name: "Eternity", runes: "Amn · Ber · Ist · Sol · Sur", base: "5-socket melee weapon", tier: "endgame", effect: "Indestructible, Revive charges, cannot be frozen.", src: "d2r" },
-  { name: "Honor", runes: "Amn · El · Ith · Tir · Sol", base: "5-socket melee weapon", tier: "levelling", effect: "+1 skills, 25% Deadly Strike, life leech.", src: "original" },
-  { name: "Strength", runes: "Amn · Tir", base: "2-socket melee weapon", tier: "levelling", effect: "25% Crushing Blow and life leech for two runes.", src: "original" },
-  { name: "Malice", runes: "Ith · El · Eth", base: "3-socket melee weapon", tier: "levelling", effect: "Prevent Monster Heal and Open Wounds — the cheap boss weapon.", src: "original" },
-  { name: "Black", runes: "Thul · Io · Nef", base: "3-socket club, hammer or mace", tier: "levelling", effect: "40% Crushing Blow. The cheapest Uber starter weapon.", src: "original" },
-  { name: "King's Grace", runes: "Amn · Ral · Thul", base: "3-socket sword or scepter", tier: "levelling", effect: "+100% enhanced damage, attack rating and life leech.", src: "original" },
-  { name: "Passion", runes: "Dol · Ort · Eld · Lem", base: "4-socket weapon", tier: "mid", effect: "+1 Zeal and Berserk as oskills.", src: "110" },
-  { name: "Voice of Reason", runes: "Lem · Ko · El · Eld", base: "4-socket sword or hammer", tier: "mid", effect: "Frozen Orb procs and cold damage.", src: "110" },
-  { name: "Sanctuary", runes: "Ko · Ko · Mal", base: "3-socket shield", tier: "mid", effect: "Huge defence against missiles and resistances.", src: "110" },
-  { name: "Splendor", runes: "Eth · Lum", base: "2-socket shield", tier: "levelling", effect: "+1 skills, 20% FCR, magic find.", src: "110" },
-  { name: "Exile", runes: "Vex · Ohm · Ist · Dol", base: "4-socket paladin shield", tier: "endgame", effect: "Defiance aura and Life Tap on striking.", src: "110" },
-  { name: "Phoenix", runes: "Vex · Vex · Lo · Jah", base: "4-socket weapon or shield", tier: "endgame", effect: "Redemption aura and -28% enemy fire resistance.", src: "110" },
-  { name: "Dream", runes: "Io · Jah · Pul", base: "3-socket helm or shield", tier: "endgame", effect: "Level 15 Holy Shock — the Dream paladin's engine.", src: "110" },
-  { name: "Dragon", runes: "Sur · Lo · Sol", base: "3-socket body armour or shield", tier: "endgame", effect: "Level 14 Holy Fire and Strength.", src: "110" },
-  { name: "Rift", runes: "Hel · Ko · Lem · Gul", base: "4-socket scepter or polearm", tier: "mid", effect: "Frozen Orb procs on striking.", src: "110" },
-  { name: "Chaos", runes: "Fal · Ohm · Um", base: "3-socket claw", tier: "endgame", effect: "Whirlwind on an assassin, plus cold damage.", src: "110" },
-  { name: "Faith", runes: "Ohm · Jah · Lem · Eld", base: "4-socket bow", tier: "endgame", effect: "Level 12–15 Fanaticism and +skills.", src: "110" },
-  { name: "Harmony", runes: "Tir · Ith · Sol · Ko", base: "4-socket bow", tier: "levelling", effect: "Vigor aura and elemental damage — the budget bow.", src: "110" },
-  { name: "Ice", runes: "Amn · Shael · Jah · Lo", base: "4-socket bow or crossbow", tier: "endgame", effect: "Holy Freeze aura and heavy cold damage.", src: "110" },
-  { name: "Brand", runes: "Jah · Lo · Mal · Gul", base: "4-socket bow", tier: "endgame", effect: "Bone Spear and Exploding Arrow procs.", src: "110" },
-  { name: "Wrath", runes: "Pul · Lum · Ber · Mal", base: "4-socket bow", tier: "endgame", effect: "Life Tap and Decrepify procs for a mercenary.", src: "110" },
-  { name: "Mist", runes: "Cham · Shael · Gul · Thul · Ith", base: "5-socket bow", tier: "endgame", effect: "Concentration aura, +3 skills and 100% pierce.", src: "d2r" },
-  { name: "Edge", runes: "Tir · Tal · Amn", base: "3-socket bow", tier: "levelling", effect: "Thorns aura and cheaper vendor prices — the gambling bow.", src: "110" },
-  { name: "White", runes: "Dol · Io", base: "2-socket wand", tier: "mid", effect: "+3 Poison and Bone skills on top of the wand's own staffmods.", src: "original" },
-  { name: "Nadir", runes: "Nef · Tir", base: "2-socket helm", tier: "levelling", effect: "Cheap defence and Cloak of Shadows charges.", src: "original" },
-  { name: "Delirium", runes: "Lem · Ist · Io", base: "3-socket helm", tier: "mid", effect: "+2 skills, 25% MF, and Delirium procs.", src: "110" },
-  { name: "Flickering Flame", runes: "Nef · Pul · Vex", base: "3-socket helm", tier: "endgame", effect: "+3 fire skills and -10–15% enemy fire resistance.", src: "d2r" },
-  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters.", src: "d2r" },
-  { name: "Plague", runes: "Cham · Shael · Um", base: "3-socket sword, dagger or claw", tier: "endgame", effect: "Cleansing aura, Lower Resist procs, -23% enemy poison resistance.", src: "d2r" },
-  { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build.", src: "d2r" },
-  { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin.", src: "d2r" },
-  { name: "Obedience", runes: "Hel · Ko · Thul · Eth · Fal", base: "5-socket polearm", tier: "mid", effect: "Crushing Blow and huge damage on a mercenary.", src: "110" },
-  { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler.", src: "110" },
+  { name: "Stealth", runes: "Tal · Eth", base: "2-socket body armour", tier: "levelling", effect: "25% FCR, 25% run/walk speed. The first two runes you will find.", bestFor: "Any class", src: "original" },
+  { name: "Lore", runes: "Ort · Sol", base: "2-socket helm", tier: "levelling", effect: "+1 all skills, +10 Energy. Level 27 and still useful at 90.", bestFor: "Any class", src: "original" },
+  { name: "Ancient's Pledge", runes: "Ral · Ort · Tal", base: "3-socket shield", tier: "levelling", effect: "+43–48% all resistance. The act 2 staple.", bestFor: "Any class", src: "original" },
+  { name: "Spirit", runes: "Tal · Thul · Ort · Amn", base: "4-socket sword or shield", tier: "mid", effect: "+2 skills, 25–35% FCR, 55% FHR. The best value item in the game.", bestFor: "Any caster", src: "110" },
+  { name: "Insight", runes: "Ral · Tir · Tal · Sol", base: "4-socket polearm or staff", tier: "levelling", effect: "Level 12–17 Meditation. Solves mana for the whole party.", bestFor: "Mercenary", src: "110" },
+  { name: "Rhyme", runes: "Shael · Eth", base: "2-socket shield", tier: "levelling", effect: "Cannot be frozen, +25% all res, 25% MF.", bestFor: "Any class", src: "original" },
+  { name: "Smoke", runes: "Nef · Lum", base: "2-socket body armour", tier: "levelling", effect: "+50% all resistance. The cheapest Hell survivability fix.", bestFor: "Any class", src: "original" },
+  { name: "Treachery", runes: "Shael · Thul · Lem", base: "3-socket body armour", tier: "mid", effect: "45% IAS and Fade — resistance plus damage reduction.", bestFor: "Mercenary", src: "111" },
+  { name: "Duress", runes: "Shael · Um · Thul", base: "3-socket body armour", tier: "mid", effect: "Crushing Blow, cold damage and resistances.", bestFor: "Mercenary", src: "110" },
+  { name: "Wealth", runes: "Lem · Ko · Tir", base: "3-socket body armour", tier: "mid", effect: "100% magic find, 300% gold find.", bestFor: "Any class", src: "original" },
+  { name: "Peace", runes: "Shael · Thul · Amn", base: "3-socket body armour", tier: "mid", effect: "+2 Amazon skills and a chance to cast Valkyrie.", bestFor: "Amazon", src: "111" },
+  { name: "Myth", runes: "Hel · Amn · Nef", base: "3-socket body armour", tier: "levelling", effect: "+2 Barbarian skills, replenish life.", bestFor: "Barbarian", src: "111" },
+  { name: "Lionheart", runes: "Hel · Lum · Fal", base: "3-socket body armour", tier: "mid", effect: "+25 Str, +15 Dex, +20 Vit, +10 Energy, +50 life, +30 all resistances.", bestFor: "Any class", src: "original" },
+  { name: "Bone", runes: "Sol · Um · Um", base: "3-socket body armour", tier: "mid", effect: "+2 Necromancer skills, mana and resistances.", bestFor: "Summoner Necromancer", src: "111" },
+  { name: "Chains of Honor", runes: "Dol · Um · Ber · Ist", base: "4-socket body armour", tier: "endgame", effect: "+2 skills, +65% all res, damage reduction.", bestFor: "Any class", src: "110" },
+  { name: "Fortitude", runes: "El · Sol · Dol · Lo", base: "4-socket body armour or weapon", tier: "endgame", effect: "300% enhanced damage on a weapon; 20% ctc Chilling Armor on a body.", bestFor: "Mercenary", src: "110" },
+  { name: "Enigma", runes: "Jah · Ith · Ber", base: "3-socket body armour", tier: "endgame", effect: "+1 Teleport, +2 skills, enormous Strength.", bestFor: "Hammerdin", src: "110" },
+  { name: "Bramble", runes: "Ral · Ohm · Sur · Eth", base: "4-socket body armour", tier: "endgame", effect: "+25–50% poison skill damage and Thorns.", bestFor: "Poison Nova Necromancer", src: "110" },
+  { name: "Grief", runes: "Eth · Tir · Lo · Mal · Ral", base: "5-socket sword or axe", tier: "endgame", effect: "+340–400 damage and 20% Deadly Strike. The physical benchmark.", bestFor: "Berserk Barbarian", src: "110" },
+  { name: "Breath of the Dying", runes: "Vex · Hel · El · Eld · Zod · Eth", base: "6-socket weapon", tier: "endgame", effect: "Huge damage, life leech, +30 to all attributes.", bestFor: "Whirlwind Barbarian", src: "110" },
+  { name: "Oath", runes: "Shael · Pul · Mal · Lum", base: "4-socket sword, axe or mace", tier: "mid", effect: "Indestructible, 50% IAS, very high damage for the rune cost.", bestFor: "Fury Druid", src: "110" },
+  { name: "Death", runes: "Hel · El · Vex · Ort · Gul", base: "5-socket sword or axe", tier: "endgame", effect: "50% Crushing Blow and 50% Deadly Strike.", bestFor: "Smiter", src: "110" },
+  { name: "Kingslayer", runes: "Mal · Um · Gul · Fal", base: "4-socket sword or axe", tier: "endgame", effect: "33% Crushing Blow, 50% Open Wounds, +1 Vengeance.", bestFor: "Zealot", src: "110" },
+  { name: "Call to Arms", runes: "Amn · Ral · Mal · Ist · Ohm", base: "5-socket weapon", tier: "endgame", effect: "Battle Orders and Battle Command on swap.", bestFor: "Any class", src: "110" },
+  { name: "Heart of the Oak", runes: "Ko · Vex · Pul · Thul", base: "4-socket staff or mace", tier: "endgame", effect: "+3 skills, 40% FCR, resistances.", bestFor: "Any caster", src: "110" },
+  { name: "Crescent Moon", runes: "Shael · Um · Tir", base: "3-socket axe, sword or polearm", tier: "mid", effect: "-35% enemy lightning resistance and Static Field procs.", bestFor: "Nova Sorceress", src: "110" },
+  { name: "Lawbringer", runes: "Amn · Lem · Ko", base: "3-socket sword, hammer or scepter", tier: "mid", effect: "Sanctuary aura and Decrepify on striking.", bestFor: "Mercenary", src: "110" },
+  { name: "Beast", runes: "Ber · Tir · Um · Mal · Lum", base: "5-socket axe, scepter or hammer", tier: "endgame", effect: "Level 9 Fanaticism — for summoners and mercenaries.", bestFor: "Summoner Necromancer", src: "110" },
+  { name: "Last Wish", runes: "Jah · Mal · Jah · Sur · Jah · Ber", base: "6-socket sword, hammer or axe", tier: "endgame", effect: "Might aura, Life Tap and 20% Crushing Blow.", bestFor: "Mercenary", src: "110" },
+  { name: "Fury", runes: "Jah · Gul · Eth", base: "3-socket weapon", tier: "endgame", effect: "Fury, Open Wounds and very high damage.", bestFor: "Whirlwind Barbarian", src: "original" },
+  { name: "Silence", runes: "Dol · Eld · Hel · Ist · Tir · Vex", base: "6-socket weapon", tier: "endgame", effect: "+2 skills, 20% FHR, huge resistances.", bestFor: "Melee", src: "original" },
+  { name: "Hand of Justice", runes: "Sur · Cham · Amn · Lo", base: "4-socket weapon", tier: "endgame", effect: "-20% enemy fire resistance and Holy Fire.", bestFor: "Fire Sorceress", src: "110" },
+  { name: "Eternity", runes: "Amn · Ber · Ist · Sol · Sur", base: "5-socket melee weapon", tier: "endgame", effect: "Indestructible, Revive charges, cannot be frozen.", bestFor: "Melee", src: "d2r" },
+  { name: "Honor", runes: "Amn · El · Ith · Tir · Sol", base: "5-socket melee weapon", tier: "levelling", effect: "+1 skills, 25% Deadly Strike, life leech.", bestFor: "Melee", src: "original" },
+  { name: "Strength", runes: "Amn · Tir", base: "2-socket melee weapon", tier: "levelling", effect: "25% Crushing Blow and life leech for two runes.", bestFor: "Smiter", src: "original" },
+  { name: "Malice", runes: "Ith · El · Eth", base: "3-socket melee weapon", tier: "levelling", effect: "Prevent Monster Heal and Open Wounds — the cheap boss weapon.", bestFor: "Melee", src: "original" },
+  { name: "Black", runes: "Thul · Io · Nef", base: "3-socket club, hammer or mace", tier: "levelling", effect: "40% Crushing Blow. The cheapest Uber starter weapon.", bestFor: "Smiter", src: "original" },
+  { name: "King's Grace", runes: "Amn · Ral · Thul", base: "3-socket sword or scepter", tier: "levelling", effect: "+100% enhanced damage, attack rating and life leech.", bestFor: "Melee", src: "original" },
+  { name: "Passion", runes: "Dol · Ort · Eld · Lem", base: "4-socket weapon", tier: "mid", effect: "+1 Zeal and Berserk as oskills.", bestFor: "Zealot", src: "110" },
+  { name: "Voice of Reason", runes: "Lem · Ko · El · Eld", base: "4-socket sword or hammer", tier: "mid", effect: "Frozen Orb procs and cold damage.", bestFor: "Melee", src: "110" },
+  { name: "Sanctuary", runes: "Ko · Ko · Mal", base: "3-socket shield", tier: "mid", effect: "Huge defence against missiles and resistances.", bestFor: "Paladin", src: "110" },
+  { name: "Splendor", runes: "Eth · Lum", base: "2-socket shield", tier: "levelling", effect: "+1 skills, 20% FCR, magic find.", bestFor: "Any caster", src: "110" },
+  { name: "Exile", runes: "Vex · Ohm · Ist · Dol", base: "4-socket paladin shield", tier: "endgame", effect: "Defiance aura and Life Tap on striking.", bestFor: "Smiter", src: "110" },
+  { name: "Phoenix", runes: "Vex · Vex · Lo · Jah", base: "4-socket weapon or shield", tier: "endgame", effect: "Redemption aura and -28% enemy fire resistance.", bestFor: "Fire Sorceress", src: "110" },
+  { name: "Dream", runes: "Io · Jah · Pul", base: "3-socket helm or shield", tier: "endgame", effect: "Level 15 Holy Shock — the Dream paladin's engine.", bestFor: "Paladin", src: "110" },
+  { name: "Dragon", runes: "Sur · Lo · Sol", base: "3-socket body armour or shield", tier: "endgame", effect: "Level 14 Holy Fire and Strength.", bestFor: "Paladin", src: "110" },
+  { name: "Rift", runes: "Hel · Ko · Lem · Gul", base: "4-socket scepter or polearm", tier: "mid", effect: "Frozen Orb procs on striking.", bestFor: "Melee", src: "110" },
+  { name: "Chaos", runes: "Fal · Ohm · Um", base: "3-socket claw", tier: "endgame", effect: "Whirlwind on an assassin, plus cold damage.", bestFor: "Assassin", src: "110" },
+  { name: "Faith", runes: "Ohm · Jah · Lem · Eld", base: "4-socket bow", tier: "endgame", effect: "Level 12–15 Fanaticism and +skills.", bestFor: "Physical Bowazon", src: "110" },
+  { name: "Harmony", runes: "Tir · Ith · Sol · Ko", base: "4-socket bow", tier: "levelling", effect: "Vigor aura and elemental damage — the budget bow.", bestFor: "Any class", src: "110" },
+  { name: "Ice", runes: "Amn · Shael · Jah · Lo", base: "4-socket bow or crossbow", tier: "endgame", effect: "Holy Freeze aura and heavy cold damage.", bestFor: "Freezing Arrow Magezon", src: "110" },
+  { name: "Brand", runes: "Jah · Lo · Mal · Gul", base: "4-socket bow", tier: "endgame", effect: "Bone Spear and Exploding Arrow procs.", bestFor: "Physical Bowazon", src: "110" },
+  { name: "Wrath", runes: "Pul · Lum · Ber · Mal", base: "4-socket bow", tier: "endgame", effect: "Life Tap and Decrepify procs for a mercenary.", bestFor: "Mercenary", src: "110" },
+  { name: "Mist", runes: "Cham · Shael · Gul · Thul · Ith", base: "5-socket bow", tier: "endgame", effect: "Concentration aura, +3 skills and 100% pierce.", bestFor: "Physical Bowazon", src: "d2r" },
+  { name: "Edge", runes: "Tir · Tal · Amn", base: "3-socket bow", tier: "levelling", effect: "Thorns aura and cheaper vendor prices — the gambling bow.", bestFor: "Any class", src: "110" },
+  { name: "White", runes: "Dol · Io", base: "2-socket wand", tier: "mid", effect: "+3 Poison and Bone skills on top of the wand's own staffmods.", bestFor: "Bone Caster", src: "original" },
+  { name: "Nadir", runes: "Nef · Tir", base: "2-socket helm", tier: "levelling", effect: "Cheap defence and Cloak of Shadows charges.", bestFor: "Any class", src: "original" },
+  { name: "Delirium", runes: "Lem · Ist · Io", base: "3-socket helm", tier: "mid", effect: "+2 skills, 25% MF, and Delirium procs.", bestFor: "Any class", src: "110" },
+  { name: "Flickering Flame", runes: "Nef · Pul · Vex", base: "3-socket helm", tier: "endgame", effect: "+3 fire skills and -10–15% enemy fire resistance.", bestFor: "Fire Sorceress", src: "d2r" },
+  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters.", bestFor: "Fury Druid", src: "d2r" },
+  { name: "Plague", runes: "Cham · Shael · Um", base: "3-socket sword, dagger or claw", tier: "endgame", effect: "Cleansing aura, Lower Resist procs, -23% enemy poison resistance.", bestFor: "Assassin", src: "d2r" },
+  { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build.", bestFor: "Mosaic Assassin", src: "d2r" },
+  { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin.", bestFor: "Assassin", src: "d2r" },
+  { name: "Obedience", runes: "Hel · Ko · Thul · Eth · Fal", base: "5-socket polearm", tier: "mid", effect: "Crushing Blow and huge damage on a mercenary.", bestFor: "Mercenary", src: "110" },
+  { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler.", bestFor: "Nova Sorceress", src: "110" },
 ];
+/* What each base type in a recipe actually means. The rune checker prints the
+   note for every type a base names, because "body armour" is chest armour only
+   and the game treats a mace, a hammer and a club as three different types. */
+const BASE_TYPES = {
+  "body armour": "chest armour only: no helm, shield, gloves, boots or belt",
+  "helm": "a helm, cap or mask only",
+  "shield": "any shield, paladin shields included",
+  "paladin shield": "a paladin-only shield",
+  "sword": "a sword only",
+  "axe": "an axe only",
+  "mace": "a mace only, not a hammer or club",
+  "club": "a club only",
+  "hammer": "a hammer or maul only",
+  "scepter": "a scepter only",
+  "polearm": "a polearm only, not a spear",
+  "spear": "a spear only",
+  "staff": "a staff only",
+  "bow": "a bow only",
+  "crossbow": "a crossbow only",
+  "claw": "an assassin claw only",
+  "wand": "a wand only",
+  "dagger": "a dagger only",
+  "weapon": "any weapon: sword, axe, mace, polearm, staff, bow, wand, dagger or claw",
+  "melee weapon": "a hand weapon only: not a bow, crossbow or staff",
+};
 /* Where each recipe was checked. Every runeword row names one of these, and the
    metrics page links it, so a reader can follow a recipe back to its source. */
 const RUNEWORD_SOURCES = {
@@ -4797,6 +5145,47 @@ const CLASS_STARTERS = {
   }
 
 };
+
+/* The same class paths, asked the other way round: what do you want to be
+   doing? Each style lists the path cards it fits, by build id. The build fails
+   if a style names a card that does not exist, or if a card sits in no style. */
+const PLAYSTYLES = [
+  {
+    id: "ranged",
+    name: "Fight at range",
+    question: "Bows, javelins and thrown traps. The pack should die before it reaches you.",
+    detail: "Four paths. The Lightning Javazon and the Lightning Trapper reach Hell on shopped gear. Both bow builds want one specific weapon before they feel right.",
+    builds: ["javazon", "bowazon", "magezon", "trapper"],
+  },
+  {
+    id: "melee",
+    name: "Get in close",
+    question: "Swords, axes and claws. You want to be the one swinging.",
+    detail: "Eight paths. The Fury Druid and the Whirlwind Barbarian work as a first character; the Mosaic Assassin and the Smiter want a particular item first.",
+    builds: ["whirlwind", "fury-druid", "kicker", "zealot", "mosaic", "eldritch-blade", "smiter", "berserker"],
+  },
+  {
+    id: "army",
+    name: "Build an army",
+    question: "Minions that fight for you, so you never stand alone.",
+    detail: "Three paths. The Necromancer Summoner needs no gear at all; the Druid and the Warlock play the same idea their own way.",
+    builds: ["summoner", "zoo-druid", "demon-binder"],
+  },
+  {
+    id: "spells",
+    name: "Cast spells",
+    question: "Frost, fire, lightning, hammers or bone. The damage comes from a skill, not a swing.",
+    detail: "Eight paths. The Hammerdin and the Blizzard Sorceress clear Hell on the least gear; the rest want one item before they come together.",
+    builds: ["blizzard", "fire-sorc", "nova", "hammerdin", "bone-necro", "poison-nova", "wind-druid", "chaos-warlock"],
+  },
+  {
+    id: "farm",
+    name: "Farm one spot",
+    question: "One run, over and over, for gold and runes.",
+    detail: "One path. The Travincal Gold Barbarian is built to farm the High Council in Act III alone, run after run.",
+    builds: ["trav-barb"],
+  },
+];
 
 /* Base attributes and growth, from charstats.txt: level-1 life is hpadd + base vitality,
    level-1 mana is base energy. Per-level and per-point values are already divided by four. */

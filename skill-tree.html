@@ -91,8 +91,10 @@
       </p>
       <p class="muted" style="font-size:0.8rem;margin-top:14px">
         Skill names, levels, prerequisites and tree positions come from the Resurrected game data, including
-        the Warlock's three trees. The builder checks prerequisites and the 20-point cap; it does not
-        simulate +skills from gear, synergies or character level while you are still levelling.
+        the Warlock's three trees, and so do the synergies: pick a skill and the panel shows which skills
+        boost it, what your hard points in them give it, and which skills it boosts in turn. Only hard
+        points count in a synergy, so +skills from gear do not add to those numbers. The builder does not
+        simulate character level while you are still levelling.
       </p>
     </div>
   </section>
@@ -138,6 +140,7 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/d2s.js"></script>
+<script src="assets/js/synergies.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

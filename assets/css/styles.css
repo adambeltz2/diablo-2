@@ -461,7 +461,6 @@ code {
 }
 
 .hero-inner {
-  max-width: 760px;
   padding: 34px 0 38px;
   border-top: 1px solid rgba(201, 164, 95, 0.18);
   border-bottom: 1px solid rgba(201, 164, 95, 0.18);
@@ -500,7 +499,7 @@ code {
 .hero-lede {
   font-size: 1.08rem;
   color: #c6bcaa;
-  max-width: 60ch;
+  max-width: 68ch;
   margin-bottom: 34px;
 }
 
@@ -559,7 +558,6 @@ code {
   gap: 1px;
   border: 1px solid var(--gold-dim);
   background: rgba(201, 164, 95, 0.18);
-  max-width: 620px;
 }
 
 .hero-stats div {
@@ -982,9 +980,75 @@ code {
 
 /* ---------- rune checker ---------- */
 
+.rune-mode-row {
+  margin-bottom: 0;
+}
+
+/* original sigils, drawn from paths, so no game art is used */
+.rune-sigil {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  color: var(--gold-dim);
+  transition: color 0.15s ease;
+}
+
+.rune-sigil path,
+.rune-sigil-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* rune pictures in the metrics runeword table */
+.rw-rune {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.rw-rune .rune-sigil {
+  width: 17px;
+  height: 17px;
+}
+
+table.data td.rw-base {
+  min-width: 240px;
+}
+
+.rw-base strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.rw-base-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.rune-sigil-chip {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  vertical-align: -3px;
+}
+
+.rune-btn:hover .rune-sigil,
+.rune-btn.has .rune-sigil {
+  color: var(--gold-bright);
+}
+
 .rune-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 8px;
   margin: 18px 0 20px;
 }
@@ -993,7 +1057,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 5px;
   min-height: 44px;
   padding: 8px 10px;
   font-family: var(--body);
@@ -1023,15 +1087,50 @@ code {
   background: linear-gradient(180deg, #2a2218 0%, #17120e 100%);
 }
 
+/* remove mode: runes you do not hold cannot go down any further */
+.rune-grid.is-removing .rune-btn:not(.has) {
+  opacity: 0.4;
+}
+
+.rune-grid.is-removing .rune-btn.has:hover {
+  color: #e8b3a0;
+  border-color: rgba(217, 138, 92, 0.6);
+}
+
 .rune-count {
   font-size: 0.72rem;
   color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
 }
 
+.rune-btn .rune-sigil {
+  width: 20px;
+  height: 20px;
+}
+
 .rune-btn.has .rune-count::before {
   content: "×";
   color: var(--gold-dim);
+}
+
+@media (max-width: 600px) {
+  .rune-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+
+  .rune-btn {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+
+  .rune-btn .rune-sigil {
+    width: 18px;
+    height: 18px;
+  }
+
+  .rune-count {
+    font-size: 0.64rem;
+  }
 }
 
 .rune-stock-row {
@@ -1108,6 +1207,100 @@ code {
   display: inline-block;
   margin-left: 8px;
   color: #c98a5c;
+}
+
+/* what each recipe wants: a picture per rune, amber for the missing ones */
+.rune-intro {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.rune-needs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.rune-need {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 11px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.rune-need-name {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.rune-need-state {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.rune-need.is-missing {
+  border-color: rgba(217, 138, 92, 0.62);
+  background: rgba(217, 138, 92, 0.1);
+}
+
+.rune-need.is-missing .rune-sigil,
+.rune-need.is-missing .rune-need-state {
+  color: #e0a37a;
+}
+
+.rune-flag {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16100a;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.rune-effect {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.rune-base,
+.rune-steps,
+.rune-cube {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  max-width: 84ch;
+}
+
+.rune-label {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.rune-cube {
+  color: #c9b7a0;
+}
+
+.rune-cube .rune-label {
+  color: #e0a37a;
 }
 
 .search-input {
@@ -1252,6 +1445,12 @@ code {
   padding: 48px 0 72px;
 }
 
+.detail-grid > div {
+  /* a wide level table scrolls inside .table-wrap; without this the grid
+     track follows the table and the page grows sideways */
+  min-width: 0;
+}
+
 .detail-grid h2 {
   font-size: 1.32rem;
   margin: 0 0 16px;
@@ -1354,6 +1553,30 @@ code {
   font-family: var(--mono);
   font-size: 0.8rem;
   white-space: nowrap;
+}
+
+/* The level plan is four prose columns, so it scrolls inside its box on a
+   phone instead of squeezing each cell to a word a line. */
+.level-table {
+  min-width: 640px;
+  font-size: 0.86rem;
+}
+
+.level-table td:first-child {
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.level-table td:nth-child(2) {
+  font-family: inherit;
+  font-size: 0.86rem;
+  white-space: normal;
+}
+
+.level-table th:nth-child(1) {
+  width: 12%;
 }
 
 .gear-tiers {
@@ -1494,6 +1717,9 @@ code {
 
 .table-wrap {
   overflow-x: auto;
+  /* keep a wide table inside its own scroll box: without this the page itself
+     grows sideways when the table is wider than the screen */
+  contain: paint;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: rgba(12, 10, 9, 0.5);
@@ -1583,6 +1809,16 @@ table.data td.runes {
 
 .article table tr:last-child td {
   border-bottom: 0;
+}
+
+/* A wide guide table scrolls inside its own box on a phone instead of
+   pushing the whole page sideways. */
+@media (max-width: 720px) {
+  .article table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
 }
 
 /* ---------- metrics ---------- */
@@ -2600,6 +2836,106 @@ table.data td.runes {
   margin: 0;
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+/* What the selected skill does, and what its points stack with. */
+.skill-detail {
+  margin: 0 0 18px;
+  padding: 14px 18px 16px;
+  min-height: 148px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.skill-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 26px;
+}
+
+.skill-detail-col h4 {
+  margin: 12px 0 8px;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.skill-detail-col h4:first-child {
+  margin-top: 0;
+}
+
+.syn-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.syn-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(201, 164, 95, 0.08);
+}
+
+.syn-skill {
+  flex: 1 1 9ch;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+a.syn-skill:hover {
+  color: var(--gold-bright);
+}
+
+.syn-per {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.syn-now {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: #a9c08c;
+  white-space: nowrap;
+}
+
+.syn-now[data-zero] {
+  color: var(--muted);
+}
+
+.syn-none {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.syn-total {
+  margin: 9px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.syn-total strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .skill-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-detail {
+    min-height: 0;
+  }
 }
 
 .tree-grid {

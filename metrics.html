@@ -121,16 +121,27 @@
         <div class="filter-bar">
           <div id="runeword-filters" style="display:flex;flex-wrap:wrap;gap:10px" role="group" aria-label="Filter runewords by stage"></div>
           <label for="runeword-search" class="muted" style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase">Search</label>
-          <input class="search-input" id="runeword-search" type="search" placeholder="Name, rune, base, effect…" autocomplete="off">
+          <input class="search-input" id="runeword-search" type="search" placeholder="Name, rune, base, build, effect…" autocomplete="off">
           <span class="result-count" id="runeword-count" aria-live="polite"></span>
         </div>
         <div class="table-wrap" tabindex="0">
           <table class="data">
-            <thead><tr><th>Runeword</th><th>Runes (in order)</th><th>Base</th><th>What it does</th></tr></thead>
+            <thead><tr><th>Runeword</th><th>Runes (in order)</th><th>Base</th><th>Best for</th><th>What it does</th></tr></thead>
             <tbody id="runeword-rows"></tbody>
           </table>
         </div>
         <p class="muted" style="margin-top:16px;font-size:0.82rem">
+          <strong>Base</strong> is the item the runes go into. The socket count must be exact — a base with one
+          socket too many will not form the word — and the base name must be grey: normal or superior, never
+          magic, rare, set or unique. A type in the base column names what that word accepts, so a runeword for
+          <em>body armour</em> will not go into a helm.
+        </p>
+        <p class="muted" style="margin-top:12px;font-size:0.82rem">
+          <strong>Best for</strong> names the build or class that gets the most from the word. <em>Any class</em>
+          fits every character, <em>Any caster</em> means a spell build, <em>Melee</em> means a weapon build, and
+          <em>Mercenary</em> means it goes on your hireling rather than on you.
+        </p>
+        <p class="muted" style="margin-top:12px;font-size:0.82rem">
           Some runewords are ladder-only to create in the current season. Runes must be placed in the
           exact order listed. Every row links the source its recipe was checked against — the Arreat Summit
           for the classic words, Maxroll for the ones added in Resurrected. All 65 were checked on

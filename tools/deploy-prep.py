@@ -431,6 +431,13 @@ def build_rows(source: str) -> dict[str, dict]:
                     field_block(chunk, "breakpoints"),
                 )
             ],
+            "levels": [
+                {"band": a, "skills": b, "stats": c, "gear": d}
+                for a, b, c, d in re.findall(
+                    r'\{\s*band: "([^"]*)",\s*skills: "([^"]*)",\s*stats: "([^"]*)",\s*gear: "([^"]*)"\s*\}',
+                    field_block(chunk, "levels"),
+                )
+            ],
             "sunder": {
                 "charm": (re.search(r'charm: "([^"]*)"', field_block(chunk, "sunder")) or [None, ""])[1],
                 "why": (re.search(r'why: "([^"]*)"', field_block(chunk, "sunder")) or [None, ""])[1],
@@ -764,6 +771,16 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
             ("endgame", "High", "The finished character."),
         )
     )
+    levels = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (
+            html.escape(row.get("band", "")),
+            html.escape(row.get("skills", "")),
+            html.escape(row.get("stats", "")),
+            html.escape(row.get("gear", "")),
+        )
+        for row in rows.get("levels", [])
+    )
     steps = "".join("<li>%s</li>" % html.escape(step) for step in rows.get("playstyle", []))
     pros = "".join("<li>%s</li>" % html.escape(item) for item in rows.get("pros", []))
     cons = "".join("<li>%s</li>" % html.escape(item) for item in rows.get("cons", []))
@@ -814,6 +831,13 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
         '<div class="detail-block"><h2>Skill plan</h2>'
         '<table class="skill-table"><thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead>'
         "<tbody>" + skills + "</tbody></table></div>"
+        '<div class="detail-block"><h2>Level by level</h2>'
+        '<p class="tier-lede">Every level gives one skill point and five stat points, plus the quest skill '
+        "points. The skill column spends them in the order the plan above sets out. The gear column is the "
+        "tier you should be wearing in that band.</p>"
+        '<div class="table-wrap"><table class="skill-table level-table">'
+        '<thead><tr><th>Levels</th><th>Skill points</th><th>Stat points</th><th>Gear</th></tr></thead>'
+        "<tbody>" + levels + "</tbody></table></div></div>"
         '<div class="detail-block"><h2>Gear by tier</h2>'
         '<p class="tier-lede">Minimal is what the build needs to function. Medium is comfortable Hell farming. '
         "High is the finished character — the version you are working toward. "
@@ -2021,6 +2045,16 @@ def check(
                 problems.append("data.js has no RUNEWORD_SOURCES")
             if len(rows) < 40:
                 problems.append("RUNEWORDS has %d rows, not the site's list" % len(rows))
+            # and every runeword says who it is for: a class, a build on this
+            # site, or one of the four labels the metrics page explains.
+            order = re.search(r"const CLASS_ORDER = \[(.*?)\];", source_data, re.S)
+            classes = set(re.findall(r'"([^"]+)"', order.group(1))) if order else set()
+            generic = {"Any class", "Any caster", "Mercenary", "Melee"}
+            build_names = set()
+            if "const BUILDS = [" in source_data:
+                b_start = source_data.index("const BUILDS = [")
+                b_block = source_data[b_start : source_data.index("\n];", b_start)]
+                build_names = set(re.findall(r'^    name: "([^"]+)"', b_block, re.M))
             for name, rest in rows:
                 match = re.search(r'src: "([^"]*)"', rest)
                 if not match:
@@ -2028,6 +2062,18 @@ def check(
                 elif match.group(1) not in known:
                     problems.append(
                         "runeword %s names the unknown source %r" % (name, match.group(1))
+                    )
+                best = re.search(r'bestFor: "([^"]*)"', rest)
+                if not best:
+                    problems.append("runeword %s does not say what it is best for" % name)
+                elif (
+                    best.group(1) not in generic
+                    and best.group(1) not in classes
+                    and best.group(1) not in build_names
+                ):
+                    problems.append(
+                        "runeword %s is best for %r, which is not a class, a build or a known label"
+                        % (name, best.group(1))
                     )
 
         # a class path only links builds of its own class, and no build page is
@@ -2057,6 +2103,33 @@ def check(
                 problems.append(
                     "build %s is not linked from a path, a chronicle or a guide" % entry_id
                 )
+
+        # the play styles are the other way into the same paths: every card a
+        # style names must sit on a class path, and every card must sit in one
+        # style, or a reader who starts from "melee" never sees that build
+        marker = "const PLAYSTYLES = ["
+        if marker not in source_data:
+            problems.append("data.js has no PLAYSTYLES")
+        else:
+            start = source_data.index(marker)
+            block = source_data[start : source_data.index("\n];", start)]
+            style_ids = re.findall(r'^    id: "([^"]+)"', block, re.M)
+            if len(set(style_ids)) != len(style_ids):
+                problems.append("PLAYSTYLES repeats a style id")
+            listed: list[str] = []
+            for chunk in re.findall(r"builds: \[([^\]]*)\]", block):
+                listed += re.findall(r'"([^"]*)"', chunk)
+            card_ids = {entry for ids in paths.values() for entry in ids}
+            for build_id in listed:
+                if build_id not in card_ids:
+                    problems.append(
+                        "a play style names %r, which is not a card on a class path" % build_id
+                    )
+            for build_id in sorted(card_ids - set(listed)):
+                problems.append("no play style offers the %r path" % build_id)
+            for build_id in sorted(set(listed)):
+                if listed.count(build_id) > 1:
+                    problems.append("the play styles list %r more than once" % build_id)
 
     # every build names one sunder charm, and it is a charm that breaks one of
     # the damage types the build actually deals: the field says which immunity
@@ -2096,6 +2169,19 @@ def check(
             problems.append("build %s is missing a gear tier in data.js" % entry_id)
         if not rows.get("stats", {}).get("plan"):
             problems.append("build %s has no stat plan in data.js" % entry_id)
+        # the level plan is what a reader follows while levelling: five bands
+        # that cover 1 to 99, each with a skill spend, a stat spend and gear
+        plan = rows.get("levels", [])
+        if len(plan) != 5:
+            problems.append("build %s has %d level bands, not 5" % (entry_id, len(plan)))
+        else:
+            bands = [row.get("band") for row in plan]
+            if bands != ["1–11", "12–23", "24–41", "42–74", "75–99"]:
+                problems.append("build %s has the level bands %r" % (entry_id, bands))
+            for row in plan:
+                if not all(row.get(key) for key in ("skills", "stats", "gear")):
+                    problems.append("build %s has an empty level-plan cell" % entry_id)
+                    break
         # Probe the markup, not the words: a skill name also appears in the
         # overview prose, so a plain substring test would pass without a table.
         probes = ["<td>%s</td>" % html.escape(rows["skills"][0]["name"])] if rows.get("skills") else []

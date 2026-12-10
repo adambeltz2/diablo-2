@@ -12,6 +12,25 @@ Workers static assets on `metamoo.solorpgdungeon.com`, configured by
 `wrangler.jsonc` and deployed automatically by Workers Builds on every push to
 `main`. `DEPLOY.md` is the full runbook.
 
+## After a change: test, commit, push
+
+A push to `main` deploys the live site. That is the normal end of a change, so a
+finished change is not left sitting in the working tree.
+
+- Test the change first: run the build above (and look at the page when it is a
+  visible change). A green build plus a look at the page is enough.
+- Then commit and push to `main`. Do not ask for approval for a normal change:
+  text, data, styles, a new guide or build, a new page, a small fix.
+- Never push a failing build. Fix the cause first.
+- One commit per change. The message says why, not only what.
+- If a push is rejected, fetch and merge (`cloud_git` pull), then push again.
+  Never force push and never rewrite history.
+
+Ask first, and do not push, when the change is hard to undo or changes who can
+reach the site: deleting content, branches or the repository; changing DNS,
+the domain, Cloudflare settings or secrets; anything that spends money; a
+history rewrite; a change to the deploy pipeline itself.
+
 ## Preview locally
 
 ```bash
@@ -58,8 +77,8 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   `/build/<id>`, `/guide/<id>`, `/chronicle/<id>` — with its own title,
   description, canonical, Open Graph tags and full content, all generated from
   `data.js`. Guides carry their whole article (`body` is already finished HTML);
-  builds carry the skill table, gear tiers, playstyle, strengths, weaknesses,
-  stat plan, breakpoints, the sunder charm and field notes; chronicles carry the sheet, every
+  builds carry the skill table, the level-by-level table, gear tiers, playstyle,
+  strengths, weaknesses, stat plan, breakpoints, the sunder charm and field notes; chronicles carry the sheet, every
   chapter and the closing. Each of those pages is marked `data-static="1"`, so
   `app.js` stands down and the browser does not re-render what is already in the
   file. `app.js` still reads the id from the path and falls back to `?b=` / `?g=`
@@ -130,9 +149,15 @@ dispatches on that attribute and renders the page body.
 - A build object carries `id`, `name`, `class`, `archetype`, `damage[]`,
   `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
   `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `sunder{charm,why}`,
-  `playstyle[]`, `pros[]`, `cons[]`, `tips[]`. The `charm` must be one of
+  `playstyle[]`, `pros[]`, `cons[]`, `tips[]`, `levels[]`. The `charm` must be one of
   `SUNDERS` and must break one of the build's `damage` types; it shows in its own
   panel on the build page.
+- `levels` is the level-by-level plan: exactly five rows, bands `1–11`, `12–23`,
+  `24–41`, `42–74`, `75–99`, each with `band`, `skills`, `stats` and `gear`. It
+  renders as the Level by level table after the skill plan and mirrors the
+  build's own `skills` order, `stats.plan` and gear tiers — no new items or
+  numbers. Each row is one line so the build parser can read it; the build fails
+  on a missing band, a wrong band name or an empty cell.
 - A guide's `body` is a backtick template literal of finished HTML, indented six
   spaces and closed by a line with four spaces and a backtick. The build copies it
   into `/guide/<id>` unchanged and rewrites its links like any other, so links
@@ -148,8 +173,22 @@ dispatches on that attribute and renders the page body.
   card then says there is no build page yet and points at the skill-tree builder
   — so use them when that path has no finished build page.
 - Reference data: `FCR_TABLES`, `FHR_TABLES`, `IAS_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
-  `RUNE_FARMING`, `SUNDERS`, `AREAS`. The skill tree and planner read
+  `RUNE_FARMING`, `SUNDERS`, `AREAS`. Every `RUNEWORDS` row carries `bestFor`: a
+  class from `CLASS_ORDER`, a build `name` from `BUILDS`, or one of the four
+  labels the metrics page explains (`Any class`, `Any caster`, `Melee`,
+  `Mercenary`). The build fails on anything else, so a new runeword needs one. The skill tree and planner read
   `SKILL_TREES`, `SKILL_SLOTS` and `CLASS_STATS`.
+- A `RUNEWORDS` row's `base` is `<n>-socket <type>`, with several types joined
+  by ` or `. The rune checker splits it and adds the matching note from
+  `BASE_TYPES` (`body armour` means chest armour only; a mace, hammer and club
+  are three types), so a new base type needs a note there. The checker also
+  draws its own rune marks from `RUNE_STROKES` in `app.js` — never game art.
+- Skill synergies are not in `data.js`: `assets/js/synergies.js` holds them, and
+  `tools/build-synergies.py` writes that file from the game's own `skills.txt`
+  (the `EDmgSymPerCalc` / `ELenSymPerCalc` columns and their `Param` values).
+  Run the script after a patch that changes skills; it stops if a skill name in
+  `SKILL_TREES` has no row, so a renamed skill needs an entry in its `ALIASES`.
+  Never type a synergy percentage by hand.
 - Class names are the eight in `CLASS_ORDER`; art is
   `assets/img/classes/<class lowercase>.jpg`. Images are original
   illustrations, not Blizzard assets, and the cards rely on their `width` and
