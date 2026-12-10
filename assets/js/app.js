@@ -2154,7 +2154,7 @@
                   '<tr><td class="strong">' + esc(r.name) +
                   (r.ladder
                     ? ' <span class="rw-ladder" title="Where this recipe can be made">' +
-                      (r.ladder === "off" ? "Non-Ladder only" : "Ladder only") +
+                      (r.ladder === "off" ? "Non-Ladder only" : "Ladder only, base game") +
                       "</span>"
                     : "") +
                   "</td>" +

@@ -2361,7 +2361,19 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     (
         "guide/numbers.html",
         "Mania, Hysteria, Metamorphosis, Ground, Temper, Hearth, Cure and Bulwark",
-        "the eight runewords still Ladder-only since 3.3",
+        "the eight runewords 3.3 held back in the base game",
+        CLAIM_CHECKED,
+    ),
+    (
+        "guide/numbers.html",
+        "Sources disagree about those eight, so this page names both",
+        "the stated disagreement on the eight Ladder recipes",
+        CLAIM_CHECKED,
+    ),
+    (
+        "guide/numbers.html",
+        "Ladder and Non-Ladder both; owning the expansion lifts the lock",
+        "the expansion reading of the eight Ladder recipes",
         CLAIM_CHECKED,
     ),
     ("guide/numbers.html", "Non-Ladder only", "Mosaic's ladder rule", CLAIM_CHECKED),

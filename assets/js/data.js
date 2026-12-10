@@ -2845,7 +2845,7 @@ const GUIDES = [
         <li><strong>Offline single player can make the season recipes.</strong> A solo self-found run is not locked out of them by being offline.</li>
         <li><strong>Flickering Flame</strong> arrived in 2.4 as a ladder recipe and became craftable in non-ladder online play in 2.6.</li>
         <li><strong>Mosaic</strong> arrived in 2.6. It is the odd one: it cannot be made on ladder at all now, and it can be made in non-ladder and offline play. The whole Mosaic Assassin build depends on that.</li>
-        <li><strong>Metamorphosis, Cure, Bulwark, Mania, Hysteria, Ground, Temper and Hearth</strong> were rebalanced in the 3.3 era and held to ladder and offline play, while the rest of the season rollover opened up for non-ladder characters.</li>
+        <li><strong>Metamorphosis, Cure, Bulwark, Mania, Hysteria, Ground, Temper and Hearth</strong> were rebalanced in the 3.3 era and held to ladder play in the base game, while the rest of the season rollover opened up for non-ladder characters. Sources disagree about what the expansion does to those eight; the <a href="guide.html?g=numbers#ladder-rules">register</a> sets out both readings.</li>
         <li><strong>Some recipes still need a ladder character.</strong> The list is not worth memorising, because it changes with the season. Check the runeword's own entry in the game before you spend the runes.</li>
       </ul>
       <p>The recipes themselves, with the runes in order, are on the <a href="metrics.html#runewords">runewords tab</a>. Where each rune comes from is in <a href="guide.html?g=rune-farming">the rune farming guide</a>.</p>
@@ -3196,12 +3196,16 @@ const GUIDES = [
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Rule</th><th>Value</th><th>Checked against</th></tr></thead>
         <tbody>
-          <tr><td class="strong">Still Ladder-only since 3.3</td><td>eight recipes: Mania, Hysteria, Metamorphosis, Ground, Temper, Hearth, Cure and Bulwark</td><td>3.4</td></tr>
+          <tr><td class="strong">Eight recipes, base game</td><td>Mania, Hysteria, Metamorphosis, Ground, Temper, Hearth, Cure and Bulwark are Ladder only</td><td>3.4</td></tr>
+          <tr><td class="strong">The same eight, with Reign of the Warlock</td><td>Ladder and Non-Ladder both; owning the expansion lifts the lock</td><td>3.4</td></tr>
           <tr><td class="strong">Freed from Ladder in 3.3</td><td>every other recipe in the runeword table</td><td>3.3</td></tr>
           <tr><td class="strong">Mosaic</td><td>Non-Ladder only; it cannot be made on Ladder</td><td>3.4</td></tr>
           <tr><td class="strong">Eternity's 3.4 version</td><td>Ladder and offline only; a Non-Ladder copy keeps the old numbers</td><td>3.4</td></tr>
         </tbody>
       </table></div>
+      <p><strong>Sources disagree about those eight, so this page names both.</strong> This site quotes the trackers that separate the two game versions. <a href="https://d2runewizard.com/ladder">D2Runewizard's ladder list</a> marks all eight Ladder only under Diablo II: Resurrected, and Ladder and Non-Ladder under Reign of the Warlock, and its summary puts the same rule in a sentence: Ladder-only &ldquo;but craftable in Non-Ladder if you own Reign of the Warlock&rdquo;. <a href="https://diablo2.io/runewords">diablo2.io</a> writes it on each recipe the same way: still Ladder only in the base game, and able to be made in Non-Ladder on Reign of the Warlock.</p>
+      <p>Two other readings of the same patch are in circulation. Season 15 write-ups such as <a href="https://diablofilter.com/news/ladder-season-15-arrives-with-patch-3-3">DiabloFilter</a> say the eight runewords moved to Non-Ladder and stop there, which holds only if you own the expansion. <a href="https://d2rwiki.com/guides/season-15-patch-notes">D2R Wiki</a> says they stay Ladder-exclusive with no exception, which holds only if you do not. Blizzard's own <a href="https://news.blizzard.com/en-us/article/24296140/diablo-ii-resurrected-ladder-season-15-has-concluded">3.3 notes</a> do not settle it: one paragraph lists the eight under previous Ladder-only items that become available in Non-Ladder, and the next line says items that were changed are Ladder only.</p>
+      <p>What this means at the keyboard: on the base game, plan a Ladder character for any of the eight. With the expansion, a Non-Ladder character can make them too. Check the recipe in your own game before you spend the runes — that is one click and it settles the question for your copy.</p>
       <p>Ladder status is the second thing that goes stale: a recipe is craftable somewhere, but the season decides where. The <a href="metrics.html#runewords">runeword table</a> tags the two recipes whose status this site states, and leaves every other row to the rule above.</p>
 
       <h2>Items a patch rebuilt</h2>
@@ -3477,7 +3481,7 @@ const RUNEWORDS = [
   { name: "Nadir", runes: "Nef · Tir", base: "2-socket helm", tier: "levelling", effect: "Cheap defence and Cloak of Shadows charges.", bestFor: "Any class", src: "original" },
   { name: "Delirium", runes: "Lem · Ist · Io", base: "3-socket helm", tier: "mid", effect: "+2 skills, 25% MF, and Delirium procs.", bestFor: "Any class", src: "110" },
   { name: "Flickering Flame", runes: "Nef · Pul · Vex", base: "3-socket helm", tier: "endgame", effect: "+3 fire skills and -10–15% enemy fire resistance.", bestFor: "Fire Sorceress", src: "d2r" },
-  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters. Ladder and offline only.", bestFor: "Fury Druid", src: "d2r", ladder: "only" },
+  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters. Ladder only in the base game; Ladder and Non-Ladder with Reign of the Warlock.", bestFor: "Fury Druid", src: "d2r", ladder: "only" },
   { name: "Plague", runes: "Cham · Shael · Um", base: "3-socket sword, dagger or claw", tier: "endgame", effect: "Cleansing aura, Lower Resist procs, -23% enemy poison resistance.", bestFor: "Assassin", src: "d2r" },
   { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build. Non-Ladder only.", bestFor: "Mosaic Assassin", src: "d2r", ladder: "off" },
   { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin.", bestFor: "Assassin", src: "d2r" },
@@ -3604,6 +3608,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
 const UPDATES = [
   {
     date: "2026-12-10",
+    title: "The Ladder rule, two ways",
+    body: "The register said eight recipes are Ladder-only. That holds in the base game only: with Reign of the Warlock they can be made in Non-Ladder. The page now states both readings and names the sources that differ.",
+    link: "guide.html?g=numbers#ladder-rules",
+    label: "Ladder and item versions"
+  },
+  {
+    date: "2026-12-10",
     title: "A guard on the numbers",
     body: "The build now fails when a guarded number changes, or when a claim was last checked before the live patch shipped. A stale figure stops the deploy instead of reaching a reader.",
     link: "guide.html?g=numbers",
@@ -3619,7 +3630,7 @@ const UPDATES = [
   {
     date: "2026-12-10",
     title: "Ladder rules in one place",
-    body: "3.3 kept eight runewords Ladder-only and freed the rest. Mosaic is the exception: it can be made in Non-Ladder only. The register now states both rules.",
+    body: "3.3 freed most recipes for Non-Ladder and held eight back. Those eight are Ladder only in the base game. Mosaic is the other exception: it can be made in Non-Ladder only. The register states both rules.",
     link: "guide.html?g=numbers#ladder-rules",
     label: "Ladder and item versions"
   },
