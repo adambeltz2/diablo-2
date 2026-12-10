@@ -2003,7 +2003,7 @@ const GUIDES = [
   {
     id: "sunders",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-10",
     title: "Immunities and Sunder Charms",
     category: "Mechanics",
     readTime: 6,
@@ -2013,6 +2013,7 @@ const GUIDES = [
       <h2>What a sunder actually does</h2>
       <p>A sunder charm does not remove resistance — it caps it. If a monster is immune to the charm's damage type, its resistance is set to <strong>95%</strong> instead of 100% or more. You are still doing almost nothing to it, but you are doing something, and that something can be amplified by -% enemy resistance from Cold Mastery, Conviction, Lower Resist and gear.</p>
       <p>Order matters. The sunder applies first, then your -% resistance effects apply in full because the monster is no longer immune. That is why a sunder plus Cold Mastery is transformative and a sunder alone is not.</p>
+      <p>The exact values, with the patch each was checked against, are in <a href="guide.html?g=numbers">the numbers page</a>.</p>
       <h2>The six charms</h2>
       <table>
         <thead><tr><th>Charm</th><th>Breaks</th><th>Penalty to you</th></tr></thead>
@@ -2027,7 +2028,7 @@ const GUIDES = [
       </table>
       <h2>How to get one</h2>
       <ul>
-        <li>They only drop in <strong>Terror Zones on Hell difficulty</strong>, and only from Champion, Unique, Super Unique or Boss monsters.</li>
+        <li>They drop in <strong>Hell Terror Zones</strong>. Since the Reign of the Warlock era the charm that drops is the <strong>Latent</strong> version, which you upgrade into the finished charm; patch 3.2 let magic find pull one from any monster, and patch 3.3 raised the minimum drop level to 75.</li>
         <li>They require <strong>character level 75</strong> to equip.</li>
         <li>They take up three inventory slots, like any grand charm.</li>
       </ul>
@@ -3124,6 +3125,84 @@ const GUIDES = [
     `
   },
   {
+    id: "numbers",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    title: "Numbers, and the patch they were checked on",
+    category: "Mechanics",
+    readTime: 7,
+    summary: "The patch-sensitive numbers this site relies on — resistance penalties, Terror Zone caps, sunder values — each with the patch and the source it was checked against.",
+    body: `
+      <p>Every number on this site can go stale. A patch halves a timer, moves a cap or changes what a charm does, and a guide that keeps the old figure costs you an evening. This page holds the ones that change, in one place, with the patch each was checked against.</p>
+      <p>Everything below was checked against <strong>patch 3.4</strong>, released on 9 November 2026, which was the live patch when this page was written. Where a value changed in an earlier patch, the row names that patch as well, so you can tell a stale guide from a current one.</p>
+
+      <h2>Difficulty and resistance</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Number</th><th>Value</th><th>Checked against</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Resistance penalty, Normal</td><td>0%</td><td>3.4 · unchanged since 2.5</td></tr>
+          <tr><td class="strong">Resistance penalty, Nightmare</td><td>−40%</td><td>3.4 · unchanged since 2.5</td></tr>
+          <tr><td class="strong">Resistance penalty, Hell</td><td>−100%</td><td>3.4 · unchanged since 2.5</td></tr>
+          <tr><td class="strong">Maximum resistance</td><td>75% by default, up to 95% from gear and skills</td><td>3.4</td></tr>
+          <tr><td class="strong">Physical damage reduction</td><td>capped at 50%</td><td>3.4</td></tr>
+          <tr><td class="strong">Immunity</td><td>any resistance over 100%</td><td>3.4</td></tr>
+        </tbody>
+      </table></div>
+      <p>The three penalties stack in the order the game applies them, so they are not added to each other: normal difficulty has no penalty, Nightmare takes 40, Hell takes 100. A character showing the 75% cap in Nightmare therefore carries 115 raw resistance and enters Hell at +15%. That is why the <a href="guide.html?g=hardcore">hardcore guide</a> treats the first Hell session as a gear check.</p>
+
+      <h2>Terror Zones</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Number</th><th>Value</th><th>Checked against</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Rotation</td><td>every 30 minutes</td><td>3.0 changed it from every hour</td></tr>
+          <tr><td class="strong">Monster level, normal</td><td>the creating character's level +2</td><td>3.4</td></tr>
+          <tr><td class="strong">Monster level, champions</td><td>+4</td><td>3.4</td></tr>
+          <tr><td class="strong">Monster level, uniques</td><td>+5</td><td>3.4</td></tr>
+          <tr><td class="strong">Cap, Normal</td><td>45 / 47 / 48</td><td>3.4</td></tr>
+          <tr><td class="strong">Cap, Nightmare</td><td>71 / 73 / 74</td><td>3.4</td></tr>
+          <tr><td class="strong">Cap, Hell</td><td>96 / 98 / 99</td><td>3.4</td></tr>
+          <tr><td class="strong">Unlock</td><td>the Baal kill in that difficulty, per character</td><td>3.4</td></tr>
+          <tr><td class="strong">Offline and online</td><td>two separate schedules</td><td>2.6 added offline zones</td></tr>
+        </tbody>
+      </table></div>
+      <p>The rotation figure is the one that catches out old guides. It was hourly from 2.5 until the Reign of the Warlock expansion, and it has been thirty minutes since. A guide that says an hour is not wrong about the past — it is wrong about now. The <a href="guide.html?g=terror-zones">Terror Zone guide</a> covers what to do with the timer.</p>
+
+      <h2>Sunder charms</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Number</th><th>Value</th><th>Checked against</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Immune monster's resistance</td><td>set to 95%</td><td>3.4 · since 2.5</td></tr>
+          <tr><td class="strong">Fire, cold, lightning and poison penalty</td><td>−70% to −90% resistance</td><td>3.4</td></tr>
+          <tr><td class="strong">Magic penalty, Black Cleft</td><td>−45% to −65% resistance</td><td>3.4</td></tr>
+          <tr><td class="strong">Physical penalty, Bone Break</td><td>+10% to +20% damage taken</td><td>3.4 · see the open question below</td></tr>
+          <tr><td class="strong">Required character level</td><td>75</td><td>3.4</td></tr>
+          <tr><td class="strong">Conviction and Lower Resist after a sunder</td><td>one fifth effectiveness</td><td>3.4 · since 2.5</td></tr>
+          <tr><td class="strong">Cold Mastery after a sunder</td><td>one fifth effectiveness</td><td>player testing · no patch note found</td></tr>
+          <tr><td class="strong">Where they drop</td><td>Hell Terror Zones, as Latent charms you upgrade; magic find counts since 3.2; minimum drop level 75 since 3.3</td><td>3.4</td></tr>
+        </tbody>
+      </table></div>
+      <p>The 95% figure is the part people get wrong. A sunder does not remove immunity; it puts the monster at 95% resistance, and then your -% enemy resistance effects apply at their reduced effectiveness. The <a href="guide.html?g=sunders">sunder guide</a> explains the order.</p>
+
+      <h2>What this page does not cover</h2>
+      <p>Breakpoints and rune recipes are not here. They change slowly and each page states its own date, so the guide that uses a number also carries it. No patch note I found between 3.0 and 3.4 changes a breakpoint table or a runeword recipe. If you find one that does, the guide that quotes it is the page that needs the edit.</p>
+
+      <h2>Two numbers still open</h2>
+      <ul>
+        <li><strong>Bone Break's upper bound.</strong> Blizzard's 2.5 notes say physical damage taken increases by 10% to 30%. The live item rolls 10% to 20%, and no patch note explains the difference. This site quotes the item: 10% to 20%. Plan for 20% and you cannot be caught short.</li>
+        <li><strong>Whether the original charms still drop.</strong> The classic rule was champions, uniques, super uniques and bosses in Hell Terror Zones. Since 3.0 the charm that drops is the Latent version, and 3.2 let magic find bring one from any monster. Sources still disagree about the originals in the Reign of the Warlock era, so treat a Latent charm as the reliable source and do not plan a run around a specific boss drop.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded">Blizzard: Ladder Season Two</a> — Terror Zones, the level cap table and the six sunder charms.</li>
+        <li><a href="https://news.blizzard.com/en-us/article/24243863/rain-annihilation-in-reign-of-the-warlock">Blizzard: Reign of the Warlock</a> — "changing every 30 minutes rather than every hour".</li>
+        <li><a href="https://news.blizzard.com/en-us/article/24296140/diablo-ii-resurrected-ladder-season-15-coming-soon">Blizzard: Season 15 notes (3.3)</a> — the Latent sunder minimum drop level and the magic find rules.</li>
+        <li><a href="https://maxroll.gg/d2/resources/damage-reductions">Maxroll: damage reductions</a> — the resistance penalties, the 75% cap and the 95% ceiling.</li>
+      </ul>
+      <p>If a number here disagrees with the game in front of you, the game is right. Tell me on the site's issue tracker and I will change this page, not the source that saved me the trouble.</p>
+    `
+  },
+  {
     id: "terror-zones",
     published: "2026-12-09",
     updated: "2026-12-10",
@@ -3168,7 +3247,7 @@ const GUIDES = [
 
       <h2>Sunder charms</h2>
       <p>Sunder charms drop in Hell Terror Zones only, from champions, uniques, super uniques and bosses, and they need character level 75 to equip. A Terror Zone in Normal or Nightmare pays experience and nothing else, which is worth knowing before you spend an evening there looking for a charm.</p>
-      <p>Read <a href="guide.html?g=sunders">the sunder charm guide</a> before you wear one. Each charm cuts your own resistance to the damage type it breaks, and no amount of clear speed is worth a death to a cold wave you did not see coming.</p>
+      <p>Every value on this page, and the patch it was checked against, is in <a href="guide.html?g=numbers">the numbers page</a>. Read <a href="guide.html?g=sunders">the sunder charm guide</a> before you wear one. Each charm cuts your own resistance to the damage type it breaks, and no amount of clear speed is worth a death to a cold wave you did not see coming.</p>
 
       <h2>Which zone to run</h2>
       <ul>
