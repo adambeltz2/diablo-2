@@ -1993,6 +1993,7 @@ const GUIDES = [
       <p>Quest through Nightmare normally. Nightmare Countess is the best mid-rune source in the game, Nightmare Andariel and Mephisto drop the gear that carries you into Hell, and Nightmare Baal's minion waves are the standard 60–75 grind — run them alone, at the highest player count you can clear fast. This is the band where you finish your starter runewords and your resistances.</p>
       <h2>Levels 70+: Hell and the real game</h2>
       <p>Enter Hell at 70 if your resistances are positive and you have a plan for immunities. The first priority is reaching 75 so you can equip a sunder charm, then finding the Terror Zones and level 85 areas your build can actually clear. See the metrics page for the area list and the farming guide for target selection.</p>
+      <p>Most of the time you lose from here is walking. <a href="guide.html?g=maps">Reading the maps</a> gives the move to make in each area of every act, and says which layouts are random and cannot be read.</p>
       <h3>Respecs</h3>
       <p>You get one free respec per difficulty from the Den of Evil quest, and unlimited respecs afterwards by cubing a Token of Absolution. Do not spend the free ones casually — but do not hoard them either. A build that is not working in Hell is worse than a respec.</p>
       <h3>Larzuk's socket quest</h3>
@@ -2862,7 +2863,7 @@ const GUIDES = [
   {
     id: "drop-locations",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-10",
     title: "Where your gear actually drops",
     category: "Gear",
     readTime: 9,
@@ -2929,6 +2930,7 @@ const GUIDES = [
       <h2>Putting it together</h2>
       <p>A practical solo route is Andariel for rings, Mephisto for everything else that is mid-tier, Chaos Sanctuary or a level 85 area for the top of the table, and whatever Terror Zone is up when you want experience or a sunder charm.</p>
       <p>Each build page names the items it wants, so <a href="builds.html">pick a build</a> and read its gear tiers before you plan a route. The <a href="metrics.html#areas">areas tab</a> has the level 85 list with waypoints.</p>
+      <p>Every target above is a walk as well as a fight. <a href="guide.html?g=maps">Reading the maps</a> gives the way through the areas that have one — the Durance of Hate, the Chaos Sanctuary, the Worldstone Keep — and says which layouts are random.</p>
     `
   },
 {
