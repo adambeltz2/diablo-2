@@ -103,6 +103,15 @@
   line-height: 1.45;
 }
 
+/* The row is already 44px tall, but an 18px tick is a miss for a thumb. */
+@media (pointer: coarse) {
+  .keep-item input {
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
+  }
+}
+
 .keep-name {
   display: block;
   color: var(--text-strong);

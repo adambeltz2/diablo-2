@@ -4058,6 +4058,11 @@ a.syn-skill:hover {
     display: inline-flex;
     align-items: center;
   }
+
+  /* Planner: the stat fields. An 18px box is a miss for a thumb. */
+  .bp-input {
+    min-height: 44px;
+  }
 }
 
 /* ---------- not-found search ---------- */

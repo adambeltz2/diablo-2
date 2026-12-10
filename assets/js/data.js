@@ -1859,7 +1859,7 @@ const GUIDES = [
   {
     id: "difficulty-gates",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-10",
     title: "Normal, Nightmare, Hell: when to move",
     category: "Progression",
     readTime: 7,
@@ -1894,7 +1894,7 @@ const GUIDES = [
       </ul>
 
       <h2>Nightmare → Hell: leave at 65–72</h2>
-      <p>Hell carries a −100% resistance penalty, which means a character sitting at 75% in Nightmare walks in at −25%. That penalty is the difficulty. Do not enter Hell with negative fire, cold and lightning and expect potions to solve it.</p>
+      <p>Hell carries a −100% resistance penalty, and Nightmare already carries −40% underneath it. Those penalties are hidden: the panel shows the capped number, so a character at the 75% cap in Nightmare is holding 115 raw resistance and walks into Hell at <strong>+15%</strong>. Check your resistances the moment you arrive, because +15% is thin, and every cursed or extra-strong pack eats into it. Do not enter Hell with negative fire, cold and lightning and expect potions to solve it.</p>
       <ul>
         <li>Casters can go at 65 if their damage skill is maxed. Melee, and anything that has to stand still, wants 70–72.</li>
         <li>Sunder charms only drop from Terror Zone monsters and only once you are level 75 — Hell is where they begin.</li>
@@ -2542,17 +2542,18 @@ const GUIDES = [
         <li><strong>Three rights make a left</strong> — a map can chain its turns, so an exit that should be on your right arrives on your left after three rights. If the direction feels wrong, you have already turned too often.</li>
       </ul>
       <p>Hugging a wall is a fallback, not a rule. It works on maps that happen to wrap, and it fails on the two that matter most, the Durance of Hate level 2 and the Forgotten Tower, where the stairs can sit in the middle of the floor.</p>
+      <p><strong>Read every direction below as the usual case, not a promise.</strong> They come from speedrun routing and community maps, and players do not always agree — the Forgotten Tower and the Maggot Lair are the two argued ones. Where a turn does not pay off, go back to the junction you passed and take the other branch before you search the whole floor.</p>
 
       <h2>Act I</h2>
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Area</th><th>Layout</th><th>The move</th></tr></thead>
         <tbody>
-          <tr><td class="strong">Forgotten Tower 1–4</td><td>Rules</td><td>The stairs down are left of your entrance on every floor. Do not follow the wall.</td></tr>
+          <tr><td class="strong">Forgotten Tower 1–4</td><td>Rules</td><td>Usually left of your entrance on every floor, and the stairs can sit mid-floor, so do not follow the wall.</td></tr>
           <tr><td class="strong">Jail 1 and 2</td><td>Rules</td><td>From the entrance: left is the waypoint, straight is the next level. From the waypoint: left is the next level.</td></tr>
           <tr><td class="strong">Jail 3</td><td>Rules</td><td>Left leads to the Inner Cloister.</td></tr>
           <tr><td class="strong">Barracks</td><td>Rules</td><td>The exit to the Jail is left of the entrance or opposite it. Find the Malus first; it tells you which way the exit faces.</td></tr>
           <tr><td class="strong">Catacombs 1 and 3</td><td>Random</td><td>No rule. Walk a spiral and do not re-walk a room you have seen.</td></tr>
-          <tr><td class="strong">Catacombs 2</td><td>Rules</td><td>From the waypoint, the stairs to level 3 are to your right.</td></tr>
+          <tr><td class="strong">Catacombs 2</td><td>Rules</td><td>Usually to your right from the waypoint. If the stairs are not there, check the other side before you leave the level.</td></tr>
           <tr><td class="strong">Catacombs 4</td><td>Fixed</td><td>Two rooms, then a hall with a blood pool, then the double doors to Andariel.</td></tr>
           <tr><td class="strong">Outer and Inner Cloister</td><td>Fixed</td><td>The Cathedral entrance is in a fixed place, and from the Cathedral the Catacombs stairs are in the right wing at the back.</td></tr>
           <tr><td class="strong">Cave, Hole and Pit, level 2</td><td>Fixed</td><td>One room plan each. The sparkly chest is in the same place every game.</td></tr>
@@ -3125,7 +3126,7 @@ const GUIDES = [
   {
     id: "terror-zones",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-10",
     title: "Terror Zones: the rotation, the levels, the sunders",
     category: "Farming",
     readTime: 7,
@@ -3142,7 +3143,7 @@ const GUIDES = [
       </ul>
 
       <h2>The timer</h2>
-      <p>The zone changes on a timer — half an hour in the current rotation — and you do not choose it. That is the design: the farm moves, and you either follow it or run something else until it moves back.</p>
+      <p>The zone changes on a timer, and you do not choose it. Since the Warlock expansion the rotation is <strong>thirty minutes</strong>; from patch 2.5, when Terror Zones arrived, until then it was an hour. That is the design: the farm moves, and you either follow it or run something else until it moves back.</p>
       <ul>
         <li>Level a character inside the zone every time it changes. A zone you clear in five minutes is worth more than one you clear in fifteen.</li>
         <li>Watch the clock, not the map. Starting a long zone with two minutes left on it wastes the walk.</li>
@@ -3150,7 +3151,7 @@ const GUIDES = [
       </ul>
 
       <h2>The level the monsters get</h2>
-      <p>The zone's monster level is set from the level of the character who created the game, plus two. It never drops below the level the area already had, so a level 85 area is never made worse. Normal monsters stop at the cap for the difficulty, and champions and uniques go a little past it.</p>
+      <p>The rule is two levels above the character who created the game, up to the cap for the difficulty. Solo, the creator is you, so it is your own level — which is why many guides simply say "your level". It never drops below the level the area already had, so a level 85 area is never made worse. Normal monsters stop at the cap, and champions and uniques go a little past it.</p>
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Difficulty</th><th>Normal monsters</th><th>Champions</th><th>Uniques</th></tr></thead>
         <tbody>
@@ -3159,7 +3160,7 @@ const GUIDES = [
           <tr><td class="strong">Hell</td><td>96</td><td>98</td><td>99</td></tr>
         </tbody>
       </table></div>
-      <p>Read the table as a ceiling, not a promise. A level 82 character in a Hell Terror Zone meets level 84 monsters; a level 95 character meets 96, which is the cap. The base is the level of the character who made the game, so the zone does not drop to the level of whoever walks in later.</p>
+      <p>Read the table as a ceiling, not a promise. A level 82 character in a Hell Terror Zone meets level 84 monsters; a level 95 character meets 96, which is the cap. Blizzard sets the base from the character who made the game, so the zone does not drop to the level of whoever walks in later.</p>
 
       <h2>What the raised level buys you</h2>
       <p>Monster level decides both the treasure class a monster can roll and the experience it pays. Because Terror Zone monsters sit near your own level, the penalty for killing monsters far below you does not apply, and the experience stays at close to full value. That is why the last levels of a run are spent in Terror Zones instead of on a boss.</p>
@@ -3192,7 +3193,7 @@ const GUIDES = [
   {
     id: "hardcore",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-10",
     title: "Hardcore: one death, no exceptions",
     category: "Solo play",
     readTime: 8,
@@ -3220,7 +3221,7 @@ const GUIDES = [
       <h2>Build for the walk home</h2>
       <p>The builds on this site are written for softcore damage first. On hardcore, three things move ahead of damage in the order you spend gear on them.</p>
       <ul>
-        <li><strong>Resistances.</strong> Hell is a −100% penalty, so a character that was capped in Nightmare walks in at −25%. Ancient's Pledge in a three-socket shield is still the cheapest fix in the game, and Smoke is the second.</li>
+        <li><strong>Resistances.</strong> Hell is a −100% penalty on top of Nightmare's −40%, so a character at the 75% cap in Nightmare enters Hell at +15%. That is the whole margin. Ancient's Pledge in a three-socket shield is still the cheapest fix in the game, and Smoke is the second.</li>
         <li><strong>A way out.</strong> Teleport, a movement skill, or a town portal cast at the door of every room. A character that cannot leave a bad pull is a character that dies to one.</li>
         <li><strong>Life, hit recovery and cannot be frozen.</strong> Rhyme and a decent life total turn one bad frame into a walk away.</li>
       </ul>

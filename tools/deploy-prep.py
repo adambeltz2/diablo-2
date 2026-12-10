@@ -47,6 +47,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SITE_NAME = "Meta Moo"
+
+# Google shows about 60 characters of a <title> before it cuts the rest. Every
+# page title stays under it, so a search result is a whole phrase.
+TITLE_LIMIT = 60
 OG_IMAGE = "/assets/img/hero-party.jpg"
 THEME_COLOR = "#0a0908"
 
@@ -668,13 +672,45 @@ def rewrite_page(text: str, page: str, origin: str, catalog: dict[str, list[tupl
     if "</head>" not in text:
         raise SystemExit("%s has no </head>" % page)
     text = text.replace("</head>", block + "\n</head>", 1)
-    return ATTR_RE.sub(rewrite_attr, text)
+    return focusable_tables(ATTR_RE.sub(rewrite_attr, text))
 
 
 def rewrite_js(text: str) -> str:
     for pattern, replacement in JS_LINK_REWRITES:
         text = re.sub(pattern, replacement, text)
     return text
+
+
+def focusable_tables(text: str) -> str:
+    """Give every wide table a tab stop.
+
+    A table wider than its column scrolls inside .table-wrap. Without a tab
+    stop a keyboard user cannot reach it and the outer columns stay cut off.
+    """
+    return text.replace('<div class="table-wrap">', '<div class="table-wrap" tabindex="0">')
+
+
+def without_data_script(text: str) -> str:
+    """Drop data.js from a page whose whole article is already in the file."""
+    return text.replace('<script src="assets/js/data.js"></script>', "")
+
+
+def title_within(name: str, tails: tuple[str, ...]) -> str:
+    """The longest suffix that keeps a title under TITLE_LIMIT."""
+    for tail in tails:
+        if len(name + tail) <= TITLE_LIMIT:
+            return name + tail
+    return name
+
+
+def build_title(name: str) -> str:
+    """The <title> of a build page: SSF first, and short enough not to be cut.
+
+    Solo self-found is the search this site can win, so every build title says
+    SSF. The tail is the longest one that still fits under TITLE_LIMIT. There is
+    no brand suffix: the site name is already in og:site_name.
+    """
+    return title_within("%s SSF Build (D2R)" % name, (": Skills, Gear, Breakpoints", ": Skills, Gear", ": Skills"))
 
 
 def detail_meta(kind: str, entry_id: str, fields: dict[str, str]) -> dict[str, str]:
@@ -687,11 +723,11 @@ def detail_meta(kind: str, entry_id: str, fields: dict[str, str]) -> dict[str, s
     else:
         image = GUIDE_IMAGES.get(fields.get("category", ""), OG_IMAGE)
     if kind == "build":
-        page_title = "%s Build (D2R): Skills, Gear and Breakpoints — Meta Moo" % name
+        page_title = build_title(name)
     elif kind == "guide":
-        page_title = "%s (D2R) Guide — Meta Moo" % name
+        page_title = title_within("%s" % name, (" (D2R) Guide", " (D2R)"))
     else:
-        page_title = "%s — Diablo II: Resurrected — Meta Moo" % name
+        page_title = title_within("%s" % name, (" — D2R Chronicle", ""))
     return {
         "title": page_title,
         "desc": clamp(fields.get("summary") or fields.get("tagline", "")),
@@ -1060,10 +1096,13 @@ def detail_page(
     text = text.replace("</head>", block + "\n" + json_ld(*structured) + "\n</head>", 1)
     text = text.replace(
         '<div id="%s-detail"></div>' % kind,
-        static_page(kind, meta, fields, rows, related, run),
+        focusable_tables(static_page(kind, meta, fields, rows, related, run)),
         1,
     )
-    return ATTR_RE.sub(rewrite_attr, text), meta
+    # The article, its tables and its links are all in the file already, so the
+    # browser has no use for the 400 KB of data they were built from.
+    text = without_data_script(text)
+    return focusable_tables(ATTR_RE.sub(rewrite_attr, text)), meta
 
 
 def gear_label(value: int) -> str:
@@ -1751,6 +1790,9 @@ def check(
     for cls in CLASS_ART:
         if not any((out / "assets/img/classes").glob(cls + ".*")):
             problems.append("missing class art: assets/img/classes/%s.webp" % cls)
+        # The hub cards load the small 16:9 crop; the build page keeps the portrait.
+        if not any((out / "assets/img/classes").glob(cls + "-card.*")):
+            problems.append("missing class card art: assets/img/classes/%s-card.webp" % cls)
 
     # head metadata on the static pages
     for page in PAGE_FILES:
@@ -1803,6 +1845,15 @@ def check(
             size = jpeg_size(card_file)
             if size != (CARD_W, CARD_H):
                 problems.append("%s is %s, not %dx%d" % (card, size, CARD_W, CARD_H))
+        if found_title and len(found_title.group(1)) > TITLE_LIMIT:
+            problems.append(
+                "%s has a %d-character title, over the %d a search result shows"
+                % (rel, len(found_title.group(1)), TITLE_LIMIT)
+            )
+        if "assets/js/data." in text:
+            problems.append("%s is prerendered and should not load data.js" % rel)
+        if '<div class="table-wrap">' in text:
+            problems.append("%s has a wide table the keyboard cannot reach" % rel)
         if card_owners.get(card):
             problems.append("%s and %s share the share card %s" % (card_owners[card], rel, card))
         card_owners[card] = rel

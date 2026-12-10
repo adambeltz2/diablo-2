@@ -131,6 +131,23 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
 - Fonts are self-hosted: two variable woff2 files in `assets/fonts/`, declared in
   `@font-face` rules at the top of `styles.css` and preloaded in every page head.
   Do not add a Google Fonts link back — the build fails if a page loads one.
+- Every page title stays under 60 characters, which is what a search result
+  shows. Build titles read `<name> SSF Build (D2R)` and then the longest tail
+  that still fits (`: Skills, Gear, Breakpoints`, `: Skills, Gear`, `: Skills`);
+  guide and chronicle titles drop their brand suffix the same way. There is no
+  `— Meta Moo` on a detail page. The build fails on a title over the limit, so a
+  new entry with a long name drops its tail instead of being cut off.
+- A prerendered detail page carries its whole article, so it does **not** load
+  `assets/js/data.js`; only the pages `app.js` renders from data (`/builds`,
+  `/guides`, `/metrics`, the planner and so on) do. The build fails if a detail
+  page loads it, because that is 400 KB a phone does not need.
+- The hub cards show a 16:9 crop at about 364 px wide, so `assets/img/classes/`
+  holds a `<class>-card.webp` next to each 880x1184 portrait. The cards load the
+  crop with `loading="lazy"`; the build page keeps the portrait. Redrawing a
+  class illustration means redrawing both.
+- Every wide table scrolls inside `.table-wrap`, which needs `tabindex="0"` or a
+  keyboard user cannot reach it. The build adds the attribute and fails if a
+  prerendered page still has a `.table-wrap` without it.
 
 ## Content lives in `assets/js/data.js`
 

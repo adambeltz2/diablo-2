@@ -123,15 +123,50 @@
     Warlock: "assets/img/classes/warlock.webp",
   };
 
+  /* The 16:9 crop each hub card loads. A card is about 364 px wide, so the
+     pages that show a grid fetch these and leave the 880x1184 portrait to the
+     build page. Written out in full: the deploy build fingerprints every file
+     name, and a name built at run time from two halves would miss that. */
+  const CLASS_ART_CARDS = {
+    Amazon: "assets/img/classes/amazon-card.webp",
+    Assassin: "assets/img/classes/assassin-card.webp",
+    Barbarian: "assets/img/classes/barbarian-card.webp",
+    Druid: "assets/img/classes/druid-card.webp",
+    Necromancer: "assets/img/classes/necromancer-card.webp",
+    Paladin: "assets/img/classes/paladin-card.webp",
+    Sorceress: "assets/img/classes/sorceress-card.webp",
+    Warlock: "assets/img/classes/warlock-card.webp",
+  };
+
   function artFor(build) {
     if (!build) return "";
     return build.art || CLASS_ART[build.class] || "";
   }
 
+  function cardArtFor(build) {
+    if (!build) return "";
+    return CLASS_ART_CARDS[build.class] || artFor(build);
+  }
+
+  /* Mirror title_within / build_title in tools/deploy-prep.py: the longest
+     suffix that keeps a page title under the 60 characters a search shows. */
+  function titleWithin(name, tails) {
+    for (const tail of tails) if ((name + tail).length <= 60) return name + tail;
+    return name;
+  }
+
+  function buildPageTitle(name) {
+    return titleWithin(name + " SSF Build (D2R)", [
+      ": Skills, Gear, Breakpoints",
+      ": Skills, Gear",
+      ": Skills"
+    ]);
+  }
+
   function buildCard(b) {
     return (
       '<article class="build-card reveal" style="--accent:' + ACCENTS[b.class] + '">' +
-      '<figure class="card-art"><img src="' + artFor(b) + '" alt="' + esc(b.class) + ' illustration" loading="lazy" width="880" height="1184"></figure>' +
+      '<figure class="card-art"><img src="' + cardArtFor(b) + '" alt="' + esc(b.class) + ' illustration" loading="lazy" width="728" height="410"></figure>' +
       '<div class="build-card-top">' +
       '<span class="class-tag">' + esc(b.class) + "</span>" +
       '<span class="chip">' + esc(b.archetype) + "</span>" +
@@ -304,7 +339,7 @@
     /* The chronicle that was played on this build, if one exists. */
     const run = CHRONICLES.find((c) => c.build === b.id);
 
-    document.title = b.name + " Build (D2R): Skills, Gear and Breakpoints — Meta Moo";
+    document.title = buildPageTitle(b.name);
     const accent = ACCENTS[b.class];
 
     const skillRows = b.skills
@@ -453,7 +488,7 @@
       return;
     }
 
-    document.title = g.title + " (D2R) Guide — Meta Moo";
+    document.title = titleWithin(g.title, [" (D2R) Guide", " (D2R)"]);
     root.innerHTML =
       '<div class="wrap"><article class="article">' +
       '<p class="breadcrumb"><a href="guides.html">Guides</a><span>/</span>' + esc(g.category) + "</p>" +
@@ -488,7 +523,7 @@
     }
 
     const b = BUILDS.find((x) => x.id === c.build);
-    document.title = c.title + " — Diablo II: Resurrected — Meta Moo";
+    document.title = titleWithin(c.title, [" — D2R Chronicle", ""]);
 
     const sheet = c.sheet
       .map((row) => "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>")
