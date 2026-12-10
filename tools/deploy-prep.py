@@ -1948,6 +1948,65 @@ def missing_from_page(label: str, values: list[tuple[str, str]], text: str) -> l
     ]
 
 
+# Patch-sensitive numbers that have been wrong once, or that a patch can move.
+# Each row is (page in the output, text the page must contain, what the text
+# claims). A patch that changes one means editing data.js and this list in the
+# same commit, so a stale number fails the build instead of shipping quietly.
+CLAIM_PRESENT: list[tuple[str, str, str]] = [
+    ("guide/numbers.html", "45 / 47 / 48", "the Terror Zone caps on Normal"),
+    ("guide/numbers.html", "71 / 73 / 74", "the Terror Zone caps on Nightmare"),
+    ("guide/numbers.html", "96 / 98 / 99", "the Terror Zone caps on Hell"),
+    ("guide/numbers.html", "<td>every 30 minutes</td>", "the Terror Zone rotation"),
+    ("guide/numbers.html", "set to 95%", "a sunder's resistance floor"),
+    ("guide/numbers.html", "−70% to −90%", "the elemental sunder penalty"),
+    ("guide/numbers.html", "one fifth effectiveness", "Conviction and Lower Resist after a sunder"),
+    ("guide/numbers.html", "Latent", "how a sunder drops"),
+    ("guide/numbers.html", "checked against <strong>patch 3.4</strong>", "the patch the numbers were checked on"),
+    ("guide/terror-zones.html", "rotation is <strong>thirty minutes</strong>", "the Terror Zone rotation"),
+    ("guide/sunders.html", "set to <strong>95%</strong>", "a sunder's resistance floor"),
+    ("guide/hardcore.html", "enters Hell at +15%", "the Nightmare-to-Hell resistance margin"),
+    ("guide/difficulty-gates.html", "walks into Hell at <strong>+15%</strong>", "the Nightmare-to-Hell resistance margin"),
+    ("guide/magic-find.html", "capped at 96 for standard monsters", "the Terror Zone level caps"),
+]
+
+# Wording that was wrong once. If a page brings it back, the build stops.
+CLAIM_ABSENT: list[tuple[str, str, str]] = [
+    ("guide/sunders.html", "only from Champion, Unique, Super Unique or Boss monsters", "the 2.5 sunder drop rule"),
+    ("guide/magic-find.html", "only from Champion, Unique, Super Unique and Boss", "the 2.5 sunder drop rule"),
+    ("guide/patch-history.html", "unlocked eight of them", "the direction of the 3.3 ladder change"),
+    ("build/mosaic.html", "ladder-only to create", "where Mosaic can be made"),
+]
+
+# Facts that live in the data rather than in a built page.
+CLAIM_SOURCE: list[tuple[str, str]] = [
+    ('base: "5-socket melee or missile weapon"', "Eternity's 3.4 base"),
+    ("300–390% damage", "Eternity's 3.4 damage"),
+    ('src: "34"', "Eternity's 3.4 source"),
+]
+
+
+def claim_problems(out: Path, source_data: str) -> list[str]:
+    """The patch-sensitive claims a page must still make, and must not un-make."""
+    problems: list[str] = []
+    for rel, needle, claim in CLAIM_PRESENT:
+        page = out / rel
+        if not page.exists():
+            problems.append("claim check: %s is missing" % rel)
+        elif needle not in read(page):
+            problems.append("claim check: %s no longer states %s (%r)" % (rel, claim, needle))
+    for rel, needle, claim in CLAIM_ABSENT:
+        page = out / rel
+        if page.exists() and needle in read(page):
+            problems.append("claim check: %s still states %s (%r)" % (rel, claim, needle))
+    for needle, claim in CLAIM_SOURCE:
+        if needle not in source_data:
+            problems.append("claim check: data.js no longer has %s (%r)" % (claim, needle))
+    for rel in ("index.html", "metrics.html"):
+        if not re.search(r"patch \d+\.\d+", read(out / rel)):
+            problems.append("claim check: %s no longer names the patch its tables reflect" % rel)
+    return problems
+
+
 def check(
     out: Path,
     origin: str,
@@ -2647,6 +2706,8 @@ def check(
             if not (css.parent / url).resolve().exists():
                 problems.append("css font missing: %s" % url)
 
+    problems.extend(claim_problems(out, source_data))
+
     return problems
 
 
@@ -2997,7 +3058,7 @@ def main() -> int:
     print('build:    %s (in every page as <meta name="build">)' % stamp)
     print(
         "checks:   links, ids, metadata, structured data, sitemap, search index, a breakpoint row, a "
-        "build link and a sunder charm for every class, and every data.js value on its own page pass"
+        "build link and a sunder charm for every class, every data.js value on its own page, and every guarded fact still says what its source says pass"
     )
     return 0
 

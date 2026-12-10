@@ -226,3 +226,23 @@ after those keys shipped and they are what keep returning visitors' plans alive
 Scope rules for content: D2R only (never classic Diablo II or mods), solo
 self-found advice, no ladder-only gear assumed unless stated, and runeword
 suggestions must say where the runes come from.
+
+## Fact checks
+
+A wrong number costs a reader an evening, and the site its reason to exist. Treat
+every patch-sensitive claim as three parts: the number, the patch it was checked
+against, and a link to the source that says it.
+
+- `CLAIM_PRESENT`, `CLAIM_ABSENT` and `CLAIM_SOURCE` in `tools/deploy-prep.py`
+  guard the numbers that have been wrong once, or that a patch can move. The
+  build fails if a page drops a guarded claim or brings back the wrong wording.
+  When a patch moves one, edit `data.js` and the list in the same commit. Never
+  delete a row to get a green build.
+- The reader-facing copy is `/guide/numbers`: one row per number, with the patch
+  and the source URL. Update that page first, then the guides that repeat it.
+- If you cannot link a source, do not ship the number. Soften the sentence or cut
+  it, and say what is uncertain on the page — "Two numbers still open" on
+  `/guide/numbers` is the pattern.
+- Where two sources disagree, name both and say which one the site quotes. Do not
+  choose quietly.
+- A guide that repeats a rule carries the date it was checked in `updated`.

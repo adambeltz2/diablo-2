@@ -2127,7 +2127,7 @@ const GUIDES = [
   {
     id: "magic-find",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-10",
     title: "Magic Find, Player Counts and Terror Zones",
     category: "Farming",
     readTime: 10,
@@ -2193,11 +2193,11 @@ const GUIDES = [
       <p>More players in the game reduces the chance that a monster drops nothing, which means more items — up to about 8 players. It does not change the quality of those items, it also raises monster life, and it dramatically increases experience. In single player you can set it directly with <code>/players 8</code>; online it is the number of players in the game, party or not.</p>
       <p>The practical rule: farm at the highest player count you can still clear quickly. A run that takes twice as long for 40% more drops is a worse run.</p>
       <h2>Terror Zones</h2>
-      <p>After you beat Baal on a difficulty, Terror Zones rotate every thirty minutes. A terrorised area's monster level is raised to roughly your character level plus two, capped at 96, which means:</p>
+      <p>After you beat Baal on a difficulty, Terror Zones rotate every thirty minutes. A terrorised area's monster level is raised to roughly your character level plus two, capped at 96 for standard monsters, 98 for champions and 99 for uniques, which means:</p>
       <ul>
         <li>Monsters give experience appropriate to your level, all the way to 99.</li>
         <li>Item level scales, so Terror Zone grand charms can roll the best affixes.</li>
-        <li>Sunder charms drop, but only from Champion, Unique, Super Unique and Boss monsters, and only on Hell.</li>
+        <li>Sunder charms drop on Hell only, as Latent charms you upgrade.</li>
       </ul>
       <p>For most players the Terror Zone is simply "the best place to be right now", provided your build can handle its immunities. If it cannot, a fixed level 85 area is a better use of the hour.</p>
       <h2>Best builds for magic find</h2>
