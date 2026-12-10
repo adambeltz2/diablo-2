@@ -35,11 +35,13 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2296,6 +2298,34 @@ def hash_assets(out: Path) -> list[tuple[str, str]]:
     return renamed
 
 
+def build_stamp() -> str:
+    """The commit and time this folder was written, so a live page says what is live."""
+    sha = (os.environ.get("WORKERS_CI_COMMIT_SHA") or os.environ.get("GITHUB_SHA") or "").strip()
+    if not sha:
+        try:
+            sha = subprocess.check_output(
+                ["git", "rev-parse", "--short", "HEAD"],
+                cwd=ROOT,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.CalledProcessError):
+            sha = ""
+    return "%s %s" % (sha[:7] or "unversioned", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+
+
+def stamp_pages(out: Path, stamp: str) -> int:
+    """Write the stamp into every page's head, so one curl says which build is live."""
+    tag = '<meta name="build" content="%s">\n' % html.escape(stamp)
+    written = 0
+    for page in sorted(out.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        if "</head>" in text and 'name="build"' not in text:
+            page.write_text(text.replace("</head>", tag + "</head>", 1), encoding="utf-8")
+            written += 1
+    return written
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the Cloudflare folder for Meta Moo.")
     parser.add_argument("--origin", required=True, help="site origin, e.g. https://metamoo.solorpgdungeon.com")
@@ -2550,6 +2580,9 @@ def main() -> int:
         for problem in problems:
             print("  - %s" % problem, file=sys.stderr)
         return 1
+    stamp = build_stamp()
+    stamp_pages(out, stamp)
+    print('build:    %s (in every page as <meta name="build">)' % stamp)
     print(
         "checks:   links, ids, metadata, structured data, sitemap, search index, a breakpoint row, a "
         "build link and a sunder charm for every class, and every data.js value on its own page pass"

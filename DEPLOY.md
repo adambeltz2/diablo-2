@@ -205,6 +205,18 @@ response carried one `cache-control` value plus CSP, `x-content-type-options`,
 `search-index.json` each listed 53 pages; the rune checker, both new guides and the 17
 entries on `/guides` worked in a browser. Repeat the block above after a deploy.
 
+**Which build is live.** Every page carries the commit and build time it came from,
+written by the build:
+
+```bash
+curl -sS https://metamoo.solorpgdungeon.com/ | grep -o '<meta name="build"[^>]*>'
+# <meta name="build" content="41ebbad 2026-12-10T01:19Z">
+```
+
+Compare it with `git log -1 --format='%h %ci'` on `main`. If the stamp is older than the
+last push, the push built but did not deploy: check the Workers Builds log for that
+commit in the dashboard. CI (`build`) passing does not mean the site changed.
+
 ## 5. After launch
 
 - Link the two sites: a "Meta Moo" link in the parent site's navigation or footer, and
