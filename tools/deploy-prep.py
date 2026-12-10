@@ -43,6 +43,7 @@ import sys
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -68,6 +69,8 @@ PAGE_FILES = [
     "build-planner.html",
     "runes.html",
     "plan.html",
+    "route.html",
+    "updates.html",
 ]
 
 # Detail shells are filled in by app.js from the query string. Their canonical
@@ -104,6 +107,8 @@ PAGE_TRAILS = {
     "/start": [("/", "Home"), ("/start", "Start a class")],
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
     "/runes": [("/", "Home"), ("/runes", "Rune checker")],
+    "/route": [("/", "Home"), ("/route", "Next run")],
+    "/updates": [("/", "Home"), ("/updates", "Site updates")],
 }
 
 # The one game these pages are about, as a schema.org thing. The guides and
@@ -619,7 +624,7 @@ def article(origin: str, meta: dict[str, str], fields: dict[str, str], kind: str
 
 ATTR_RE = re.compile(r'(?P<attr>\b(?:href|src)=\")(?P<url>[^\"]*)\"')
 
-DETAIL_ATTR_RE = re.compile(r"^(build|guide)\.html\?(?:b|g)=([A-Za-z0-9_-]+)$")
+DETAIL_ATTR_RE = re.compile(r"^(build|guide)\.html\?(?:b|g)=([A-Za-z0-9_-]+)(#[^\"]*)?$")
 
 
 def rewrite_attr(match: re.Match) -> str:
@@ -629,7 +634,15 @@ def rewrite_attr(match: re.Match) -> str:
 
     detail = DETAIL_ATTR_RE.match(url)
     if detail:
-        return attr + "/" + detail.group(1) + "/" + detail.group(2) + '"'
+        return (
+            attr
+            + "/"
+            + detail.group(1)
+            + "/"
+            + detail.group(2)
+            + (detail.group(3) or "")
+            + '"'
+        )
 
     path, _, rest = url.partition("?")
     frag = ""
@@ -697,6 +710,216 @@ def without_data_script(text: str) -> str:
     root-relative by the time it gets here.
     """
     return re.sub(r'\n?<script src="/?assets/js/data\.js"></script>', "", text)
+
+
+# ---------------------------------------------------------------------------
+# Reports, one patch constant, page-sized data files and the claim review.
+
+ISSUES_URL = "https://github.com/adambeltz2/diablo-2/issues/new"
+
+# Pages that no longer need the whole of data.js: the build writes the consts
+# each one uses into a smaller file and points the page at it. Home loads no
+# data at all, because the build prerenders it.
+PAGE_DATA = {
+    "start.html": ("CLASS_STARTERS", "CLASS_ORDER"),
+    "runes.html": ("RUNEWORDS", "BASE_TYPES", "RUNEWORD_SOURCES", "RUNE_UPGRADES", "SUNDERS", "CLASS_ORDER"),
+    "skill-tree.html": ("SKILL_TREES", "SKILL_SLOTS", "CLASS_STATS", "CLASS_ORDER"),
+    "metrics.html": (
+        "BUILDS",
+        "CLASS_ORDER",
+        "CLASS_STATS",
+        "FCR_TABLES",
+        "FHR_TABLES",
+        "IAS_TABLES",
+        "RUNEWORDS",
+        "BASE_TYPES",
+        "RUNEWORD_SOURCES",
+        "RUNE_UPGRADES",
+        "RUNE_FARMING",
+        "SUNDERS",
+        "AREAS",
+        "PLAYSTYLES",
+    ),
+}
+
+# The three builds the home page shows. The build draws them, so the page needs
+# no data file and the cards are in the first paint.
+FEATURED_BUILDS = ("summoner", "trapper", "hammerdin")
+
+# Guides that quote a rule rather than a table. Each ends with a line that names
+# the register holding the number, so a reader checks the guide in one click.
+GUIDE_SOURCES = {
+    "terror-zones": ("the rotation and the caps", "/guide/numbers#tz-rotation"),
+    "sunders": ("the resistance numbers", "/guide/numbers#sunder-floor"),
+    "magic-find": ("the Terror Zone caps", "/guide/numbers#tz-cap-hell"),
+    "hardcore": ("the resistance penalties", "/guide/numbers#resistances"),
+    "mercenaries": ("the numbers this guide quotes", "/guide/numbers"),
+    "ubers": ("the numbers this guide quotes", "/guide/numbers"),
+    "drop-locations": ("the sunder drop rules", "/guide/numbers#sunder-floor"),
+    "bases-and-sockets": ("the rune and socket recipes", "/metrics#runewords"),
+}
+
+
+def number_word(value: int) -> str:
+    """The way the copy writes a small number out."""
+    ones = [
+        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+        "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+        "eighteen", "nineteen",
+    ]
+    tens = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
+    if value < 20:
+        return ones[value]
+    if value < 100:
+        ten, one = divmod(value, 10)
+        return tens[ten * 10] + ("-" + ones[one] if one else "")
+    return str(value)
+
+
+NUMBER_VALUES = {number_word(n): n for n in range(0, 41)}
+NUMBER_VALUES.update({number_word(n): n for n in range(41, 100, 10)})
+
+
+def apply_tokens(text: str, values: dict[str, str]) -> str:
+    """Write the counts and the patch into the copy, instead of trusting it."""
+    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: values.get(m.group(1), m.group(0)), text)
+
+
+def leftover_tokens(text: str) -> list[str]:
+    return sorted(set(re.findall(r"\{\{[A-Z_]+\}\}", text)))
+
+
+def patch_info(source_data: str) -> dict[str, str]:
+    match = re.search(r"const LIVE_PATCH = \{(.*?)\};", source_data, re.S)
+    if not match:
+        return {}
+    return dict(re.findall(r'(\w+):\s*"([^"]*)"', match.group(1)))
+
+
+def stamp_patch(text: str, version: str) -> str:
+    """One footer sentence, written from one place."""
+    return re.sub(
+        r"Tables reflect D2R patch \d+\.\d+ and later\.",
+        "Tables reflect D2R patch %s and later." % version,
+        text,
+    )
+
+
+def report_line(origin: str, path: str, name: str, version: str) -> str:
+    """A prefilled issue link, so a reader's report names the page and patch."""
+    title = quote("Wrong number on %s" % name)
+    body = quote(
+        "Page: %s%s\n\nWhat is wrong:\n\nWhat the game shows:\n\nPatch: %s\n" % (origin, path, version)
+    )
+    return (
+        '<p class="report-line muted">Spotted a wrong number? '
+        '<a href="%s?title=%s&amp;body=%s">Report it on the tracker</a> '
+        "and it gets checked against the patch.</p>" % (ISSUES_URL, title, body)
+    )
+
+
+def const_block(source: str, name: str) -> str:
+    """One top-level const, from its `const` line to the next one."""
+    marker = "const %s = " % name
+    start = source.index(marker)
+    nxt = source.find("\nconst ", start + len(marker))
+    return source[start : nxt if nxt != -1 else len(source)].rstrip()
+
+
+def write_page_data(out: Path, source_data: str, page: str) -> str:
+    """Write the consts one page uses, and return the script tag for it."""
+    stem = Path(page).stem
+    parts = ["/* Written by tools/deploy-prep.py for /%s. Edit data.js, not this file. */" % stem]
+    for name in ("LIVE_PATCH",) + PAGE_DATA[page]:
+        parts.append(const_block(source_data, name))
+    target = out / "assets/js" / ("data-%s.js" % stem)
+    target.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+    return '<script src="/assets/js/data-%s.js"></script>' % stem
+
+
+def area_rows(source: str) -> list[dict[str, str]]:
+    match = re.search(r"const AREAS = \[(.*?)\n\];", source, re.S)
+    block = match.group(1) if match else ""
+    pattern = r'\{ act: "([^"]+)", level: (\d+), name: "([^"]+)", from: "([^"]+)", note: "([^"]+)" \}'
+    return [
+        {"act": act, "level": level, "name": name, "from": frm, "note": note}
+        for act, level, name, frm, note in re.findall(pattern, block)
+    ]
+
+
+def update_rows(source: str) -> list[dict[str, str]]:
+    match = re.search(r"const UPDATES = \[(.*?)\n\];", source, re.S)
+    block = match.group(1) if match else ""
+    pattern = (
+        r'\{\s*date: "([^"]+)",\s*title: "([^"]+)",\s*body: "([^"]+)",'
+        r'\s*link: "([^"]+)",\s*label: "([^"]+)"\s*\}'
+    )
+    return [
+        {"date": a, "title": b, "body": c, "link": d, "label": e}
+        for a, b, c, d, e in re.findall(pattern, block, re.S)
+    ]
+
+
+def count_problems(out: Path, counts: dict[str, int]) -> list[str]:
+    """Copy that says how many things the site holds, against the data."""
+    problems: list[str] = []
+    pattern = r"\b(\d{1,3}|[a-z]+(?:-[a-z]+)?)\s+(builds|guides|chronicles|runewords)\b"
+    for page in ("index.html", "builds.html", "guides.html", "chronicles.html", "metrics.html"):
+        text = visible_text(read(out / page))
+        for word, noun in re.findall(pattern, text, re.I):
+            value = int(word) if word.isdigit() else NUMBER_VALUES.get(word.lower())
+            if value is None:
+                continue
+            want = counts[noun.lower()]
+            if value != want:
+                problems.append("%s says %r %s; the data has %d" % (page, word, noun, want))
+    return problems
+
+
+def footer_problems(out: Path, version: str) -> list[str]:
+    """Every page names the same patch in its footer, and it is the data's."""
+    problems: list[str] = []
+    pattern = re.compile(r"Tables reflect D2R patch (\d+\.\d+) and later\.")
+    for file in sorted(out.rglob("*.html")):
+        rel = file.relative_to(out).as_posix()
+        if rel in UNINDEXED_PAGES:
+            continue
+        found = pattern.findall(read(file))
+        if not found:
+            problems.append("%s has no patch line in its footer" % rel)
+        for other in found:
+            if other != version:
+                problems.append("%s says patch %s; data.js says %s" % (rel, other, version))
+    return problems
+
+
+def page_guard_problems(out: Path, builds: list[str], guides: list[str], chronicles: list[str]) -> list[str]:
+    """What every page needs since the report and data-slice work: a way to
+    report a mistake, no unreplaced token, and no full data.js on a sliced page."""
+    problems: list[str] = []
+    pages = [p for p in PAGE_FILES if p not in UNINDEXED_PAGES]
+    pages += ["build/%s.html" % b for b in builds]
+    pages += ["guide/%s.html" % g for g in guides]
+    pages += ["chronicle/%s.html" % c for c in chronicles]
+    for rel in pages:
+        if not (out / rel).exists():
+            continue
+        if ISSUES_URL not in read(out / rel):
+            problems.append("%s has no report link" % rel)
+    for page in PAGE_FILES:
+        left = leftover_tokens(read(out / page))
+        if left:
+            problems.append("%s still has the token %s" % (page, left[0]))
+    if "assets/js/data.js" in read(out / "index.html"):
+        problems.append("index.html still loads all of data.js")
+    for page in PAGE_DATA:
+        text = read(out / page)
+        if re.search(r"assets/js/data\.js", text):
+            problems.append("%s still loads all of data.js" % page)
+        stem = Path(page).stem
+        if not re.search(r"assets/js/data-%s(?:\.[0-9a-f]{10})?\.js" % stem, text):
+            problems.append("%s does not load its own data file" % page)
+    return problems
 
 
 def title_within(name: str, tails: tuple[str, ...]) -> str:
@@ -962,6 +1185,11 @@ def contents_block(heads: list[tuple[str, str]]) -> str:
     )
 
 
+# The live patch and the origin, filled from data.js and --origin by main().
+PATCH: dict[str, str] = {}
+ORIGIN: list[str] = [""]
+
+
 def guide_static(meta: dict[str, str], fields: dict[str, str], related: list) -> str:
     """The whole guide page: head, banner, the article body from data.js."""
     image = meta["image"]
@@ -983,12 +1211,27 @@ def guide_static(meta: dict[str, str], fields: dict[str, str], related: list) ->
         + ' illustration" width="' + str(width) + '" height="' + str(height) + '"></figure>'
         + contents_block(heads)
         + body_html
-        + related_block(related) +
+        + source_line(meta) +
+        related_block(related) +
         '<p class="muted">Keep reading: <a href="/guides">every guide</a> · '
         '<a href="/builds">every build</a> · <a href="/metrics">the tables behind them</a>.</p>'
         "</article></div>"
     )
     return '<div id="guide-detail" data-static="1">' + body + "</div>"
+
+
+def source_line(meta: dict[str, str]) -> str:
+    """Where a rule-bearing guide's numbers come from, on the page itself."""
+    guide_id = meta.get("path", "").rsplit("/", 1)[-1]
+    if guide_id not in GUIDE_SOURCES:
+        return ""
+    label, href = GUIDE_SOURCES[guide_id]
+    return (
+        '<p class="muted source-line">Where this comes from: %s are in the '
+        '<a href="%s">numbers register</a>, checked against patch %s. '
+        'If the game disagrees, the game is right — <a href="%s">report it</a>.</p>'
+        % (label, href, PATCH.get("version", ""), ISSUES_URL)
+    )
 
 
 def chronicle_static(meta: dict[str, str], fields: dict[str, str], rows: dict, related: list) -> str:
@@ -1177,6 +1420,96 @@ def chronicle_prompts(source: str) -> dict[str, list[str]]:
     return {m.group(1): js_strings(m.group(2)) for m in re.finditer(r"\b(\w+): \[(.*?)\]", body, re.S)}
 
 
+def route_static(builds: list[str], build_fields: dict[str, dict[str, str]], build_data: dict[str, dict], source_data: str) -> str:
+    """Build, charm, area: one page that ends a session with a decision."""
+    rows = "".join(
+        '<tr><td class="strong"><a href="/build/%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>'
+        % (
+            entry_id,
+            html.escape(build_fields.get(entry_id, {}).get("name", entry_id)),
+            html.escape(build_fields.get(entry_id, {}).get("class", "")),
+            html.escape(build_data.get(entry_id, {}).get("sunder", {}).get("charm", "")),
+            html.escape(gear_label(int(build_fields.get(entry_id, {}).get("gearNeed", 3) or 3))),
+        )
+        for entry_id in builds
+    )
+    areas = "".join(
+        '<tr><td class="strong">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+        % (
+            html.escape(area["act"]),
+            html.escape(area["name"]),
+            html.escape(area["level"]),
+            html.escape(area["from"]),
+            html.escape(area["note"]),
+        )
+        for area in area_rows(source_data)
+    )
+    return (
+        '<div class="wrap"><article class="article">'
+        '<p class="breadcrumb"><a href="/">Home</a><span>/</span>Next run</p>'
+        "<h1>Your next run, in three steps</h1>"
+        '<p class="lead">A finished character still has to choose a session. Pick the build you are playing, '
+        "read the charm it names, then run an area that pays for it.</p>"
+        '<h2>1. The build</h2>'
+        "<p>Every build on the site names one sunder charm and the gear tier it needs. "
+        'The <a href="/builds">builds page</a> filters the same list by class, early game and solo play.</p>'
+        '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr>'
+        "<th>Build</th><th>Class</th><th>Sunder charm</th><th>Gear</th></tr></thead><tbody>"
+        + rows
+        + "</tbody></table></div>"
+        '<h2>2. The areas that pay</h2>'
+        "<p>These are the level 85 areas the site lists. A build with a cold sunder can enter the ones whose note "
+        'says there are no cold immunes; a build without one should read <a href="/guide/terror-zones">the Terror Zone guide</a> first.</p>'
+        '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr>'
+        "<th>Act</th><th>Area</th><th>Monster level</th><th>From</th><th>Why</th></tr></thead><tbody>"
+        + areas
+        + "</tbody></table></div>"
+        '<h2>3. What to keep</h2>'
+        "<p>The run is not over when the area is empty. The planner holds a keep list of the runes, gems and "
+        'socketed bases the runewords on this site ask for: <a href="/build-planner#keep-list">the keep list</a>. '
+        'The <a href="/guide/drop-locations">drop targets guide</a> says what each target is for, and '
+        '<a href="/guide/magic-find">the magic find guide</a> says what magic find does and does not move, '
+        'and <a href="/guide/maps">the maps guide</a> draws the routes through the acts.</p>'
+        + report_line(ORIGIN[0], "/route", "the route page", PATCH.get("version", ""))
+        + "</article></div>"
+    )
+
+
+def update_href(link: str) -> str:
+    """A link from the updates list as the URL Workers serves."""
+    for pattern, replacement in JS_LINK_REWRITES:
+        link = re.sub(pattern, replacement, link)
+    return link.replace("route.html", "/route").replace("updates.html", "/updates")
+
+
+def updates_static(source_data: str) -> str:
+    """The dated list of what changed on the site, and why."""
+    rows = update_rows(source_data)
+    items = "".join(
+        '<li class="update-item"><time datetime="%s">%s</time><h2>%s</h2><p>%s</p>'
+        '<p class="update-link"><a href="%s">%s</a></p></li>'
+        % (
+            html.escape(row["date"]),
+            html.escape(pretty_date(row["date"])),
+            html.escape(row["title"]),
+            html.escape(row["body"]),
+            update_href(row["link"]),
+            html.escape(row["label"]),
+        )
+        for row in rows
+    )
+    return (
+        '<div class="wrap"><article class="article">'
+        '<p class="breadcrumb"><a href="/">Home</a><span>/</span>Site updates</p>'
+        "<h1>What changed, and why</h1>"
+        '<p class="lead">Numbers move, guides get fixed, and a page sometimes gets added. This list says what '
+        "changed on the site and points at the page it touched.</p>"
+        '<ol class="update-list">' + items + "</ol>"
+        + report_line(ORIGIN[0], "/updates", "the updates page", PATCH.get("version", ""))
+        + "</article></div>"
+    )
+
+
 def prerender_hub(
     page: str,
     text: str,
@@ -1190,6 +1523,7 @@ def prerender_hub(
     chronicle_data: dict[str, dict],
     class_order: list[str],
     prompts: dict[str, list[str]],
+    source_data: str = "",
 ) -> str:
     """Fill a hub page with the cards app.js used to draw, and drop data.js.
 
@@ -1283,6 +1617,58 @@ def prerender_hub(
             '<script type="application/json" id="chronicle-prompts">%s</script>\n</main>' % payload,
             1,
         )
+    elif page == "index.html":
+        featured = "".join(
+            build_card(entry_id, build_fields.get(entry_id, {}), build_data.get(entry_id, {}))
+            for entry_id in FEATURED_BUILDS
+            if entry_id in build_fields
+        )
+        text = text.replace(
+            '<div class="grid grid-3" id="featured-builds"></div>',
+            '<div class="grid grid-3" id="featured-builds" data-static="1">%s</div>' % featured,
+        )
+        latest = "".join(
+            '<a class="guide-mini" href="/guide/%s"><span class="cat">%s · %s min</span>'
+            "<strong>%s</strong><span class=\"sum\">%s</span></a>"
+            % (
+                entry_id,
+                html.escape(guide_fields.get(entry_id, {}).get("category", "")),
+                html.escape(guide_fields.get(entry_id, {}).get("readTime", "")),
+                html.escape(guide_fields.get(entry_id, {}).get("title", "")),
+                html.escape(guide_fields.get(entry_id, {}).get("summary", "")),
+            )
+            for entry_id in guides[:4]
+        )
+        text = text.replace(
+            '<div id="home-guides"></div>',
+            '<div id="home-guides" data-static="1">%s</div>' % latest,
+        )
+        teasers = "".join(
+            chronicle_card(
+                entry_id,
+                chronicle_fields.get(entry_id, {}),
+                build_fields,
+                chronicle_data.get(entry_id, {}),
+            )
+            for entry_id in chronicles[:2]
+        )
+        text = text.replace(
+            '<div class="chronicle-grid" id="home-chronicles"></div>',
+            '<div class="chronicle-grid" id="home-chronicles" data-static="1">%s</div>' % teasers,
+        )
+        return without_data_script(text)
+    elif page == "route.html":
+        text = text.replace(
+            '<div id="route-body"></div>',
+            route_static(builds, build_fields, build_data, source_data),
+        )
+        return without_data_script(text)
+    elif page == "updates.html":
+        text = text.replace(
+            '<div id="updates-body"></div>',
+            updates_static(source_data),
+        )
+        return without_data_script(text)
     else:
         return text
     return without_data_script(text)
@@ -1337,9 +1723,16 @@ def detail_page(
     if kind in ("guide", "chronicle"):
         structured.append(article(origin, meta, fields, kind))
     text = text.replace("</head>", block + "\n" + json_ld(*structured) + "\n</head>", 1)
+    body = static_page(kind, meta, fields, rows, related, run)
+    if body.endswith("</div>"):
+        body = (
+            body[: -len("</div>")]
+            + report_line(origin, meta["path"], meta["name"], PATCH.get("version", ""))
+            + "</div>"
+        )
     text = text.replace(
         '<div id="%s-detail"></div>' % kind,
-        focusable_tables(static_page(kind, meta, fields, rows, related, run)),
+        focusable_tables(body),
         1,
     )
     # The article, its tables and its links are all in the file already, so the
@@ -1950,57 +2343,105 @@ def missing_from_page(label: str, values: list[tuple[str, str]], text: str) -> l
 
 # Patch-sensitive numbers that have been wrong once, or that a patch can move.
 # Each row is (page in the output, text the page must contain, what the text
-# claims). A patch that changes one means editing data.js and this list in the
-# same commit, so a stale number fails the build instead of shipping quietly.
-CLAIM_PRESENT: list[tuple[str, str, str]] = [
-    ("guide/numbers.html", "45 / 47 / 48", "the Terror Zone caps on Normal"),
-    ("guide/numbers.html", "71 / 73 / 74", "the Terror Zone caps on Nightmare"),
-    ("guide/numbers.html", "96 / 98 / 99", "the Terror Zone caps on Hell"),
-    ("guide/numbers.html", "<td>every 30 minutes</td>", "the Terror Zone rotation"),
-    ("guide/numbers.html", "set to 95%", "a sunder's resistance floor"),
-    ("guide/numbers.html", "−70% to −90%", "the elemental sunder penalty"),
-    ("guide/numbers.html", "one fifth effectiveness", "Conviction and Lower Resist after a sunder"),
-    ("guide/numbers.html", "Latent", "how a sunder drops"),
-    ("guide/numbers.html", "checked against <strong>patch 3.4</strong>", "the patch the numbers were checked on"),
-    ("guide/terror-zones.html", "rotation is <strong>thirty minutes</strong>", "the Terror Zone rotation"),
-    ("guide/sunders.html", "set to <strong>95%</strong>", "a sunder's resistance floor"),
-    ("guide/hardcore.html", "enters Hell at +15%", "the Nightmare-to-Hell resistance margin"),
-    ("guide/difficulty-gates.html", "walks into Hell at <strong>+15%</strong>", "the Nightmare-to-Hell resistance margin"),
-    ("guide/magic-find.html", "capped at 96 for standard monsters", "the Terror Zone level caps"),
+# claims, the day it was last checked). A patch that changes one means editing
+# data.js and this list in the same commit, so a stale number fails the build
+# instead of shipping quietly. A row checked before the live patch shipped also
+# fails: the review list says which rows need a look after a new season.
+CLAIM_CHECKED = "2026-12-10"
+
+CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
+    ("guide/numbers.html", "45 / 47 / 48", "the Terror Zone caps on Normal", CLAIM_CHECKED),
+    ("guide/numbers.html", "71 / 73 / 74", "the Terror Zone caps on Nightmare", CLAIM_CHECKED),
+    ("guide/numbers.html", "96 / 98 / 99", "the Terror Zone caps on Hell", CLAIM_CHECKED),
+    ("guide/numbers.html", "<td>every 30 minutes</td>", "the Terror Zone rotation", CLAIM_CHECKED),
+    ("guide/numbers.html", "set to 95%", "a sunder's resistance floor", CLAIM_CHECKED),
+    ("guide/numbers.html", "−70% to −90%", "the elemental sunder penalty", CLAIM_CHECKED),
+    ("guide/numbers.html", "one fifth effectiveness", "Conviction and Lower Resist after a sunder", CLAIM_CHECKED),
+    ("guide/numbers.html", "Latent", "how a sunder drops", CLAIM_CHECKED),
+    (
+        "guide/numbers.html",
+        "Mania, Hysteria, Metamorphosis, Ground, Temper, Hearth, Cure and Bulwark",
+        "the eight runewords still Ladder-only since 3.3",
+        CLAIM_CHECKED,
+    ),
+    ("guide/numbers.html", "Non-Ladder only", "Mosaic's ladder rule", CLAIM_CHECKED),
+    ("guide/numbers.html", "checked against <strong>patch 3.4</strong>", "the patch the numbers were checked on", CLAIM_CHECKED),
+    ("guide/terror-zones.html", 'href="/guide/numbers#tz-rotation"><strong>thirty minutes</strong>', "the Terror Zone rotation", CLAIM_CHECKED),
+    ("guide/sunders.html", "set to <strong>95%</strong>", "a sunder's resistance floor", CLAIM_CHECKED),
+    ("guide/hardcore.html", "enters Hell at +15%", "the Nightmare-to-Hell resistance margin", CLAIM_CHECKED),
+    ("guide/difficulty-gates.html", "walks into Hell at <strong>+15%</strong>", "the Nightmare-to-Hell resistance margin", CLAIM_CHECKED),
+    ("guide/magic-find.html", "96 for standard monsters", "the Terror Zone level caps", CLAIM_CHECKED),
+    ("metrics.html", "Metamorphosis", "the Ladder-only recipe tag", CLAIM_CHECKED),
 ]
 
 # Wording that was wrong once. If a page brings it back, the build stops.
-CLAIM_ABSENT: list[tuple[str, str, str]] = [
-    ("guide/sunders.html", "only from Champion, Unique, Super Unique or Boss monsters", "the 2.5 sunder drop rule"),
-    ("guide/magic-find.html", "only from Champion, Unique, Super Unique and Boss", "the 2.5 sunder drop rule"),
-    ("guide/patch-history.html", "unlocked eight of them", "the direction of the 3.3 ladder change"),
-    ("build/mosaic.html", "ladder-only to create", "where Mosaic can be made"),
+CLAIM_ABSENT: list[tuple[str, str, str, str]] = [
+    ("guide/sunders.html", "only from Champion, Unique, Super Unique or Boss monsters", "the 2.5 sunder drop rule", CLAIM_CHECKED),
+    ("guide/magic-find.html", "only from Champion, Unique, Super Unique and Boss", "the 2.5 sunder drop rule", CLAIM_CHECKED),
+    ("guide/patch-history.html", "unlocked eight of them", "the direction of the 3.3 ladder change", CLAIM_CHECKED),
+    ("build/mosaic.html", "ladder-only to create", "where Mosaic can be made", CLAIM_CHECKED),
 ]
 
 # Facts that live in the data rather than in a built page.
-CLAIM_SOURCE: list[tuple[str, str]] = [
-    ('base: "5-socket melee or missile weapon"', "Eternity's 3.4 base"),
-    ("300–390% damage", "Eternity's 3.4 damage"),
-    ('src: "34"', "Eternity's 3.4 source"),
+CLAIM_SOURCE: list[tuple[str, str, str]] = [
+    ('base: "5-socket melee or missile weapon"', "Eternity's 3.4 base", CLAIM_CHECKED),
+    ("300–390% damage", "Eternity's 3.4 damage", CLAIM_CHECKED),
+    ('src: "34"', "Eternity's 3.4 source", CLAIM_CHECKED),
+    ('ladder: "only"', "Metamorphosis's Ladder-only rule", CLAIM_CHECKED),
+    ('ladder: "off"', "Mosaic's Non-Ladder-only rule", CLAIM_CHECKED),
 ]
 
 
-def claim_problems(out: Path, source_data: str) -> list[str]:
+def claims_review(patch: dict[str, str]) -> str:
+    """The guarded facts, their dates and their sources: the review queue."""
+    lines = [
+        "# Guarded facts",
+        "",
+        "Live patch: %s, released %s." % (patch.get("version", "?"), patch.get("released", "?")),
+        "A fact checked before that date fails the build until it is re-checked.",
+        "",
+    ]
+    for rel, needle, claim, checked in CLAIM_PRESENT:
+        lines.append("- must say: %s — %s (checked %s)" % (rel, claim, checked))
+    for rel, needle, claim, checked in CLAIM_ABSENT:
+        lines.append("- must not say: %s — %s (checked %s)" % (rel, claim, checked))
+    for needle, claim, checked in CLAIM_SOURCE:
+        lines.append("- data: %s (checked %s)" % (claim, checked))
+    return "\n".join(lines) + "\n"
+
+
+def claim_problems(out: Path, source_data: str, patch: dict[str, str]) -> list[str]:
     """The patch-sensitive claims a page must still make, and must not un-make."""
     problems: list[str] = []
-    for rel, needle, claim in CLAIM_PRESENT:
+    released = patch.get("released", "")
+    for rel, needle, claim, checked in CLAIM_PRESENT:
         page = out / rel
         if not page.exists():
             problems.append("claim check: %s is missing" % rel)
         elif needle not in read(page):
             problems.append("claim check: %s no longer states %s (%r)" % (rel, claim, needle))
-    for rel, needle, claim in CLAIM_ABSENT:
+        if released and checked < released:
+            problems.append(
+                "claim check: %s was checked on %s, before patch %s shipped — re-check it"
+                % (claim, checked, patch.get("version", "?"))
+            )
+    for rel, needle, claim, checked in CLAIM_ABSENT:
         page = out / rel
         if page.exists() and needle in read(page):
             problems.append("claim check: %s still states %s (%r)" % (rel, claim, needle))
-    for needle, claim in CLAIM_SOURCE:
+        if released and checked < released:
+            problems.append(
+                "claim check: %s was checked on %s, before patch %s shipped — re-check it"
+                % (claim, checked, patch.get("version", "?"))
+            )
+    for needle, claim, checked in CLAIM_SOURCE:
         if needle not in source_data:
             problems.append("claim check: data.js no longer has %s (%r)" % (claim, needle))
+        if released and checked < released:
+            problems.append(
+                "claim check: %s was checked on %s, before patch %s shipped — re-check it"
+                % (claim, checked, patch.get("version", "?"))
+            )
     for rel in ("index.html", "metrics.html"):
         if not re.search(r"patch \d+\.\d+", read(out / rel)):
             problems.append("claim check: %s no longer names the patch its tables reflect" % rel)
@@ -2022,6 +2463,8 @@ def check(
     sitemap_urls: list[tuple[str, str]] | None = None,
     source_data: str = "",
     max_age_days: int = 365,
+    counts: dict[str, int] | None = None,
+    patch: dict[str, str] | None = None,
 ) -> list[str]:
     build_fields = build_fields or {}
     chronicle_fields = chronicle_fields or {}
@@ -2706,7 +3149,13 @@ def check(
             if not (css.parent / url).resolve().exists():
                 problems.append("css font missing: %s" % url)
 
-    problems.extend(claim_problems(out, source_data))
+    counts = counts or {}
+    patch = patch or {}
+    if counts:
+        problems += count_problems(out, counts)
+    problems += page_guard_problems(out, builds, guides, chronicles)
+    problems += footer_problems(out, patch.get("version", ""))
+    problems.extend(claim_problems(out, source_data, patch))
 
     return problems
 
@@ -2810,6 +3259,11 @@ def main() -> int:
     out.mkdir(parents=True)
 
     source_data = read(ROOT / "assets/js/data.js")
+    PATCH.update(patch_info(source_data))
+    if not PATCH.get("version") or not PATCH.get("released"):
+        print("error: data.js has no LIVE_PATCH with a version and a released date", file=sys.stderr)
+        return 2
+    ORIGIN[0] = origin
     builds = section_ids(source_data, "BUILDS", ["GUIDES"])
     guides = section_ids(source_data, "GUIDES", ["RUNEWORDS"])
     chronicles = section_ids(source_data, "CHRONICLES", ["CLASS_STARTERS"])
@@ -2821,6 +3275,23 @@ def main() -> int:
     if len(builds) < 5 or len(guides) < 5 or len(chronicles) < 1:
         print("error: could not read the data.js ids (builds=%d guides=%d chronicles=%d)" % (len(builds), len(guides), len(chronicles)), file=sys.stderr)
         return 2
+
+    counts = {
+        "builds": len(builds),
+        "guides": len(guides),
+        "chronicles": len(chronicles),
+        "runewords": len(re.findall(r"^  \{ name:", const_block(source_data, "RUNEWORDS"), re.M)),
+    }
+    tokens = {
+        "BUILDS": str(counts["builds"]),
+        "BUILDS_WORD": number_word(counts["builds"]),
+        "GUIDES": str(counts["guides"]),
+        "GUIDES_WORD": number_word(counts["guides"]),
+        "CHRONICLES": str(counts["chronicles"]),
+        "CHRONICLES_WORD": number_word(counts["chronicles"]),
+        "RUNEWORDS": str(counts["runewords"]),
+        "PATCH": PATCH["version"],
+    }
 
     if args.og_cards:
         return write_og_cards(origin, builds, build_fields, guides, guide_fields, chronicles, chronicle_fields)
@@ -2930,7 +3401,31 @@ def main() -> int:
             chronicle_data,
             class_order,
             prompts,
+            source_data,
         )
+        text = apply_tokens(text, tokens)
+        text = stamp_patch(text, PATCH["version"])
+        # One place for the two pages that are not in the old footer yet.
+        text = text.replace(
+            '<a href="/runes">Rune checker</a>',
+            '<a href="/runes">Rune checker</a>\n          <a href="/route">Next run</a>\n          <a href="/updates">Site updates</a>',
+            1,
+        )
+        if ISSUES_URL not in text:
+            page_title = head_of(text)[0]
+            text = text.replace(
+                "<p>Tables reflect",
+                report_line(origin, PAGE_URLS[page], page_title, PATCH["version"]) + "\n      <p>Tables reflect",
+                1,
+            )
+        if page in PAGE_DATA:
+            tag = write_page_data(out, source_data, page)
+            text = re.sub(
+                r'<script src="/?assets/js/data\.js"></script>',
+                lambda m: tag,
+                text,
+                count=1,
+            )
         (out / page).write_text(text, encoding="utf-8")
 
     # One real page per build, guide and chronicle, with its own head and page.
@@ -3015,6 +3510,8 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    (out / "claims-review.txt").write_text(claims_review(PATCH), encoding="utf-8")
+
     hashed = hash_assets(out)
     problems = check(
         out,
@@ -3031,6 +3528,8 @@ def main() -> int:
         sitemap_urls=sitemap_urls,
         source_data=source_data,
         max_age_days=args.max_age_days,
+        counts=counts,
+        patch=PATCH,
     )
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)

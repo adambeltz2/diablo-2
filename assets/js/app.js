@@ -205,6 +205,8 @@
 
   function renderHome() {
     const featured = $("#featured-builds");
+    /* The build fills this page and drops data.js, so there is nothing to draw. */
+    if (!featured || featured.hasAttribute("data-static")) return;
     if (featured) {
       featured.innerHTML = ["summoner", "trapper", "hammerdin"]
         .map((id) => BUILDS.find((b) => b.id === id))
@@ -2149,7 +2151,13 @@
           ? rows
               .map(
                 (r) =>
-                  '<tr><td class="strong">' + esc(r.name) + "</td>" +
+                  '<tr><td class="strong">' + esc(r.name) +
+                  (r.ladder
+                    ? ' <span class="rw-ladder" title="Where this recipe can be made">' +
+                      (r.ladder === "off" ? "Non-Ladder only" : "Ladder only") +
+                      "</span>"
+                    : "") +
+                  "</td>" +
                   '<td class="runes">' + rwRunes(r.runes) + rwSource(r.src) + "</td>" +
                   '<td class="rw-base">' + rwBase(r.base) + "</td>" +
                   '<td class="rw-best">' + esc(r.bestFor || "") + "</td>" +

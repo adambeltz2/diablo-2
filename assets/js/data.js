@@ -3,6 +3,15 @@
    A fan reference for Diablo II: Resurrected.
    ============================================================ */
 
+/* The patch this site is checked against, and the day it shipped. The build
+   writes both into every page footer, and fails when a guarded claim was last
+   checked before this date, so a new patch cannot ship half-checked. */
+const LIVE_PATCH = {
+  version: "3.4",
+  released: "2026-11-09",
+  notes: "https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16"
+};
+
 const BUILDS = [
   {
     id: "hammerdin",
@@ -2011,7 +2020,7 @@ const GUIDES = [
     body: `
       <p>Hell difficulty is built around immunities. Every monster with a resistance above 100% is immune to that damage type, and most of the popular farming areas are full of them. Sunder charms are the patch 2.5 answer to that problem.</p>
       <h2>What a sunder actually does</h2>
-      <p>A sunder charm does not remove resistance — it caps it. If a monster is immune to the charm's damage type, its resistance is set to <strong>95%</strong> instead of 100% or more. You are still doing almost nothing to it, but you are doing something, and that something can be amplified by -% enemy resistance from Cold Mastery, Conviction, Lower Resist and gear.</p>
+      <p>A sunder charm does not remove resistance — it caps it. If a monster is immune to the charm's damage type, its resistance is <a href="guide.html?g=numbers#sunder-floor">set to <strong>95%</strong></a> instead of 100% or more. You are still doing almost nothing to it, but you are doing something, and that something can be amplified by -% enemy resistance from Cold Mastery, Conviction, Lower Resist and gear.</p>
       <p>Order matters. The sunder applies first, then your -% resistance effects apply in full because the monster is no longer immune. That is why a sunder plus Cold Mastery is transformative and a sunder alone is not.</p>
       <p>The exact values, with the patch each was checked against, are in <a href="guide.html?g=numbers">the numbers page</a>.</p>
       <h2>The six charms</h2>
@@ -2193,7 +2202,7 @@ const GUIDES = [
       <p>More players in the game reduces the chance that a monster drops nothing, which means more items — up to about 8 players. It does not change the quality of those items, it also raises monster life, and it dramatically increases experience. In single player you can set it directly with <code>/players 8</code>; online it is the number of players in the game, party or not.</p>
       <p>The practical rule: farm at the highest player count you can still clear quickly. A run that takes twice as long for 40% more drops is a worse run.</p>
       <h2>Terror Zones</h2>
-      <p>After you beat Baal on a difficulty, Terror Zones rotate every thirty minutes. A terrorised area's monster level is raised to roughly your character level plus two, capped at 96 for standard monsters, 98 for champions and 99 for uniques, which means:</p>
+      <p>After you beat Baal on a difficulty, Terror Zones rotate every thirty minutes. A terrorised area's monster level is raised to roughly your character level plus two, capped at <a href="guide.html?g=numbers#tz-cap-hell">96 for standard monsters, 98 for champions and 99 for uniques</a>, which means:</p>
       <ul>
         <li>Monsters give experience appropriate to your level, all the way to 99.</li>
         <li>Item level scales, so Terror Zone grand charms can roll the best affixes.</li>
@@ -3154,13 +3163,13 @@ const GUIDES = [
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Number</th><th>Value</th><th>Checked against</th></tr></thead>
         <tbody>
-          <tr><td class="strong">Rotation</td><td>every 30 minutes</td><td>3.0 changed it from every hour</td></tr>
+          <tr id="tz-rotation"><td class="strong">Rotation</td><td>every 30 minutes</td><td>3.0 changed it from every hour</td></tr>
           <tr><td class="strong">Monster level, normal</td><td>the creating character's level +2</td><td>3.4</td></tr>
           <tr><td class="strong">Monster level, champions</td><td>+4</td><td>3.4</td></tr>
           <tr><td class="strong">Monster level, uniques</td><td>+5</td><td>3.4</td></tr>
           <tr><td class="strong">Cap, Normal</td><td>45 / 47 / 48</td><td>3.4</td></tr>
           <tr><td class="strong">Cap, Nightmare</td><td>71 / 73 / 74</td><td>3.4</td></tr>
-          <tr><td class="strong">Cap, Hell</td><td>96 / 98 / 99</td><td>3.4</td></tr>
+          <tr id="tz-cap-hell"><td class="strong">Cap, Hell</td><td>96 / 98 / 99</td><td>3.4</td></tr>
           <tr><td class="strong">Unlock</td><td>the Baal kill in that difficulty, per character</td><td>3.4</td></tr>
           <tr><td class="strong">Offline and online</td><td>two separate schedules</td><td>2.6 added offline zones</td></tr>
         </tbody>
@@ -3171,8 +3180,8 @@ const GUIDES = [
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Number</th><th>Value</th><th>Checked against</th></tr></thead>
         <tbody>
-          <tr><td class="strong">Immune monster's resistance</td><td>set to 95%</td><td>3.4 · since 2.5</td></tr>
-          <tr><td class="strong">Fire, cold, lightning and poison penalty</td><td>−70% to −90% resistance</td><td>3.4</td></tr>
+          <tr id="sunder-floor"><td class="strong">Immune monster's resistance</td><td>set to 95%</td><td>3.4 · since 2.5</td></tr>
+          <tr id="sunder-penalty"><td class="strong">Fire, cold, lightning and poison penalty</td><td>−70% to −90% resistance</td><td>3.4</td></tr>
           <tr><td class="strong">Magic penalty, Black Cleft</td><td>−45% to −65% resistance</td><td>3.4</td></tr>
           <tr><td class="strong">Physical penalty, Bone Break</td><td>+10% to +20% damage taken</td><td>3.4 · see the open question below</td></tr>
           <tr><td class="strong">Required character level</td><td>75</td><td>3.4</td></tr>
@@ -3182,6 +3191,18 @@ const GUIDES = [
         </tbody>
       </table></div>
       <p>The 95% figure is the part people get wrong. A sunder does not remove immunity; it puts the monster at 95% resistance, and then your -% enemy resistance effects apply at their reduced effectiveness. The <a href="guide.html?g=sunders">sunder guide</a> explains the order.</p>
+
+      <h2 id="ladder-rules">Ladder and item versions</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Rule</th><th>Value</th><th>Checked against</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Still Ladder-only since 3.3</td><td>eight recipes: Mania, Hysteria, Metamorphosis, Ground, Temper, Hearth, Cure and Bulwark</td><td>3.4</td></tr>
+          <tr><td class="strong">Freed from Ladder in 3.3</td><td>every other recipe in the runeword table</td><td>3.3</td></tr>
+          <tr><td class="strong">Mosaic</td><td>Non-Ladder only; it cannot be made on Ladder</td><td>3.4</td></tr>
+          <tr><td class="strong">Eternity's 3.4 version</td><td>Ladder and offline only; a Non-Ladder copy keeps the old numbers</td><td>3.4</td></tr>
+        </tbody>
+      </table></div>
+      <p>Ladder status is the second thing that goes stale: a recipe is craftable somewhere, but the season decides where. The <a href="metrics.html#runewords">runeword table</a> tags the two recipes whose status this site states, and leaves every other row to the rule above.</p>
 
       <h2>Items a patch rebuilt</h2>
       <p>Patch 3.4 rebuilt twenty items, and only for Ladder and offline play: eighteen uniques, the Isenhart's Armory set and the Eternity runeword. An online non-ladder copy keeps the old numbers, so an item's version depends on where you play.</p>
@@ -3227,7 +3248,7 @@ const GUIDES = [
       </ul>
 
       <h2>The timer</h2>
-      <p>The zone changes on a timer, and you do not choose it. Since the Warlock expansion the rotation is <strong>thirty minutes</strong>; from patch 2.5, when Terror Zones arrived, until then it was an hour. That is the design: the farm moves, and you either follow it or run something else until it moves back.</p>
+      <p>The zone changes on a timer, and you do not choose it. Since the Warlock expansion the rotation is <a href="guide.html?g=numbers#tz-rotation"><strong>thirty minutes</strong></a>; from patch 2.5, when Terror Zones arrived, until then it was an hour. That is the design: the farm moves, and you either follow it or run something else until it moves back.</p>
       <ul>
         <li>Level a character inside the zone every time it changes. A zone you clear in five minutes is worth more than one you clear in fifteen.</li>
         <li>Watch the clock, not the map. Starting a long zone with two minutes left on it wastes the walk.</li>
@@ -3456,9 +3477,9 @@ const RUNEWORDS = [
   { name: "Nadir", runes: "Nef · Tir", base: "2-socket helm", tier: "levelling", effect: "Cheap defence and Cloak of Shadows charges.", bestFor: "Any class", src: "original" },
   { name: "Delirium", runes: "Lem · Ist · Io", base: "3-socket helm", tier: "mid", effect: "+2 skills, 25% MF, and Delirium procs.", bestFor: "Any class", src: "110" },
   { name: "Flickering Flame", runes: "Nef · Pul · Vex", base: "3-socket helm", tier: "endgame", effect: "+3 fire skills and -10–15% enemy fire resistance.", bestFor: "Fire Sorceress", src: "d2r" },
-  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters.", bestFor: "Fury Druid", src: "d2r" },
+  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters. Ladder and offline only.", bestFor: "Fury Druid", src: "d2r", ladder: "only" },
   { name: "Plague", runes: "Cham · Shael · Um", base: "3-socket sword, dagger or claw", tier: "endgame", effect: "Cleansing aura, Lower Resist procs, -23% enemy poison resistance.", bestFor: "Assassin", src: "d2r" },
-  { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build.", bestFor: "Mosaic Assassin", src: "d2r" },
+  { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build. Non-Ladder only.", bestFor: "Mosaic Assassin", src: "d2r", ladder: "off" },
   { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin.", bestFor: "Assassin", src: "d2r" },
   { name: "Obedience", runes: "Hel · Ko · Thul · Eth · Fal", base: "5-socket polearm", tier: "mid", effect: "Crushing Blow and huge damage on a mercenary.", bestFor: "Mercenary", src: "110" },
   { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler.", bestFor: "Nova Sorceress", src: "110" },
@@ -3576,6 +3597,47 @@ const AREAS = [
 ];
 
 const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", "Paladin", "Sorceress", "Warlock"];
+
+/* What changed on this site, newest first, and why. The build writes this list
+   into /updates, so a reader can see the site is maintained and follow a change
+   back to the page it touched. */
+const UPDATES = [
+  {
+    date: "2026-12-10",
+    title: "A guard on the numbers",
+    body: "The build now fails when a guarded number changes, or when a claim was last checked before the live patch shipped. A stale figure stops the deploy instead of reaching a reader.",
+    link: "guide.html?g=numbers",
+    label: "The numbers register"
+  },
+  {
+    date: "2026-12-10",
+    title: "Numbers, and the patch they were checked on",
+    body: "Every patch-sensitive number on the site now sits on one page with the patch it was checked against and a link to the source.",
+    link: "guide.html?g=numbers",
+    label: "Read the register"
+  },
+  {
+    date: "2026-12-10",
+    title: "Ladder rules in one place",
+    body: "3.3 kept eight runewords Ladder-only and freed the rest. Mosaic is the exception: it can be made in Non-Ladder only. The register now states both rules.",
+    link: "guide.html?g=numbers#ladder-rules",
+    label: "Ladder and item versions"
+  },
+  {
+    date: "2026-12-10",
+    title: "A report link on every guide",
+    body: "A wrong number is now one click from the site tracker, with the page and the patch already filled in.",
+    link: "https://github.com/adambeltz2/diablo-2/issues",
+    label: "Report a mistake"
+  },
+  {
+    date: "2026-12-10",
+    title: "Your next run, in three steps",
+    body: "A new page joins a build to the charm it names and to the areas that pay: pick the build, read the area list, keep what the runewords ask for.",
+    link: "route.html",
+    label: "Open the route page"
+  }
+];
 
 /* ============================================================
    CHRONICLES — first-person memoirs, written years after the run.

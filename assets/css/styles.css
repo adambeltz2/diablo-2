@@ -4111,3 +4111,43 @@ a.syn-skill:hover {
   color: var(--muted);
   font-size: 0.82rem;
 }
+
+/* ---- Reports, sources and the review pages ----
+   Every page carries one link to the tracker, prefilled with its title, so a
+   reader who spots a bad number reports it with the page already named. The
+   register links back from the guides that quote it. */
+.report-line { margin: 22px 0 0; font-size: 0.86rem; }
+.source-line {
+  margin: 30px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(201, 164, 95, 0.18);
+  font-size: 0.88rem;
+}
+/* A ladder tag is a fact about the season, not a build hint: quiet, small. */
+.rw-ladder {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid rgba(201, 164, 95, 0.4);
+  border-radius: 3px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+/* A row a guide links to, so the number the reader came for stands out. */
+tr:target td { background: rgba(201, 164, 95, 0.1); }
+/* The dated list of site changes. */
+.update-list { list-style: none; margin: 26px 0 0; padding: 0; }
+.update-item { border-top: 1px solid rgba(201, 164, 95, 0.18); padding: 20px 0; }
+.update-item time {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.update-item h2 { font-size: 1.12rem; margin: 8px 0 6px; }
+.update-item p { margin: 0 0 8px; color: var(--muted); }
+.update-item .update-link { margin: 0; }

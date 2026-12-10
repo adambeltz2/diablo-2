@@ -85,6 +85,13 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   / `?id=` for old links. Adding an entry needs no new HTML file; the page exists
   on the next build. The old `build.html` / `guide.html` / `chronicle.html`
   shells stay as fallbacks: no canonical, `noindex`, out of the sitemap.
+- The home page is prerendered the same way: the three featured builds, the four
+  latest guides and two chronicle cards are written into `index.html`, and the
+  page loads no data file at all. `/runes`, `/start`, `/metrics` and
+  `/skill-tree` are drawn by `app.js`, so the build writes only the consts each
+  one uses into `assets/js/data-<page>.js` (`PAGE_DATA`) and points the page at
+  it instead of the 410 KB `data.js`. The build fails if a sliced page loads the
+  full file, if home loads any data, or if a file is missing.
   `plan.html` is `noindex` too, for a different reason — `app.js` builds the
   document from the saved plan, so with JavaScript off it holds an empty
   article — but it keeps its canonical, because it has one URL of its own.
@@ -197,6 +204,12 @@ dispatches on that attribute and renders the page body.
   slots), `avoid` (4). `buildId: ""` and `primaryBuild: ""` are valid — the
   card then says there is no build page yet and points at the skill-tree builder
   — so use them when that path has no finished build page.
+- `UPDATES` is the dated change list behind `/updates`: `date`, `title`, `body`,
+  `link`, `label`, newest first. Add an entry when a change has a reason a reader
+  should know about.
+- A `RUNEWORDS` row may carry `ladder: "only"` or `ladder: "off"`; the metrics
+  table shows it as a tag. Use it only where a source states the rule, and keep
+  `/guide/numbers#ladder-rules` in step. The build guards both.
 - Reference data: `FCR_TABLES`, `FHR_TABLES`, `IAS_TABLES`, `RUNEWORDS`, `RUNE_UPGRADES`,
   `RUNE_FARMING`, `SUNDERS`, `AREAS`. Every `RUNEWORDS` row carries `bestFor`: a
   class from `CLASS_ORDER`, a build `name` from `BUILDS`, or one of the four
@@ -245,4 +258,22 @@ against, and a link to the source that says it.
   `/guide/numbers` is the pattern.
 - Where two sources disagree, name both and say which one the site quotes. Do not
   choose quietly.
-- A guide that repeats a rule carries the date it was checked in `updated`.
+- Every guard row carries the day it was last checked (`CLAIM_CHECKED`, or its
+  own date). The build writes `dist/claims-review.txt`, the list of guarded
+  facts with their dates, and fails when a row was checked before
+  `LIVE_PATCH.released` in `data.js` shipped. After a new season, set
+  `LIVE_PATCH` and re-check every row: the build names the ones that are stale.
+- `LIVE_PATCH` (version and release date) is the only place the patch is written.
+  The build stamps it into every footer and fails when a page names another
+  patch, so a new season is one edit and no page is left behind.
+- Counts in copy are tokens, not numbers: `{{BUILDS}}`, `{{GUIDES}}`,
+  `{{GUIDES_WORD}}`, `{{CHRONICLES}}`, `{{CHRONICLES_WORD}}`, `{{RUNEWORDS}}`,
+  `{{PATCH}}`. The build writes them from the data and fails on a leftover token
+  or on a page that says a count the data does not have ("seventeen guides" was
+  wrong on the home page for exactly this reason).
+- Every indexable page carries a prefilled report link to the site tracker
+  (`report_line`), so a reader's issue names the page and the patch. Do not add a
+  page without it: the build fails.
+- Rule-bearing guides end with a "Where this comes from" line (`GUIDE_SOURCES` in
+  `tools/deploy-prep.py`) that links the register, so the number is one click
+  from the sentence that uses it.
