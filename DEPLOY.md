@@ -196,6 +196,15 @@ Also confirm:
   404 page.
 - In the browser console there are no 404s for `assets/…`.
 
+Last verified 10 December 2026, from a shell outside Cloudflare, after the push that
+added the rune checker, the Terror Zone guide and the hardcore guide: `/`, `/runes`,
+`/guides`, `/guide/terror-zones`, `/guide/hardcore` and `/plan` returned 200; `/nope`
+returned the styled 404; `/builds.html` redirected to `/builds` with 307; every HTML
+response carried one `cache-control` value plus CSP, `x-content-type-options`,
+`referrer-policy`, `permissions-policy` and `x-frame-options`; `sitemap.xml` and
+`search-index.json` each listed 53 pages; the rune checker, both new guides and the 17
+entries on `/guides` worked in a browser. Repeat the block above after a deploy.
+
 ## 5. After launch
 
 - Link the two sites: a "Meta Moo" link in the parent site's navigation or footer, and
@@ -227,15 +236,17 @@ Also confirm:
   `/chronicles#prompt-stage` is drawn in the browser.
 - **No analytics.** Add a privacy-friendly counter after launch if you want to know
   whether people use the planner or the tables.
-- **No CSP.** Inline `style` attributes for class accents mean `style-src` needs
-  `'unsafe-inline'`, and the inline `application/ld+json` blocks need a real-browser
-  check before a policy ships — a policy that silenced them would undo the structured
-  data. Fonts are local now, so the third-party half of the problem is gone.
-- **Assets still revalidate.** `_headers` keeps a single `Cache-Control: public,
-  max-age=0, must-revalidate` rule: filenames are not fingerprinted, Cloudflare joins
-  `Cache-Control` across overlapping rules, and its `! Header` detach is still
-  unreliable in production (reported December 2026). Hashed filenames plus disjoint
-  rules are the fix; until then every visit revalidates.
+- **The CSP still allows inline styles.** Class accents are inline `style` attributes,
+  so `style-src` needs `'unsafe-inline'`; `script-src` is `'self'`. The JSON-LD blocks
+  are `application/ld+json`, not scripts, so the policy does not touch them. The rest
+  of the policy is in `_headers` and served on every response.
+- **The cache split is three rules doing one job.** `_headers` sets
+  `Cache-Control: public, max-age=0, must-revalidate` on `/*`, then detaches it before
+  `/assets/*` (a year, immutable, hashed names) and `/assets/img/og/*` (revalidate,
+  fixed names). Verified in production on 10 December 2026: a hashed stylesheet came
+  back `max-age=31536000, immutable`, a share card came back `max-age=0,
+  must-revalidate`, and no response carried two values. Re-check one asset after any
+  change to `_headers`.
 ## Rollback
 
 The Worker → **Deployments** (or **Version History**) → pick the previous version →
