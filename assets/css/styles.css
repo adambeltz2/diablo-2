@@ -1715,6 +1715,27 @@ table.data td.rw-base {
   min-width: 880px;
 }
 
+/* Schematic maps: the site's own drawings, so they only need a frame. */
+.map-fig {
+  margin: 26px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(12, 10, 9, 0.5);
+}
+
+.map-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-fig figcaption {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 .table-wrap {
   overflow-x: auto;
   /* keep a wide table inside its own scroll box: without this the page itself

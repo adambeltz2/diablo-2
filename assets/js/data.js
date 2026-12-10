@@ -2521,6 +2521,215 @@ const GUIDES = [
     `
   },
   {
+    id: "maps",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    title: "Reading the maps: act by act",
+    category: "Progression",
+    readTime: 9,
+    summary: "How the area layouts are built, which areas never change, and the direction to go in the areas that do, act by act.",
+    body: `
+      <p>Most of the game is a corridor with a monster in it, but a few areas decide how long a run takes: the Catacombs, the Durance of Hate, the River of Flame, the Worldstone Keep. The game builds these from tiles, and the tiles follow rules. Learn the rules and you stop walking into dead ends.</p>
+      <p><strong>These are schematics, not screenshots.</strong> The shapes and distances are simplified to show where things are relative to each other. Nothing here is copied from the game.</p>
+
+      <h2>The one rule worth learning</h2>
+      <p>Speedrunners say a way is to the left, right or straight of the way you came in. That does not mean the left wall. It means the exit tile is turned 90 degrees clockwise from the tile you entered by:</p>
+      <ul>
+        <li><strong>Left</strong> — the exit is a quarter turn clockwise from your entrance.</li>
+        <li><strong>Right</strong> — the exit is a quarter turn the other way.</li>
+        <li><strong>Straight</strong> — the exit faces the same way as the entrance.</li>
+        <li><strong>Three rights make a left</strong> — a map can chain its turns, so an exit that should be on your right arrives on your left after three rights. If the direction feels wrong, you have already turned too often.</li>
+      </ul>
+      <p>Hugging a wall is a fallback, not a rule. It works on maps that happen to wrap, and it fails on the two that matter most, the Durance of Hate level 2 and the Forgotten Tower, where the stairs can sit in the middle of the floor.</p>
+
+      <h2>Act I</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Area</th><th>Layout</th><th>The move</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Forgotten Tower 1–4</td><td>Rules</td><td>The stairs down are left of your entrance on every floor. Do not follow the wall.</td></tr>
+          <tr><td class="strong">Jail 1 and 2</td><td>Rules</td><td>From the entrance: left is the waypoint, straight is the next level. From the waypoint: left is the next level.</td></tr>
+          <tr><td class="strong">Jail 3</td><td>Rules</td><td>Left leads to the Inner Cloister.</td></tr>
+          <tr><td class="strong">Barracks</td><td>Rules</td><td>The exit to the Jail is left of the entrance or opposite it. Find the Malus first; it tells you which way the exit faces.</td></tr>
+          <tr><td class="strong">Catacombs 1 and 3</td><td>Random</td><td>No rule. Walk a spiral and do not re-walk a room you have seen.</td></tr>
+          <tr><td class="strong">Catacombs 2</td><td>Rules</td><td>From the waypoint, the stairs to level 3 are to your right.</td></tr>
+          <tr><td class="strong">Catacombs 4</td><td>Fixed</td><td>Two rooms, then a hall with a blood pool, then the double doors to Andariel.</td></tr>
+          <tr><td class="strong">Outer and Inner Cloister</td><td>Fixed</td><td>The Cathedral entrance is in a fixed place, and from the Cathedral the Catacombs stairs are in the right wing at the back.</td></tr>
+          <tr><td class="strong">Cave, Hole and Pit, level 2</td><td>Fixed</td><td>One room plan each. The sparkly chest is in the same place every game.</td></tr>
+          <tr><td class="strong">Tristram</td><td>Fixed</td><td>One layout. Cain's cage is in the middle.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Act II</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Area</th><th>Layout</th><th>The move</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Sewers 2</td><td>Rules</td><td>From the entrance: left is the waypoint, straight is the next level. From the waypoint: left is the next level.</td></tr>
+          <tr><td class="strong">Sewers 3</td><td>Rules</td><td>Left leads to Radament.</td></tr>
+          <tr><td class="strong">Halls of the Dead 1</td><td>Rules</td><td>Left is the next level.</td></tr>
+          <tr><td class="strong">Halls of the Dead 2</td><td>Rules</td><td>From the entrance: left is the next level, straight is the waypoint. From the waypoint: right is the next level.</td></tr>
+          <tr><td class="strong">Halls of the Dead 3</td><td>Rules</td><td>Left is Bloodwitch the Wild and the Horadric Cube.</td></tr>
+          <tr><td class="strong">Maggot Lair 1–3</td><td>Rules, argued</td><td>It is a spiral. One set of guides says keep right, another says walk it counter-clockwise; both work if you do not turn back. Level 3: Coldworm and the Staff of Kings lie straight on.</td></tr>
+          <tr><td class="strong">Claw Viper Temple 1</td><td>Rules</td><td>Left is the next level.</td></tr>
+          <tr><td class="strong">Arcane Sanctuary</td><td>Fixed hub</td><td>Four arms from one hub, the waypoint is in the hub, and the Summoner is at the tip of a random arm. Three of the arms end in a super chest.</td></tr>
+          <tr><td class="strong">Canyon of the Magi</td><td>Fixed</td><td>Seven tomb entrances in a fixed order along the two north walls. The true tomb is the symbol the Summoner's glyphs leave out, and your quest log names it.</td></tr>
+          <tr><td class="strong">Tal Rasha's tomb</td><td>Rules</td><td>Left leads to the orifice. In a false tomb the same left turn leads to the golden chest.</td></tr>
+        </tbody>
+      </table></div>
+
+      <figure class="map-fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Arcane Sanctuary schematic: a central hub with the waypoint, and four arms, one of them ending at the Summoner">
+          <rect x="12" y="12" width="536" height="276" rx="10" fill="none" stroke="#3a2f22"/>
+          <path d="M280 150 L280 40 M280 150 L280 260 M280 150 L120 150 M280 150 L450 150" stroke="#3d3122" stroke-width="40" stroke-linecap="round"/>
+          <circle cx="280" cy="150" r="40" fill="#241c14" stroke="#c9a45f" stroke-width="2"/>
+          <circle cx="280" cy="150" r="6" fill="#c9a45f"/>
+          <text x="280" y="176" text-anchor="middle" font-size="11" fill="#cbbd9e">waypoint</text>
+          <circle cx="280" cy="44" r="9" fill="none" stroke="#c9a45f" stroke-width="2"/>
+          <text x="280" y="26" text-anchor="middle" font-size="11" fill="#c9a45f">Summoner? portal</text>
+          <circle cx="120" cy="150" r="8" fill="#6b5a3c"/>
+          <circle cx="450" cy="150" r="8" fill="#6b5a3c"/>
+          <circle cx="280" cy="260" r="8" fill="#6b5a3c"/>
+          <text x="120" y="176" text-anchor="middle" font-size="11" fill="#9d8f76">super chest</text>
+          <text x="450" y="176" text-anchor="middle" font-size="11" fill="#9d8f76">super chest</text>
+          <text x="280" y="286" text-anchor="middle" font-size="11" fill="#9d8f76">super chest</text>
+        </svg>
+        <figcaption>Arcane Sanctuary: you arrive in the hub next to the waypoint. The Summoner's arm is random, so check the arms from the hub, not from the outside.</figcaption>
+      </figure>
+
+      <h2>Act III</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Area</th><th>Layout</th><th>The move</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Spider Forest, Great Marsh, Flayer Jungle</td><td>Rules</td><td>Each is a grid of wide tiles with a river through every one of them. Follow the river. A camp is marked by two poles with a gap in the trees; one camp holds a waypoint, one holds a dungeon.</td></tr>
+          <tr><td class="strong">Durance of Hate 1</td><td>Rules</td><td>Left is the next level.</td></tr>
+          <tr><td class="strong">Durance of Hate 2</td><td>Rules</td><td>From the entrance: left is the waypoint, straight is the stairs. From the waypoint: left is the stairs. Do not hug the wall; the stairs can be in the middle.</td></tr>
+          <tr><td class="strong">Durance of Hate 3</td><td>Fixed</td><td>One layout. The portal to Act IV is in the middle of the chamber and Mephisto stands above it, to the north-east.</td></tr>
+          <tr><td class="strong">Travincal</td><td>Fixed</td><td>One layout: the Causeway from the top, the Temple of Light at the far end, the Council in front of it.</td></tr>
+          <tr><td class="strong">The six temples and the Sewers 2</td><td>Fixed</td><td>One room plan each; only the entrance you use changes.</td></tr>
+        </tbody>
+      </table></div>
+
+      <figure class="map-fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Durance of Hate level 3 schematic: the portal in the middle of the chamber and Mephisto to the north-east">
+          <rect x="12" y="12" width="536" height="276" rx="10" fill="none" stroke="#3a2f22"/>
+          <rect x="60" y="50" width="440" height="200" rx="8" fill="#1d1710" stroke="#3a2f22"/>
+          <rect x="270" y="110" width="140" height="110" rx="6" fill="#241c14" stroke="#c9a45f" stroke-width="1.5"/>
+          <path d="M340 150 l18 20 -18 20 -18 -20 z" fill="#c9a45f"/>
+          <text x="340" y="205" text-anchor="middle" font-size="11" fill="#cbbd9e">portal to Act IV</text>
+          <circle cx="340" cy="92" r="10" fill="#8f3b2a" stroke="#c9a45f" stroke-width="1.5"/>
+          <text x="358" y="96" font-size="12" fill="#c9a45f">Mephisto</text>
+          <path d="M75 235 h40" stroke="#c9a45f" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="75" y="258" font-size="11" fill="#9d8f76">stairs from level 2</text>
+        </svg>
+        <figcaption>Durance of Hate level 3 never changes. Deal with the Council on the way in, and do not walk past Mephisto to look for the portal.</figcaption>
+      </figure>
+
+      <h2>Act IV</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Area</th><th>Layout</th><th>The move</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">River of Flame</td><td>Rules</td><td>From the entrance: straight is the waypoint and the Chaos Sanctuary, left or right is the Hellforge. The City of the Damned waypoint sits by the River of Flame entrance.</td></tr>
+          <tr><td class="strong">Chaos Sanctuary</td><td>Fixed shape</td><td>Four arms around a star, and five seals. Enter from the south-west. Two seals in the north-west arm, one in the north-east, two in the south-east.</td></tr>
+        </tbody>
+      </table></div>
+
+      <figure class="map-fig">
+        <svg viewBox="0 0 560 320" role="img" aria-label="Chaos Sanctuary schematic: four arms around a central star, with two seals north-west, one north-east and two south-east">
+          <rect x="12" y="12" width="536" height="296" rx="10" fill="none" stroke="#3a2f22"/>
+          <path d="M262 160 L172 74" stroke="#3d3122" stroke-width="46" stroke-linecap="round"/>
+          <path d="M298 160 L388 74" stroke="#3d3122" stroke-width="46" stroke-linecap="round"/>
+          <path d="M298 170 L388 256" stroke="#3d3122" stroke-width="46" stroke-linecap="round"/>
+          <path d="M262 170 L172 256" stroke="#2c2418" stroke-width="46" stroke-linecap="round" stroke-dasharray="4 7"/>
+          <circle cx="280" cy="165" r="40" fill="#241c14" stroke="#c9a45f" stroke-width="1.5"/>
+          <text x="280" y="170" text-anchor="middle" font-size="12" fill="#c9a45f">star</text>
+          <circle cx="196" cy="96" r="8" fill="#c9a45f"/>
+          <circle cx="158" cy="140" r="8" fill="#c9a45f"/>
+          <text x="150" y="70" text-anchor="middle" font-size="11" fill="#cbbd9e">2 seals · Vizier</text>
+          <circle cx="388" cy="96" r="8" fill="#c9a45f"/>
+          <text x="404" y="70" text-anchor="middle" font-size="11" fill="#cbbd9e">1 seal · De Seis</text>
+          <circle cx="372" cy="238" r="8" fill="#c9a45f"/>
+          <circle cx="330" cy="274" r="8" fill="#c9a45f"/>
+          <text x="388" y="282" text-anchor="middle" font-size="11" fill="#cbbd9e">2 seals · Infector</text>
+          <text x="150" y="286" text-anchor="middle" font-size="11" fill="#9d8f76">you enter here</text>
+        </svg>
+        <figcaption>Chaos Sanctuary: five seals and three seal bosses. Diablo appears at the star once the last seal opens.</figcaption>
+      </figure>
+
+      <h2>Act V</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Area</th><th>Layout</th><th>The move</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Crystalline Passage</td><td>Rules</td><td>From the entrance: left is the Glacial Trail, straight is the Frozen River, right is the waypoint. From the waypoint: straight is the Glacial Trail, right is the Frozen River.</td></tr>
+          <tr><td class="strong">Glacial Trail</td><td>Rules</td><td>Left is the Frozen Tundra, straight is the Drifter Cavern, right is the room with the golden chest.</td></tr>
+          <tr><td class="strong">Ancients' Way</td><td>Rules</td><td>From the entrance: left is the Arreat Summit, straight is the Icy Cellar, right is the waypoint.</td></tr>
+          <tr><td class="strong">Worldstone Keep 1 and 3</td><td>Random</td><td>No rule. Sweep the edges and keep a mental line of where you have been.</td></tr>
+          <tr><td class="strong">Worldstone Keep 2</td><td>Rules</td><td>From the waypoint, the stairs to level 3 are to your right. Walking the outer edge counter-clockwise finds them if you lose the line.</td></tr>
+          <tr><td class="strong">Halls of Pain</td><td>Three shapes</td><td>Three fixed shapes only. The way to the Halls of Vaught leaves the central hub, and the entrance turns with the waypoint: waypoint east, entrance south; waypoint south, entrance west; waypoint west, entrance north.</td></tr>
+          <tr><td class="strong">Halls of Vaught</td><td>Fixed shape</td><td>A cross with four halls and Nihlathak in one of them. The right hall is marked with a pair of red eyes on the wall at its mouth.</td></tr>
+          <tr><td class="strong">Throne of Destruction</td><td>Fixed</td><td>One layout. You enter at the south-west, Baal waits at the north-east, and the five waves come in order from Act I to Act V.</td></tr>
+        </tbody>
+      </table></div>
+
+      <figure class="map-fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Throne of Destruction schematic: the entrance at the bottom left, Baal on a dais at the top right, and five waves in front of the steps">
+          <rect x="12" y="12" width="536" height="276" rx="10" fill="none" stroke="#3a2f22"/>
+          <rect x="60" y="40" width="440" height="220" rx="8" fill="#1d1710" stroke="#3a2f22"/>
+          <rect x="360" y="56" width="120" height="60" rx="6" fill="#241c14" stroke="#c9a45f" stroke-width="1.5"/>
+          <text x="420" y="82" text-anchor="middle" font-size="11" fill="#c9a45f">Baal</text>
+          <text x="420" y="100" text-anchor="middle" font-size="10" fill="#9d8f76">dais and portal</text>
+          <g fill="#6b5a3c">
+            <circle cx="150" cy="160" r="7"/><circle cx="190" cy="175" r="7"/><circle cx="230" cy="190" r="7"/><circle cx="270" cy="205" r="7"/><circle cx="310" cy="220" r="7"/>
+          </g>
+          <text x="150" y="140" font-size="10" fill="#9d8f76">waves 1–5</text>
+          <path d="M80 232 h36" stroke="#c9a45f" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="80" y="258" font-size="11" fill="#9d8f76">you enter here</text>
+        </svg>
+        <figcaption>Throne of Destruction: Colenzo, Achmel, Bartuc, Ventar, Lister, in that order, in front of the steps. The waves start once the room is empty.</figcaption>
+      </figure>
+
+      <figure class="map-fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Halls of Vaught schematic: a cross of four halls with a pair of red eyes marking the hall that holds Nihlathak">
+          <rect x="12" y="12" width="536" height="276" rx="10" fill="none" stroke="#3a2f22"/>
+          <path d="M280 150 L280 50 M280 150 L280 250 M280 150 L140 150 M280 150 L420 150" stroke="#3d3122" stroke-width="44" stroke-linecap="round"/>
+          <circle cx="280" cy="150" r="30" fill="#241c14" stroke="#c9a45f" stroke-width="1.5"/>
+          <circle cx="266" cy="88" r="4" fill="#b3402c"/>
+          <circle cx="282" cy="88" r="4" fill="#b3402c"/>
+          <text x="280" y="40" text-anchor="middle" font-size="11" fill="#cbbd9e">eyes here → Nihlathak</text>
+          <text x="104" y="154" text-anchor="middle" font-size="11" fill="#9d8f76">hall</text>
+          <text x="456" y="154" text-anchor="middle" font-size="11" fill="#9d8f76">hall</text>
+          <text x="280" y="282" text-anchor="middle" font-size="11" fill="#9d8f76">hall</text>
+          <text x="280" y="166" text-anchor="middle" font-size="10" fill="#c9a45f">hub</text>
+        </svg>
+        <figcaption>Halls of Vaught: the red eyes are painted at the mouth of the hall Nihlathak is in. Look at the wall before you pick a hall.</figcaption>
+      </figure>
+
+      <figure class="map-fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Canyon of the Magi schematic: seven tomb entrances in a fixed order along the north walls, with the waypoint and the portal to the Arcane Sanctuary in the south">
+          <rect x="12" y="12" width="536" height="276" rx="10" fill="none" stroke="#3a2f22"/>
+          <path d="M70 70 H490" stroke="#3d3122" stroke-width="16"/>
+          <g fill="#c9a45f">
+            <rect x="100" y="62" width="16" height="10"/><rect x="160" y="62" width="16" height="10"/><rect x="220" y="62" width="16" height="10"/><rect x="280" y="62" width="16" height="10"/><rect x="340" y="62" width="16" height="10"/><rect x="400" y="62" width="16" height="10"/><rect x="456" y="62" width="16" height="10"/>
+          </g>
+          <g font-size="10" fill="#9d8f76" text-anchor="middle">
+            <text x="108" y="90">circle</text><text x="168" y="90">crescent</text><text x="228" y="90">square</text><text x="288" y="90">broken box</text><text x="348" y="90">double V</text><text x="408" y="90">triangle</text><text x="464" y="90">circle-crescent</text>
+          </g>
+          <text x="280" y="120" text-anchor="middle" font-size="11" fill="#cbbd9e">the seven tombs, always in this order</text>
+          <circle cx="120" cy="215" r="7" fill="#c9a45f"/>
+          <text x="120" y="240" text-anchor="middle" font-size="11" fill="#cbbd9e">waypoint</text>
+          <path d="M120 250 v20" stroke="#c9a45f" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="120" y="286" text-anchor="middle" font-size="11" fill="#9d8f76">portal from the Arcane</text>
+        </svg>
+        <figcaption>Canyon of the Magi: the tomb symbols are in the same order every game. The quest log names the true one, and the Summoner's glyphs leave it out.</figcaption>
+      </figure>
+
+      <h2>What this page does not fix</h2>
+      <p>Some areas are random by design: Catacombs 1 and 3, the Worldstone Keep 1 and 3, and the outdoor zones of Acts I to III. No rule exists for them, and any page that promises one is guessing. The best you can do is clear in a spiral, keep to one wall of an outdoor zone, and leave a room before you forget which door you came in by.</p>
+      <p>One rule above is argued between two good sources: the turn in the Maggot Lair. Try both and keep the one that works for you.</p>
+
+      <h2>Where this comes from</h2>
+      <p>The tile rule and the direction tables come from the community map-reading guides (Maxroll's map reading page, the Amazon Basin wiki and the PD2 pathfinding notes), not from Blizzard documentation, which describes no layouts at all. They are checked against each other where they agree. The schematics are drawn for this page from those written descriptions, so treat them as directions, not distances.</p>
+    `
+  },
+  {
     id: "solo",
     published: "2026-12-06",
     updated: "2026-12-06",
