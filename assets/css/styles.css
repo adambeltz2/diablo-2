@@ -978,6 +978,34 @@ code {
   border-color: var(--gold);
 }
 
+/* ---------- warlock page ---------- */
+
+.warlock-picks {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 8px;
+}
+
+.warlock-pick h3 {
+  margin: 8px 0 4px;
+}
+
+.warlock-pick p {
+  margin: 0 0 10px;
+}
+
+.warlock-pick .chip-row {
+  margin: 10px 0 12px;
+}
+
+.warlock-page table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 8px;
+  font-family: var(--display);
+  color: var(--text-strong);
+}
+
 /* ---------- rune checker ---------- */
 
 .rune-mode-row {

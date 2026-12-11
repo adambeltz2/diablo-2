@@ -3608,6 +3608,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
 const UPDATES = [
   {
     date: "2026-12-11",
+    title: "A page for the Warlock",
+    body: "The newest class now has a page of its own: the three Warlock builds side by side, what to take at every level with nothing traded, and the Necromancer question answered from the two build pages. It is written from the same data as the class path and the builds, so it cannot drift from them.",
+    link: "/warlock",
+    label: "The Warlock"
+  },
+  {
+    date: "2026-12-11",
     title: "A Holy Grail tracker",
     body: "Tick off every unique, set item and runeword as it drops: 397 uniques, 135 set items in 34 sets and 98 runewords, Reign of the Warlock items included. The list is read from the game's own tables, not typed by hand. Your ticks stay in your browser, with a backup file to keep them safe or move them to another device.",
     link: "/grail",

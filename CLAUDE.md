@@ -234,6 +234,12 @@ dispatches on that attribute and renders the page body.
   list by hand. `assets/js/grail.js` saves ticks under `metamoo.grail.v1` and
   backups carry `app: "metamoo-grail"`: the list's ids (`u<n>`, `s<n>`,
   `rRuneword<n>`) are the game's row ids, so a regenerated list keeps old ticks.
+- `/warlock` is prerendered by `warlock_static()` in `tools/deploy-prep.py` from
+  `CLASS_STARTERS.Warlock`, the three Warlock builds (`WARLOCK_BUILDS`), the
+  Summoner Necromancer (`WARLOCK_RIVAL`) and the Warlock rows of the FCR, FHR
+  and IAS tables. It holds no copy of its own: edit those entries and the page
+  follows. The build stops if a listed build is missing, is not a Warlock, or
+  has no card on the class path.
 - Class names are the eight in `CLASS_ORDER`; art is
   `assets/img/classes/<class lowercase>.jpg`. Images are original
   illustrations, not Blizzard assets, and the cards rely on their `width` and

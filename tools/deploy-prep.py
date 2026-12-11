@@ -69,6 +69,7 @@ PAGE_FILES = [
     "build-planner.html",
     "runes.html",
     "grail.html",
+    "warlock.html",
     "plan.html",
     "route.html",
     "updates.html",
@@ -109,6 +110,7 @@ PAGE_TRAILS = {
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
     "/runes": [("/", "Home"), ("/runes", "Rune checker")],
     "/grail": [("/", "Home"), ("/grail", "Holy Grail tracker")],
+    "/warlock": [("/", "Home"), ("/start", "Start a class"), ("/warlock", "Warlock")],
     "/route": [("/", "Home"), ("/route", "Next run")],
     "/updates": [("/", "Home"), ("/updates", "Site updates")],
 }
@@ -1530,6 +1532,250 @@ def route_static(builds: list[str], build_fields: dict[str, dict[str, str]], bui
     )
 
 
+JS_STRING = r'"((?:[^"\\]|\\.)*)"'
+
+
+def js_text(raw: str) -> str:
+    """One double-quoted data.js string, unescaped."""
+    return json.loads('"%s"' % raw)
+
+
+def class_path(source: str, cls: str) -> dict:
+    """One CLASS_STARTERS path: its cards, level bands, focus points and closing.
+
+    The Warlock page is written from this, so a field that comes back empty
+    stops the build rather than printing a page with a hole in it.
+    """
+    marker = "const CLASS_STARTERS = {"
+    start = source.index(marker)
+    end = source.index("\n};", start)
+    body = source[start:end]
+    m = re.search(r"^  %s: \{" % re.escape(cls), body, re.M)
+    if not m:
+        raise SystemExit("CLASS_STARTERS has no path for %s" % cls)
+    nxt = re.search(r"^  \w+: \{", body[m.end() :], re.M)
+    chunk = body[m.start() : m.end() + nxt.start()] if nxt else body[m.start() :]
+
+    def objects(key: str, fields: tuple[str, ...]) -> list[dict[str, str]]:
+        block = re.search(r"^    %s: \[(.*?)^    \]" % key, chunk, re.M | re.S)
+        rows = []
+        for obj in re.findall(r"\{(.*?)\n      \}", block.group(1) if block else "", re.S):
+            row = {}
+            for f in fields:
+                fm = re.search(r"\b%s: %s" % (f, JS_STRING), obj)
+                row[f] = js_text(fm.group(1)) if fm else ""
+            rows.append(row)
+        return rows
+
+    def one(key: str) -> str:
+        fm = re.search(r"^    %s:\s*%s" % (key, JS_STRING), chunk, re.M)
+        return js_text(fm.group(1)) if fm else ""
+
+    path = {
+        "archetypes": objects("archetypes", ("name", "tagline", "fit", "body", "buildId")),
+        "levels": objects("levels", ("band", "take", "skip", "why")),
+        "focus": objects("focus", ("head", "body")),
+        "avoid": objects("avoid", ("name", "why")),
+        "levelIntro": one("levelIntro"),
+        "archetypeIntro": one("archetypeIntro"),
+        "closing": one("closing"),
+    }
+    for key in ("archetypes", "levels", "focus", "avoid"):
+        if not path[key] or any(not v for row in path[key] for k, v in row.items() if k != "buildId"):
+            raise SystemExit("CLASS_STARTERS.%s.%s is empty or has an empty field" % (cls, key))
+    return path
+
+
+def breakpoint_row(source: str, table: str, row_id: str) -> tuple[list[int], list[int]]:
+    """(values, frames) of one row of FCR_TABLES, FHR_TABLES or IAS_TABLES."""
+    start = source.index("const %s = [" % table)
+    end = source.index("];", start)
+    m = re.search(
+        r'\{ id: "%s", label: "[^"]*", values: \[([^\]]*)\], frames: \[([^\]]*)\]' % re.escape(row_id),
+        source[start:end],
+    )
+    if not m:
+        raise SystemExit("%s has no %s row" % (table, row_id))
+    return [int(v) for v in m.group(1).split(",")], [int(v) for v in m.group(2).split(",")]
+
+
+WARLOCK_BUILDS = ("demon-binder", "eldritch-blade", "chaos-warlock")
+WARLOCK_RIVAL = "summoner"
+
+
+def warlock_static(source: str, build_fields: dict[str, dict[str, str]], build_data: dict[str, dict]) -> str:
+    """The Warlock page: his three builds, the level bands and the Necromancer question.
+
+    Every sentence that carries a fact is read from data.js — the class path,
+    the build entries and the breakpoint tables — so the page cannot drift from
+    the pages it summarises.
+    """
+    path = class_path(source, "Warlock")
+    esc = html.escape
+    blocks = entry_blocks(source, "BUILDS", ["GUIDES"])
+
+    def online(entry_id: str) -> str:
+        m = re.search(r"^    onlineBy: (\d+)", blocks.get(entry_id, ""), re.M)
+        if not m:
+            raise SystemExit("build %s has no onlineBy" % entry_id)
+        return online_label(int(m.group(1)))
+    cards_by_build = {a["buildId"]: a for a in path["archetypes"]}
+    for entry_id in WARLOCK_BUILDS + (WARLOCK_RIVAL,):
+        if entry_id not in build_fields:
+            raise SystemExit("the Warlock page names a build that does not exist: %s" % entry_id)
+    for entry_id in WARLOCK_BUILDS:
+        if build_fields[entry_id].get("class") != "Warlock":
+            raise SystemExit("the Warlock page lists %s, which is not a Warlock build" % entry_id)
+        if entry_id not in cards_by_build:
+            raise SystemExit("the Warlock class path has no card for %s" % entry_id)
+
+    def chips(entry_id: str) -> str:
+        f = build_fields[entry_id]
+        return (
+            '<p class="chip-row">'
+            '<span class="chip">%s</span><span class="chip">%s</span><span class="chip chip-solo">Solo %s/5</span>'
+            "</p>"
+            % (
+                esc(gear_label(int(f.get("gearNeed", 3) or 3))),
+                esc(online(entry_id)),
+                esc(f.get("solo", "")),
+            )
+        )
+
+    cards = "".join(
+        '<article class="panel warlock-pick">'
+        '<span class="start-tag">%s</span>'
+        '<h3><a href="/build/%s">%s</a></h3>'
+        '<p class="start-tagline">%s</p>'
+        "%s"
+        "<p>%s</p>"
+        '<p class="muted">%s</p>'
+        "</article>"
+        % (
+            esc(cards_by_build[e]["fit"]),
+            e,
+            esc(build_fields[e].get("name", e)),
+            esc(cards_by_build[e]["tagline"]),
+            chips(e),
+            esc(build_fields[e].get("summary", "")),
+            esc(build_data.get(e, {}).get("solo_note", "")),
+        )
+        for e in WARLOCK_BUILDS
+    )
+
+    bands = "".join(
+        '<tr><td class="strong">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+        % (esc(l["band"]), esc(l["take"]), esc(l["skip"]), esc(l["why"]))
+        for l in path["levels"]
+    )
+
+    us, rival = "demon-binder", WARLOCK_RIVAL
+    fu, fr = build_fields[us], build_fields[rival]
+    du, dr = build_data.get(us, {}), build_data.get(rival, {})
+    same = {
+        name: breakpoint_row(source, table, "warlock") == breakpoint_row(source, table, "necromancer")
+        for name, table in (("cast", "FCR_TABLES"), ("hit recovery", "FHR_TABLES"), ("attack", "IAS_TABLES"))
+    }
+    frames_line = (
+        "The same table for both"
+        if all(same.values())
+        else "; ".join("%s: %s" % (k, "same" if v else "different") for k, v in same.items())
+    )
+    compare_rows = [
+        ("Solo rating on this site", "%s/5" % fu.get("solo", ""), "%s/5" % fr.get("solo", "")),
+        ("Gear it needs", gear_label(int(fu.get("gearNeed", 3))), gear_label(int(fr.get("gearNeed", 3)))),
+        ("When it comes online", online(us), online(rival)),
+        ("Damage", ", ".join(du.get("damage", [])), ", ".join(dr.get("damage", []))),
+        ("Sunder charm", du.get("sunder", {}).get("charm", ""), dr.get("sunder", {}).get("charm", "")),
+    ]
+    compare = "".join(
+        '<tr><td class="strong">%s</td><td>%s</td><td>%s</td></tr>' % (esc(a), esc(b), esc(c))
+        for a, b, c in compare_rows
+    )
+    compare += '<tr><td class="strong">Cast, hit recovery and attack frames</td><td colspan="2">%s</td></tr>' % esc(
+        frames_line
+    )
+    su, sr = int(fu.get("solo", 0) or 0), int(fr.get("solo", 0) or 0)
+    if sr > su:
+        verdict = (
+            "By this site's own ratings the %s goes first: it scores %d against the %s's %d, and it is online from "
+            "the first level. The %s is the better second character, and the gear the first one finds carries over."
+            % (fr.get("name"), sr, fu.get("name"), su, fu.get("name"))
+        )
+    elif su > sr:
+        verdict = "By this site's own ratings the %s goes first: it scores %d against the %s's %d." % (
+            fu.get("name"),
+            su,
+            fr.get("name"),
+            sr,
+        )
+    else:
+        verdict = "By this site's own ratings the two are level: both score %d. Pick the one you want to play." % su
+    myth = next((a for a in path["avoid"] if "Necromancer" in a["name"]), None)
+    myth_line = "<p><strong>%s.</strong> %s</p>" % (esc(myth["name"]), esc(myth["why"])) if myth else ""
+    meta = next((f for f in path["focus"] if "meta" in f["head"].lower()), None)
+    meta_line = "<p>%s</p>" % esc(meta["body"]) if meta else ""
+
+    def frames_table(table: str, label: str) -> str:
+        values, frames = breakpoint_row(source, table, "warlock")
+        return (
+            '<div class="table-wrap" tabindex="0"><table class="data"><caption>%s</caption>'
+            "<thead><tr><th>%s</th>%s</tr></thead><tbody><tr><th>Frames</th>%s</tr></tbody></table></div>"
+            % (
+                esc(label),
+                esc(table.split("_")[0]),
+                "".join("<td>%d%%</td>" % v for v in values),
+                "".join("<td>%d</td>" % f for f in frames),
+            )
+        )
+
+    return (
+        '<div class="wrap"><article class="article warlock-page">'
+        '<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/start">Start a class</a><span>/</span>Warlock</p>'
+        '<p class="eyebrow">The newest class · Reign of the Warlock</p>'
+        "<h1>The Warlock, solo self-found</h1>"
+        '<p class="lead">Which of his three builds to aim for, what to take at every level with nothing traded, '
+        "and whether he or the Necromancer should be your first character.</p>"
+        '<h2 id="pick">Pick your Warlock</h2>'
+        "<p>%s</p>" % esc(path["archetypeIntro"])
+        + '<div class="warlock-picks">' + cards + "</div>"
+        '<h2 id="levels">Level by level, with nothing traded</h2>'
+        "<p>%s</p>" % esc(path["levelIntro"])
+        + '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr>'
+        "<th>Levels</th><th>Take</th><th>Leave</th><th>Why</th></tr></thead><tbody>"
+        + bands
+        + "</tbody></table></div>"
+        '<p>The first ten points, gear slot by slot and the four mistakes to avoid are on the '
+        '<a href="/start?c=Warlock">Warlock class path</a>; every point to level 99 is on each build page.</p>'
+        '<h2 id="necromancer">Warlock or Necromancer first?</h2>'
+        "<p>Both fight from behind something they summoned. This compares the Warlock's no-gear build with the "
+        "Necromancer's, using the numbers on their build pages.</p>"
+        '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr><th scope="col">Compared on</th>'
+        '<th scope="col"><a href="/build/%s">%s</a></th><th scope="col"><a href="/build/%s">%s</a></th>'
+        "</tr></thead><tbody>" % (us, esc(fu.get("name", us)), rival, esc(fr.get("name", rival)))
+        + compare
+        + "</tbody></table></div>"
+        "<p>%s</p>" % esc(verdict)
+        + myth_line
+        + '<h2 id="open">Still being worked out</h2>'
+        + meta_line
+        + "<p>His breakpoints are in the site's tables like every other class. These are the rows the build pages "
+        'quote; <a href="/metrics#breakpoints">the metrics page</a> has every class, and '
+        '<a href="/guide/numbers">the numbers register</a> says which patch each rule was checked against.</p>'
+        + frames_table("FCR_TABLES", "Faster cast rate")
+        + frames_table("FHR_TABLES", "Faster hit recovery")
+        + frames_table("IAS_TABLES", "Increased attack speed")
+        + '<h2 id="next">Read next</h2><ul>'
+        '<li><a href="/guide/sunders">Sunder charms</a>: the immune monster his demons cannot hurt is the one a charm fixes.</li>'
+        '<li><a href="/guide/terror-zones">Terror Zones</a>: where to take him once the build is online.</li>'
+        '<li><a href="/skill-tree">The skill tree builder</a>: all thirty Warlock skills with their real levels.</li>'
+        '<li><a href="/grail">The Holy Grail tracker</a>: tick off what he finds, the Warlock uniques included.</li>'
+        "</ul>"
+        + report_line(ORIGIN[0], "/warlock", "the Warlock page", PATCH.get("version", ""))
+        + "</article></div>"
+    )
+
+
 def update_href(link: str) -> str:
     """A link from the updates list as the URL Workers serves."""
     for pattern, replacement in JS_LINK_REWRITES:
@@ -1716,6 +1962,15 @@ def prerender_hub(
         text = text.replace(
             '<div id="route-body"></div>',
             route_static(builds, build_fields, build_data, source_data),
+        )
+        return without_data_script(text)
+    elif page == "warlock.html":
+        text = re.sub(
+            r'<div id="warlock-body">.*?</article></div></div>',
+            lambda _m: warlock_static(source_data, build_fields, build_data),
+            text,
+            count=1,
+            flags=re.S,
         )
         return without_data_script(text)
     elif page == "updates.html":
@@ -2180,6 +2435,8 @@ def build_llms(
         "- [Build planner](%s/build-planner): spend stat points and plan gear in the browser, saved in localStorage." % origin,
         "- [Character guide](%s/plan): the saved plan written up as a document, downloadable as Markdown or printable; "
         "it is assembled in the browser from your own saved plan, so the page itself is a shell." % origin,
+        "- [Warlock](%s/warlock): the newest class for solo self-found play: his three builds, the level bands and "
+        "how he compares with the Necromancer." % origin,
         "- [Start a class](%s/start): the first ten points and the levelling route for all %d classes."
         % (origin, len(CLASS_ART)),
         "",
@@ -3248,6 +3505,7 @@ def check(
         "/metrics",
         "/runes",
         "/grail",
+        "/warlock",
     ):
         if origin + path not in llms:
             problems.append("llms.txt does not mention %s" % path)
