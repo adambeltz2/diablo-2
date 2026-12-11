@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2R Holy Grail Tracker: Uniques, Sets, Runewords</title>
+<meta name="description" content="Tick off every Diablo II: Resurrected unique, set item and runeword you find, Warlock items included. Saved on your device, with backup and restore. Free, no account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/grail.css">
+</head>
+<body data-page="grail">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Meta Moo
+    </a>
+    <span class="brand-tag" title="Diablo II: Resurrected">D2R</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="builds.html">Builds</a>
+      <a href="skill-tree.html">Skill tree</a>
+      <a href="guides.html">Guides</a>
+      <a href="metrics.html">Metrics</a>
+      <a href="chronicles.html">Chronicles</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Diablo II: Resurrected · Tools</p>
+      <h1>The Holy Grail tracker</h1>
+      <p>
+        A Holy Grail is the solo player's long game: find every unique, every set item and every
+        runeword at least once. Tick each one off here as it drops. The list comes from the game's own
+        tables, Reign of the Warlock included, and your ticks stay in this browser: no account, nothing
+        sent anywhere.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel panel-stack grail-progress" id="grail-progress" aria-live="polite">
+        <h2>Your grail</h2>
+        <p class="muted">Loading the item list…</p>
+      </div>
+
+      <div class="grail-controls" id="grail-controls">
+        <label class="grail-search-label" for="grail-search">Find an item, a base or a set</label>
+        <input class="grail-search" id="grail-search" type="search" placeholder="Shako, Stone of Jordan, Tal Rasha…" autocomplete="off">
+        <div class="filter-row" id="grail-tabs" role="group" aria-label="Show">
+          <button class="filter-btn" type="button" data-tab="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-tab="uniques" aria-pressed="false">Uniques</button>
+          <button class="filter-btn" type="button" data-tab="sets" aria-pressed="false">Set items</button>
+          <button class="filter-btn" type="button" data-tab="runewords" aria-pressed="false">Runewords</button>
+        </div>
+        <label class="grail-missing" for="grail-missing">
+          <input type="checkbox" id="grail-missing">
+          Only show what I still need
+        </label>
+        <p class="result-count" id="grail-count" aria-live="polite"></p>
+      </div>
+
+      <div id="grail-list" class="grail-list">
+        <noscript><p class="muted">The tracker needs JavaScript to save your ticks. The item list is still the game's: every unique, set item and runeword.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="keep-safe">
+    <div class="wrap">
+      <div class="panel panel-stack grail-keep">
+        <h2>Keep it safe</h2>
+        <p class="muted">
+          Your grail lives in this browser only. Clearing site data, a new phone or a private window
+          starts you from nothing, so download a backup now and then. The file also moves your grail
+          to another device.
+        </p>
+        <div class="grail-actions">
+          <button class="btn btn-primary" type="button" id="grail-backup">Download backup</button>
+          <label class="btn btn-ghost grail-load" for="grail-import">Load a backup</label>
+          <input class="grail-file" type="file" id="grail-import" accept=".json,application/json">
+          <button class="btn btn-ghost" type="button" id="grail-clear">Start over</button>
+        </div>
+        <p class="result-count" id="grail-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">What counts</span>
+          <h2>The rules this grail keeps</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <article class="panel">
+          <h3>Uniques</h3>
+          <p class="muted">
+            Every unique the game can drop. The eight Rainbow Facets count separately, one for each element on
+            death and on level-up, and a sunder charm counts in the Latent form it drops in. Quest items such as
+            the Horadric Staff and Khalim's Will do not count.
+          </p>
+        </article>
+        <article class="panel">
+          <h3>Set items</h3>
+          <p class="muted">
+            Every set item, grouped by its set, with the two Reign of the Warlock sets included. A set shows how
+            many of its pieces you have, so a nearly finished set is easy to spot.
+          </p>
+        </article>
+        <article class="panel">
+          <h3>Runewords</h3>
+          <p class="muted">
+            You make a runeword rather than find it, so tick it when you have made it once. A recipe with two
+            versions, such as Hustle in armour and in a weapon, counts once. The
+            <a href="runes.html">rune checker</a> shows what your runes can make today.
+          </p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:26px">
+        <strong>Where the hunt goes next:</strong> most of a grail drops in level 85 areas and Terror Zones. The
+        <a href="guide.html?g=drop-locations">drop locations guide</a> and the
+        <a href="guide.html?g=terror-zones">Terror Zone guide</a> say where to look, and the
+        <a href="guide.html?g=magic-find">magic find guide</a> says how much it helps.
+      </div>
+      <p class="muted" style="margin-top:22px;max-width:70ch">
+        The item list is read from the Diablo II: Resurrected game tables as published by the
+        <a href="https://github.com/blizzhackers/d2data" rel="noopener">d2data project</a>, with the names the
+        game shows, and rebuilt by a script after each patch. Ethereal versions and item tiers are not tracked
+        separately.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          Meta Moo
+        </a>
+        <p>An unofficial fan reference for Diablo II: Resurrected — builds, guides, and the numbers behind them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h2 class="footer-head">Reference</h2>
+          <a href="builds.html">All builds</a>
+          <a href="metrics.html#breakpoints">Breakpoints</a>
+          <a href="metrics.html#runewords">Runewords</a>
+          <a href="runes.html">Rune checker</a>
+          <a href="metrics.html#areas">Level 85 areas</a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head">Guides</h2>
+          <a href="guide.html?g=levelling">Levelling roadmap</a>
+          <a href="guide.html?g=sunders">Sunder charms</a>
+          <a href="guide.html?g=magic-find">Magic find</a>
+          <a href="guide.html?g=ubers">Uber Tristram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Unofficial fan site. Diablo II and Diablo II: Resurrected are trademarks of Blizzard Entertainment. Not affiliated with or endorsed by Blizzard.</p>
+      <p>Tables reflect D2R patch 3.4 and later.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/grail-data.js"></script>
+<script src="assets/js/grail.js"></script>
+</body>
+</html>

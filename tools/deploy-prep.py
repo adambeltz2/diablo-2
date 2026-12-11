@@ -68,6 +68,7 @@ PAGE_FILES = [
     "start.html",
     "build-planner.html",
     "runes.html",
+    "grail.html",
     "plan.html",
     "route.html",
     "updates.html",
@@ -107,6 +108,7 @@ PAGE_TRAILS = {
     "/start": [("/", "Home"), ("/start", "Start a class")],
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
     "/runes": [("/", "Home"), ("/runes", "Rune checker")],
+    "/grail": [("/", "Home"), ("/grail", "Holy Grail tracker")],
     "/route": [("/", "Home"), ("/route", "Next run")],
     "/updates": [("/", "Home"), ("/updates", "Site updates")],
 }
@@ -2172,6 +2174,8 @@ def build_llms(
         "- [Breakpoints, runewords and area levels](%s/metrics): the FCR and FHR tables, rune upgrades and farming spots." % origin,
         "- [Rune checker](%s/runes): add the runes you have and see which runewords they make, with the base and the ones you are a rune short of."
         % origin,
+        "- [Holy Grail tracker](%s/grail): tick off every unique, set item and runeword you find, Warlock items included; "
+        "saved in the browser, with a backup file." % origin,
         "- [Skill tree](%s/skill-tree): every class tree with prerequisites and a point budget." % origin,
         "- [Build planner](%s/build-planner): spend stat points and plan gear in the browser, saved in localStorage." % origin,
         "- [Character guide](%s/plan): the saved plan written up as a document, downloadable as Markdown or printable; "
@@ -3243,6 +3247,7 @@ def check(
         "/start",
         "/metrics",
         "/runes",
+        "/grail",
     ):
         if origin + path not in llms:
             problems.append("llms.txt does not mention %s" % path)
@@ -3517,7 +3522,7 @@ def main() -> int:
         # One place for the two pages that are not in the old footer yet.
         text = text.replace(
             '<a href="/runes">Rune checker</a>',
-            '<a href="/runes">Rune checker</a>\n          <a href="/route">Next run</a>\n          <a href="/updates">Site updates</a>',
+            '<a href="/runes">Rune checker</a>\n          <a href="/grail">Holy Grail tracker</a>\n          <a href="/route">Next run</a>\n          <a href="/updates">Site updates</a>',
             1,
         )
         if ISSUES_URL not in text:

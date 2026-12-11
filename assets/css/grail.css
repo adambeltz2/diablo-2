@@ -1,0 +1,296 @@
+/* Holy Grail tracker on /grail. Loaded only by that page, after styles.css,
+   and built on the same custom properties and panel shell. */
+
+.grail-progress h2,
+.grail-keep h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  margin: 0;
+}
+
+.grail-total {
+  margin: 0;
+  color: var(--text);
+}
+
+.grail-total strong {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  color: var(--gold-bright);
+  margin-right: 4px;
+}
+
+.grail-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.grail-bar-label {
+  color: var(--text-strong);
+}
+
+.grail-bar-num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.grail-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.grail-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim, #8a6f3e), var(--gold));
+  transition: width 0.25s ease;
+}
+
+.grail-sets-done {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.grail-controls {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 18px;
+}
+
+.grail-search-label {
+  font-size: 0.9rem;
+  color: var(--text-strong);
+}
+
+.grail-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.grail-search:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.grail-missing {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.grail-missing input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold);
+  color-scheme: dark;
+}
+
+.grail-controls .result-count {
+  margin: 0;
+}
+
+.grail-kind + .grail-kind {
+  margin-top: 30px;
+}
+
+.grail-kind-head {
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  margin: 0 0 10px;
+}
+
+.grail-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  margin-bottom: 10px;
+}
+
+.grail-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--display);
+  color: var(--text-strong);
+}
+
+.grail-group-head::-webkit-details-marker {
+  display: none;
+}
+
+.grail-group-head::before {
+  content: "\25B8";
+  color: var(--gold);
+  margin-right: 2px;
+  transition: transform 0.15s ease;
+}
+
+.grail-group[open] > .grail-group-head::before {
+  transform: rotate(90deg);
+}
+
+.grail-group-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.grail-group-num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.grail-group-num.is-done {
+  color: var(--gold-bright);
+}
+
+.grail-group-head:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.grail-items {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 10px;
+}
+
+.grail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.grail-item:hover {
+  border-color: var(--line);
+  background: var(--panel-2);
+}
+
+.grail-item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.grail-box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+}
+
+.grail-item[aria-pressed="true"] .grail-box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.grail-item[aria-pressed="true"] .grail-box::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.grail-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.grail-name {
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.grail-item[aria-pressed="true"] .grail-name {
+  color: var(--gold-bright);
+}
+
+.grail-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.grail-when {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.grail-empty {
+  padding: 18px 0;
+}
+
+.grail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grail-actions .btn {
+  min-height: 44px;
+}
+
+.grail-load {
+  cursor: pointer;
+}
+
+.grail-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grail-actions:has(.grail-file:focus-visible) .grail-load {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grail-fill,
+  .grail-group-head::before {
+    transition: none;
+  }
+}

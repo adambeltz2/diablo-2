@@ -3608,6 +3608,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
 const UPDATES = [
   {
     date: "2026-12-11",
+    title: "A Holy Grail tracker",
+    body: "Tick off every unique, set item and runeword as it drops: 397 uniques, 135 set items in 34 sets and 98 runewords, Reign of the Warlock items included. The list is read from the game's own tables, not typed by hand. Your ticks stay in your browser, with a backup file to keep them safe or move them to another device.",
+    link: "/grail",
+    label: "Holy Grail tracker"
+  },
+  {
+    date: "2026-12-11",
     title: "The solo question, answered first",
     body: "The build list and the class page now answer the best-solo-class question before anything else. The site names the Summoner Necromancer as the safest first run, with the Hammerdin, Blizzard Sorceress and Lightning Trapper behind it and a reason for each. Those ratings are the site's own, not a fact about the game.",
     link: "/start",

@@ -225,6 +225,15 @@ dispatches on that attribute and renders the page body.
   Run the script after a patch that changes skills; it stops if a skill name in
   `SKILL_TREES` has no row, so a renamed skill needs an entry in its `ALIASES`.
   Never type a synergy percentage by hand.
+- The Holy Grail list on `/grail` is not in `data.js` either:
+  `assets/js/grail-data.js` is written by `tools/build-grail.py` from the game
+  tables in blizzhackers/d2data (`uniqueitems`, `setitems`, `runes` and the
+  item bases, with display names from `allstrings-eng`). Uniques and set items
+  count when `spawnable` is 1, minus the quest items; runewords count when
+  `complete` is 1. Run the script after a patch that adds items; never edit the
+  list by hand. `assets/js/grail.js` saves ticks under `metamoo.grail.v1` and
+  backups carry `app: "metamoo-grail"`: the list's ids (`u<n>`, `s<n>`,
+  `rRuneword<n>`) are the game's row ids, so a regenerated list keeps old ticks.
 - Class names are the eight in `CLASS_ORDER`; art is
   `assets/img/classes/<class lowercase>.jpg`. Images are original
   illustrations, not Blizzard assets, and the cards rely on their `width` and
