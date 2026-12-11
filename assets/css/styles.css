@@ -1709,6 +1709,27 @@ table.data td.rw-base {
   margin: 0 0 16px;
 }
 
+/* The answer to "best solo class" sits above the class picker, so it needs
+   more room than an inline note and a heading of its own. */
+.solo-callout {
+  padding: 22px 24px;
+  margin: 0 0 34px;
+}
+
+.solo-callout h2 {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+}
+
+.solo-callout ul {
+  margin: 12px 0;
+  padding-left: 20px;
+}
+
+.solo-callout li + li {
+  margin-top: 8px;
+}
+
 /* ---------- tables ---------- */
 
 .article table.data.wide {

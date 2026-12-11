@@ -249,6 +249,11 @@ against, and a link to the source that says it.
   build fails if a page drops a guarded claim or brings back the wrong wording.
   When a patch moves one, edit `data.js` and the list in the same commit. Never
   delete a row to get a green build.
+- The answer to "best solo class" is the build's own `solo.rating`, not a
+  separate opinion: `/start` and the `/builds` callout name the four builds that
+  score 5/5. `BEST_SOLO` and `BEST_SOLO_BUILDS` in `tools/deploy-prep.py` fail
+  the build if the copy loses the answer or a named build drops below 5, so the
+  sentence and the rating stay together.
 - The reader-facing copy is `/guide/numbers`: one row per number, with the patch
   and the source URL. Update that page first, then the guides that repeat it.
 - If you cannot link a source, do not ship the number. Soften the sentence or cut

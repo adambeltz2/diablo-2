@@ -3607,6 +3607,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    back to the page it touched. */
 const UPDATES = [
   {
+    date: "2026-12-11",
+    title: "The solo question, answered first",
+    body: "The build list and the class page now answer the best-solo-class question before anything else. The site names the Summoner Necromancer as the safest first run, with the Hammerdin, Blizzard Sorceress and Lightning Trapper behind it and a reason for each. Those ratings are the site's own, not a fact about the game.",
+    link: "/start",
+    label: "Best solo class"
+  },
+  {
     date: "2026-12-10",
     title: "Choosing a class, said out loud",
     body: "The class page now says how to pick a class before it lists the eight paths. Every table in a guide can also be reached and scrolled with the keyboard, and the not-found page no longer loads the whole data file.",

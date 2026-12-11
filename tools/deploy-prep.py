@@ -2457,6 +2457,18 @@ CLAIM_SOURCE: list[tuple[str, str, str]] = [
 ]
 
 
+# "Best solo class" is the question this site answers first, and the answer is
+# the build's own solo rating: the copy names four builds as 5/5, so a rating
+# that drops below 5 makes the sentence false. The build stops instead of
+# leaving a wrong answer on the pages that rank for the question.
+BEST_SOLO: tuple[tuple[str, str, str], ...] = (
+    ("start.html", "Best solo class", "the best-solo-class question"),
+    ("start.html", "Summoner Necromancer", "the pick for a first solo run"),
+    ("builds.html", "Best solo class?", "the best-solo-class callout"),
+)
+BEST_SOLO_BUILDS = ("summoner", "hammerdin", "blizzard", "trapper")
+
+
 def claims_review(patch: dict[str, str]) -> str:
     """The guarded facts, their dates and their sources: the review queue."""
     lines = [
@@ -2626,6 +2638,27 @@ def check(
         found = text.count(needle)
         if found < expected:
             problems.append("%s lists %d of the %d entries" % (page, found, expected))
+
+    # The best-solo-class answer, against the ratings it is built on.
+    for rel, needle, what in BEST_SOLO:
+        if needle not in read(out / rel):
+            problems.append("%s no longer states %s (%r)" % (rel, what, needle))
+    for entry_id in BEST_SOLO_BUILDS:
+        rating = build_fields.get(entry_id, {}).get("solo", "")
+        if rating != "5":
+            problems.append(
+                "best solo class names %s, but data.js rates it %s/5" % (entry_id, rating or "nothing")
+            )
+
+    # Every dated entry has to reach /updates. The parser reads a fixed field
+    # order, so a rewritten body can drop out of it and vanish without a word.
+    updates_block = re.search(r"const UPDATES = \[(.*?)\n\];", source_data, re.S)
+    declared = len(re.findall(r'^    date: "', updates_block.group(1), re.M)) if updates_block else 0
+    listed = read(out / "updates.html").count('<li class="update-item">')
+    if declared != listed:
+        problems.append(
+            "updates.html lists %d of the %d dated entries in data.js" % (listed, declared)
+        )
 
     # one page per build and per guide, each with its own composed share card
     expected_cards = {
