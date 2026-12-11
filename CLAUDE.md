@@ -295,3 +295,41 @@ against, and a link to the source that says it.
 - Rule-bearing guides end with a "Where this comes from" line (`GUIDE_SOURCES` in
   `tools/deploy-prep.py`) that links the register, so the number is one click
   from the sentence that uses it.
+
+## Working with others
+
+More than one writer, and more than one chat, commits to `main`. A change has to
+survive someone else's commit landing first.
+
+- Start from the newest `main`: fetch, then fast-forward your branch before you
+  edit. Never edit on a stale checkout.
+- One change, one commit, pushed once the build is green. Do not leave finished
+  work sitting unmerged while another writer moves the site.
+- If a push is rejected, fetch and merge `main` into your branch, fix the cause,
+  rebuild, push again. Never force push and never rewrite history.
+- The shared files are `tools/deploy-prep.py`, `assets/js/data.js`,
+  `assets/css/styles.css`, `index.html` and this file. Add your rows next to
+  theirs and never reformat or reorder what is already there.
+- Never delete a guard row, a claim row or a check to get a green build. If a
+  merge drops one, the merge is wrong.
+- After a merge from `main`, read the diff that came into `tools/deploy-prep.py`
+  and `assets/js/data.js`. The build catches a guard that no longer matches the
+  data; it cannot catch a guard someone removed.
+- If your edit and someone else's touch the same sentence, show both versions to
+  the site owner and let them choose. Do not overwrite silently.
+
+## Pages added after the first eight
+
+- `/classes` is drawn by `assets/js/classes.js` from `assets/js/data-classes.js`,
+  a compact `BUILDS` slice the build writes (`id, name, class, power, gearNeed,
+  onlineBy, solo, damage`). Do not point it at `data.js`: the whole block is
+  124 KB for eight rows.
+- `/run` is the solo run tracker. `assets/js/run.js` reads `RUN_TRACKS` from
+  `data-run.js`, which the build writes from each build's own `levels` rows, and
+  saves under `hcodex.run`. A band is never typed here: add a row to `levels`.
+- `/season` is static copy with one `{{PATCH}}` token. It carries no dates.
+- Every build entry has `farm`: three rows (`starter`, `mid`, `endgame`), each an
+  `AREAS` name and a `why` with no digit in it. The build fails on a missing
+  tier, an unknown area, a number, or a farm area that is not on the page.
+- Build pages carry a `.page-jump` bar. Its targets are ids written by
+  `build_static`, so a new section needs an id there to appear in the bar.

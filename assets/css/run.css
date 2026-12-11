@@ -1,0 +1,233 @@
+/* Solo run tracker on /run. Loaded only by that page, after styles.css, and
+   built on the same custom properties and panel shell as the rest of the site. */
+
+.run-progress h2,
+.run-panel h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  margin: 0;
+}
+
+.run-count {
+  margin: 0;
+  color: var(--text);
+}
+
+.run-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.run-bar-label {
+  color: var(--text-strong);
+}
+
+.run-bar-num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.run-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.run-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold-dim, #8a6f3e), var(--gold));
+  transition: width 0.25s ease;
+}
+
+.run-next {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--gold-bright);
+}
+
+/* ---------- picker ---------- */
+
+.run-pick {
+  display: grid;
+  gap: 8px;
+}
+
+.run-pick-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.run-select {
+  width: 100%;
+  max-width: 34rem;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text-strong);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.run-select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.run-note,
+.run-missing {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.run-missing {
+  color: var(--gold-bright);
+}
+
+/* ---------- bands ---------- */
+
+.run-bands {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.run-band {
+  margin: 0;
+}
+
+.run-band.is-done {
+  border-color: var(--gold-dim, #8a6f3e);
+}
+
+.run-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.run-band-level {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.12rem;
+  color: var(--gold-bright);
+}
+
+.run-band-name {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.run-band-count {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.run-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.run-step {
+  margin: 0;
+}
+
+.run-step-label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-areas:
+    "box key"
+    ".   text";
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 10px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.run-step-label:hover {
+  background: rgba(201, 164, 95, 0.06);
+}
+
+.run-step-box {
+  grid-area: box;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.run-step-box:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.run-step-key {
+  grid-area: key;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.run-step-text {
+  grid-area: text;
+  min-width: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.run-step-box:checked ~ .run-step-text {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--gold-dim, #8a6f3e);
+}
+
+/* ---------- actions ---------- */
+
+.run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.run-status {
+  margin: 0;
+}
+
+.run-status:empty {
+  display: none;
+}
+
+.run-copy-box {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+@media (min-width: 900px) {
+  .run-steps {
+    grid-template-columns: 1fr;
+  }
+}

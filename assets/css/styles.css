@@ -4208,3 +4208,46 @@ tr:target td { background: rgba(201, 164, 95, 0.1); }
 .update-item h2 { font-size: 1.12rem; margin: 8px 0 6px; }
 .update-item p { margin: 0 0 8px; color: var(--muted); }
 .update-item .update-link { margin: 0; }
+
+/* On a build page, the sections are long enough that a phone reader needs a
+   way back to the top of the page structure rather than a scroll hunt. */
+.page-jump {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin: 0 0 8px;
+  background: linear-gradient(180deg, var(--bg) 70%, transparent);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.page-jump::-webkit-scrollbar { display: none; }
+.page-jump span {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-right: 4px;
+}
+.page-jump a {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.page-jump a:hover, .page-jump a:focus-visible { border-color: var(--gold); color: var(--gold); }
+
+/* Where to farm it: three rows, one per gear tier. */
+.farm-table td:first-child { white-space: nowrap; font-weight: 600; }
+.farm-table td:nth-child(2) { white-space: nowrap; }

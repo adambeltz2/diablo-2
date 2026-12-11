@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2R Solo Run Tracker: Level and Gear Checklist</title>
+<meta name="description" content="Follow one solo self-found character to Hell: tick off the skills, stats and gear of every level band, saved on your device. Free, no account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/run.css">
+</head>
+<body data-page="run">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Meta Moo
+    </a>
+    <span class="brand-tag" title="Diablo II: Resurrected">D2R</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="builds.html">Builds</a>
+      <a href="skill-tree.html">Skill tree</a>
+      <a href="guides.html">Guides</a>
+      <a href="metrics.html">Metrics</a>
+      <a href="chronicles.html">Chronicles</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Diablo II: Resurrected · Tools</p>
+      <h1>The solo run tracker</h1>
+      <p>
+        One character, one run to Hell. Pick a build and the tracker lays out that build's own
+        level-by-level plan in five bands. Tick a line when you have done it. Your ticks stay in this
+        browser: no account, nothing sent anywhere.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel panel-stack run-progress">
+        <h2>This run</h2>
+        <p class="run-count" id="run-summary">Reading the plan…</p>
+        <div class="run-bar-head">
+          <span class="run-bar-label">Bands done</span>
+          <span class="run-bar-num" id="run-bar-num">0 of 5</span>
+        </div>
+        <div class="run-track"><div class="run-fill" id="run-bar"></div></div>
+        <p class="run-next" id="run-next"></p>
+      </div>
+
+      <div class="panel panel-stack run-panel">
+        <h2>Choose the character</h2>
+        <div class="run-pick">
+          <label class="run-pick-label" for="run-build">Build</label>
+          <select class="run-select" id="run-build"></select>
+        </div>
+        <p class="muted run-note" id="run-build-note"></p>
+        <p class="muted run-missing" id="run-missing" hidden></p>
+      </div>
+
+      <div class="run-bands" id="run-bands"></div>
+      <noscript><p class="muted">The tracker needs JavaScript to draw the plan and save your ticks. The plan itself is the level-by-level table on each build page.</p></noscript>
+
+      <div class="run-actions">
+        <button class="btn btn-ghost" type="button" id="run-reset">Reset this run</button>
+        <button class="btn btn-ghost" type="button" id="run-copy">Copy summary</button>
+        <p class="result-count run-status" id="run-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Where the plan comes from</span>
+          <h2>It is the build page, band by band</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <article class="panel">
+          <h3>The build's own words</h3>
+          <p class="muted">
+            Every line here is copied from the level-by-level table on that build's page. The tracker
+            adds no advice of its own, so it cannot disagree with the build you are following.
+          </p>
+        </article>
+        <article class="panel">
+          <h3>Five bands</h3>
+          <p class="muted">
+            The bands are the build page's five level ranges. A band is done when its skills, its
+            stats and its gear are ticked, and the next band is then the one to work on.
+          </p>
+        </article>
+        <article class="panel">
+          <h3>Saved, not sent</h3>
+          <p class="muted">
+            Ticks are kept in this browser for each build, so two characters do not share a list.
+            Clearing site data clears them. The
+            <a href="grail.html">grail tracker</a> works the same way for items.
+          </p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:26px">
+        <strong>Want the reasoning behind a band?</strong> Open the
+        <a href="builds.html">builds page</a>, pick the build and read the level-by-level table with its
+        gear tiers. The
+        <a href="guide.html?g=levelling">levelling roadmap</a> covers the parts that every class shares.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          Meta Moo
+        </a>
+        <p>An unofficial fan reference for Diablo II: Resurrected — builds, guides, and the numbers behind them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h2 class="footer-head">Reference</h2>
+          <a href="builds.html">All builds</a>
+          <a href="metrics.html#breakpoints">Breakpoints</a>
+          <a href="metrics.html#runewords">Runewords</a>
+          <a href="runes.html">Rune checker</a>
+          <a href="metrics.html#areas">Level 85 areas</a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head">Guides</h2>
+          <a href="guide.html?g=levelling">Levelling roadmap</a>
+          <a href="guide.html?g=sunders">Sunder charms</a>
+          <a href="guide.html?g=magic-find">Magic find</a>
+          <a href="guide.html?g=ubers">Uber Tristram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Unofficial fan site. Diablo II and Diablo II: Resurrected are trademarks of Blizzard Entertainment. Not affiliated with or endorsed by Blizzard.</p>
+      <p>Tables reflect D2R patch 3.4 and later.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/data-run.js"></script>
+<script src="assets/js/run.js"></script>
+</body>
+</html>

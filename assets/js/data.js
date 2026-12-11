@@ -25,6 +25,11 @@ const BUILDS = [
     gearNeed: 2,
     onlineBy: 24,
     solo: { rating: 5, note: "The best solo all-rounder: two Spirit bases and a sunder charm, all findable offline." },
+    farm: [
+      { tier: "starter", area: "The Pit, Levels 1–2", why: "The classic starter farm, and the corridors keep the packs coming at you." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, and open ground keeps the hammer spiral clear." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The seals come in packs, which is what a spiral of hammers wants." },
+    ],
     summary:
       "Blessed Hammers that almost nothing resists, the tankiest shield in the game, and a build that farms every corner of Sanctuary.",
     overview:
@@ -104,6 +109,11 @@ const BUILDS = [
     gearNeed: 2,
     onlineBy: 24,
     solo: { rating: 5, note: "Solo from the first Countess run. Insight on a mercenary is the only thing you have to find." },
+    farm: [
+      { tier: "starter", area: "Mausoleum", why: "No cold immunes worth mentioning, so the first Hell farm does not stall." },
+      { tier: "mid", area: "Ancient Tunnels", why: "No natural cold immunes here, and the rooms are wide enough to kite in." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "One Blizzard covers a whole seal, and the seals keep coming." },
+    ],
     summary:
       "Cold Mastery strips resistance for free, so Blizzard deletes whole screens on a shoestring budget. The classic first farmer.",
     overview:
@@ -179,6 +189,11 @@ const BUILDS = [
     gearNeed: 5,
     onlineBy: 30,
     solo: { rating: 2, note: "A trade build in disguise. Without Crescent Moon and Infinity it is a lot of work for a solo run." },
+    farm: [
+      { tier: "starter", area: "Ruined Temple / Disused Fane", why: "Small, quick and good for lightning, which suits short close fights." },
+      { tier: "mid", area: "Forgotten Temple / Reliquary", why: "Compact layouts keep the pack inside the nova instead of at its edge." },
+      { tier: "endgame", area: "Worldstone Keep, Levels 1–3", why: "Dense and dangerous, and the tight rooms suit a build that fights close." },
+    ],
     summary:
       "Nova hits everything around you at once. With Energy Shield and Infinity's Conviction it is one of the fastest clearers in D2R — and one of the flimsiest.",
     overview:
@@ -254,6 +269,11 @@ const BUILDS = [
     gearNeed: 1,
     onlineBy: 1,
     solo: { rating: 5, note: "The classic solo start: it clears Hell with zero gear and never needs a party." },
+    farm: [
+      { tier: "starter", area: "The Pit, Levels 1–2", why: "The classic starter farm, and the army does not need gear to start it." },
+      { tier: "mid", area: "Stony Tomb, Levels 1–2", why: "Wide open, so the skeletons surround a pack instead of queueing behind you." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and the army takes the seals for you." },
+    ],
     summary:
       "A wall of skeletons, one curse, and Corpse Explosion. The safest, cheapest character in the game — and it only gets better with gear.",
     overview:
@@ -328,6 +348,11 @@ const BUILDS = [
     gearNeed: 4,
     onlineBy: 30,
     solo: { rating: 3, note: "Solo-viable, but Death's Web is a long self-found hunt. Expect to farm it with a second character." },
+    farm: [
+      { tier: "starter", area: "Stony Tomb, Levels 1–2", why: "Wide open ground lets the cloud spread before the pack closes on you." },
+      { tier: "mid", area: "Arachnid Lair", why: "Tight rooms keep the pack inside the cloud while it does its work." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "Big packs walk into the cloud, and the damage keeps working as you move." },
+    ],
     summary:
       "Lower Resist, then a nova of poison that ticks through whole packs. Slow to kill, fast to clear, and it ignores most immunities with a sunder.",
     overview:
@@ -400,6 +425,11 @@ const BUILDS = [
     gearNeed: 4,
     onlineBy: 30,
     solo: { rating: 3, note: "Grief is the build. Solo, expect a long stretch with Oath before it feels good." },
+    farm: [
+      { tier: "starter", area: "Stony Tomb, Levels 1–2", why: "Wide open, so a whirl between packs never ends against a wall." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, with room to spin through the whole pack." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The seals give crowds to spin through, and the boss room is one more." },
+    ],
     summary:
       "Spin through packs with two big weapons and let Crushing Blow and leech do the rest. The most satisfying melee build in the game.",
     overview:
@@ -474,6 +504,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 30,
     solo: { rating: 4, note: "The best self-found income in the game once Grief exists; until then it is a slow Council killer." },
+    farm: [
+      { tier: "starter", area: "Sewers Levels 1–2", why: "A short walk from the Bazaar, so a short gold run still gets going." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, and the walk back to town is short." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "Packs, seals and a boss in one trip, which is what a gold run wants." },
+    ],
     summary:
       "Berserk the High Council, hork the corpses, count your gold. The most efficient rune and jewelry farm in the game once it is set up.",
     overview:
@@ -547,6 +582,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 30,
     solo: { rating: 4, note: "Titan's is target-farmable and Razortail is cheap; a strong solo pick from Nightmare onward." },
+    farm: [
+      { tier: "starter", area: "Ruined Temple / Disused Fane", why: "Small and quick, and lightning clears these rooms before anything closes." },
+      { tier: "mid", area: "Forgotten Temple / Reliquary", why: "Compact layouts put the pack in the line the javelin wants." },
+      { tier: "endgame", area: "Throne of Destruction", why: "Steady waves in one room, which suits a build that kills in lines." },
+    ],
     summary:
       "Lightning Fury turns one javelin into a screen-wide chain. With pierce and Conviction, nothing survives the first throw.",
     overview:
@@ -623,6 +663,11 @@ const BUILDS = [
     gearNeed: 5,
     onlineBy: 24,
     solo: { rating: 2, note: "Solo this because you love it. Faith is a huge self-found project and nothing else comes close." },
+    farm: [
+      { tier: "starter", area: "Underground Passage Level 2", why: "A short walk from Stony Field, so the run starts without a trek." },
+      { tier: "mid", area: "Stony Tomb, Levels 1–2", why: "Wide open, so the pack cannot close the gap before the arrows land." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The seals walk at you from a distance, which is the fight the bow wants." },
+    ],
     summary:
       "Strafe and Multi Shot with Faith's Fanaticism. Expensive, stylish, and genuinely strong once the bow is finished.",
     overview:
@@ -697,6 +742,11 @@ const BUILDS = [
     gearNeed: 2,
     onlineBy: 24,
     solo: { rating: 5, note: "Traps need no gear and no attack rating. The cheapest solo Hell clearer after the summoner." },
+    farm: [
+      { tier: "starter", area: "Ruined Temple / Disused Fane", why: "Small and quick, and the trap field covers the whole room." },
+      { tier: "mid", area: "Forgotten Temple / Reliquary", why: "Compact layouts keep monsters walking through the traps." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "Big packs walk into the traps, and the seals give you time to set them." },
+    ],
     summary:
       "Five sentries doing your damage while you stand somewhere safe. Cheap, safe and quietly one of the best farmers in the game.",
     overview:
@@ -771,6 +821,11 @@ const BUILDS = [
     gearNeed: 4,
     onlineBy: 53,
     solo: { rating: 3, note: "Two Mosaics means Mal, Gul and Amn without trade — a real project, but it pays off enormously." },
+    farm: [
+      { tier: "starter", area: "Ancient Tunnels", why: "No natural cold immunes, and the charges cycle through every element anyway." },
+      { tier: "mid", area: "Arachnid Lair", why: "Tight rooms keep the pack inside the charge cycle." },
+      { tier: "endgame", area: "Throne of Destruction", why: "Steady waves, and the charges carry from one wave into the next." },
+    ],
     summary:
       "Two Mosaic claws keep every Martial Arts charge alive forever. All three elements at once, on every hit — the strongest melee build in D2R.",
     overview:
@@ -845,6 +900,11 @@ const BUILDS = [
     gearNeed: 4,
     onlineBy: 30,
     solo: { rating: 3, note: "Needs a real weapon. Solo, Oath in an ethereal base will carry you a long way." },
+    farm: [
+      { tier: "starter", area: "The Pit, Levels 1–2", why: "The classic starter farm, and the passages do not pin a melee build." },
+      { tier: "mid", area: "Stony Tomb, Levels 1–2", why: "Wide open, so the shifted form cannot be surrounded in a corner." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and the seals come to you." },
+    ],
     summary:
       "A werewolf with a very fast, very large axe. Fury hits five times a swing, and with the right weapon it is a top-tier melee build.",
     overview:
@@ -919,6 +979,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 24,
     solo: { rating: 4, note: "HOTO and Spirit are both craftable solo, and Tornado needs no sunder to work." },
+    farm: [
+      { tier: "starter", area: "Mausoleum", why: "No cold immunes worth mentioning, so the first farm does not stall." },
+      { tier: "mid", area: "Ancient Tunnels", why: "No natural cold immunes here, and the rooms are open enough to move in." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and the tornadoes cover a seal." },
+    ],
     summary:
       "Tornado does physical damage, which almost nothing resists. Add Hurricane for chip damage and Cyclone Armor for safety.",
     overview:
@@ -993,6 +1058,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 30,
     solo: { rating: 4, note: "Black in a club is a solo Uber starter; Grief later. Slow at everything else." },
+    farm: [
+      { tier: "starter", area: "The Pit, Levels 1–2", why: "The classic starter farm, and the fight starts as soon as you walk in." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, with room to pick the fight." },
+      { tier: "endgame", area: "Throne of Destruction", why: "One boss after another, which is what a smiter is built for." },
+    ],
     summary:
       "Smite always hits, cannot be interrupted and triggers Crushing Blow on every swing. This is the build that kills the Ubers.",
     overview:
@@ -1067,6 +1137,11 @@ const BUILDS = [
     gearNeed: 2,
     onlineBy: 24,
     solo: { rating: 4, note: "Three summons by level 18 and no weapon needed; the cheapest way to play the class solo." },
+    farm: [
+      { tier: "starter", area: "Stony Tomb, Levels 1–2", why: "Wide open, so the pets and their targets both have room." },
+      { tier: "mid", area: "Arachnid Lair", why: "Tight rooms keep the pack in front of the pets and not behind you." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and the pets take the seal bosses." },
+    ],
     summary:
       "A goatman, a tainted and a defiler do the fighting while you mark the pack and pay the upkeep out of your own life.",
     overview:
@@ -1156,6 +1231,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 30,
     solo: { rating: 3, note: "Wants a real weapon and the ward kept up; the harder of the two Warlock builds to run solo." },
+    farm: [
+      { tier: "starter", area: "Underground Passage Level 2", why: "A short walk from Stony Field, so a melee build starts close to the fight." },
+      { tier: "mid", area: "Forgotten Temple / Reliquary", why: "Compact layouts keep the fight in reach of the cleave." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The seals ask for a build that can hold a doorway, and this one can." },
+    ],
     summary:
       "Cleave and Echoing Strike in melee, Psychic Ward to survive the gap, and Blade Warp to leave when the ward is not enough.",
     overview:
@@ -1237,6 +1317,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 30,
     solo: { rating: 3, note: "Clears a packed room from behind three sigils, but it wants cast rate and resistances before Hell and the payoff is at level 30." },
+    farm: [
+      { tier: "starter", area: "Stony Tomb, Levels 1–2", why: "Wide open, so the fire and the rot cover the whole pack." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, and the floor spells suit a chokepoint." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The seals are prepared rooms, which is what this build does best." },
+    ],
     summary:
       "Ring of Fire and Flame Wave cover the floor, Miasma Chain rots what survives, and Apocalypse at 30 turns a prepared room into corpses.",
     overview:
@@ -1329,6 +1414,11 @@ const BUILDS = [
     gearNeed: 4,
     onlineBy: 30,
     solo: { rating: 3, note: "The safest bow build a solo player can run: everything is frozen, and the gear it wants is farmable offline." },
+    farm: [
+      { tier: "starter", area: "Mausoleum", why: "No cold immunes worth mentioning, so the freeze never meets a wall." },
+      { tier: "mid", area: "Ancient Tunnels", why: "No natural cold immunes here, and nothing reaches you while it is frozen." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "Big packs freeze where they stand, and the splash does the rest." },
+    ],
     summary:
       "Freezing Arrow freezes the pack in place and the splash does the killing, so nothing ever reaches you.",
     overview:
@@ -1408,6 +1498,11 @@ const BUILDS = [
     gearNeed: 3,
     onlineBy: 24,
     solo: { rating: 3, note: "Cheap to arm — the damage is in the boots — but it is a single-target build that wants Crushing Blow before Hell." },
+    farm: [
+      { tier: "starter", area: "The Pit, Levels 1–2", why: "The classic starter farm, and the boots alone are enough to clear it." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, and the kicks do not need a weapon." },
+      { tier: "endgame", area: "Throne of Destruction", why: "Waves and then Baal, which is the fight the boots are for." },
+    ],
     summary:
       "Dragon Talon kicks with Crushing Blow and does not care what weapon you hold, so the whole build runs on boots.",
     overview:
@@ -1488,6 +1583,11 @@ const BUILDS = [
     gearNeed: 4,
     onlineBy: 30,
     solo: { rating: 3, note: "The best single-target killer a Barbarian has, and the worst at staying alive — a Grief and a lot of life make it work." },
+    farm: [
+      { tier: "starter", area: "Sewers Levels 1–2", why: "Narrow rooms suit a swing that ends a fight in one or two hits." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, and the fight is over before the crowd forms." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and magic damage cuts the seals." },
+    ],
     summary:
       "Berserk turns your swing into magic damage that ignores almost every immunity, at the cost of your defence.",
     overview:
@@ -1569,6 +1669,11 @@ const BUILDS = [
     gearNeed: 1,
     onlineBy: 30,
     solo: { rating: 4, note: "Needs no weapon and no runeword to function: a Grizzly at 30 solos Normal and Nightmare on its own." },
+    farm: [
+      { tier: "starter", area: "The Pit, Levels 1–2", why: "The wolves take the passage, and nothing in the build needs a weapon." },
+      { tier: "mid", area: "Stony Tomb, Levels 1–2", why: "Wide open, so the bear and the wolves can spread out." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The pets hold the seals while you stay out of the way." },
+    ],
     summary:
       "A Grizzly, a pack of wolves and two spirits. Nothing in the build needs a weapon, and nothing in it is fast.",
     overview:
@@ -1644,6 +1749,11 @@ const BUILDS = [
     gearNeed: 2,
     onlineBy: 30,
     solo: { rating: 4, note: "White is two runes and a wand base with the right staffmod; the build farms from there." },
+    farm: [
+      { tier: "starter", area: "Maggot Lair Level 3", why: "Tight corridors let one bone wall close the whole room." },
+      { tier: "mid", area: "Swampy Pit, Levels 1–3", why: "A short walk from the Flayer Jungle, and the bends suit a wall." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The seals come in packs, and Bone Spear pierces a line of them." },
+    ],
     summary:
       "Bone Spear and Bone Spirit are magic damage, so almost nothing resists them. A caster with a wall in front of it.",
     overview:
@@ -1719,6 +1829,11 @@ const BUILDS = [
     gearNeed: 5,
     onlineBy: 30,
     solo: { rating: 3, note: "The most gear-hungry Paladin: without a real weapon it is a worse Hammerdin, with Grief it is one of the fastest boss killers." },
+    farm: [
+      { tier: "starter", area: "Underground Passage Level 2", why: "A short walk from Stony Field, with room to pick the fight." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, with room to pick the fight." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and a five-swing build needs packs." },
+    ],
     summary:
       "Five swings, Fanaticism, and the highest single-target melee damage a Paladin has. It lives or dies on the weapon.",
     overview:
@@ -1794,6 +1909,11 @@ const BUILDS = [
     gearNeed: 2,
     onlineBy: 24,
     solo: { rating: 3, note: "Cheap and fast where fire is not blocked; Act IV is the wall until a Flame Rift arrives." },
+    farm: [
+      { tier: "starter", area: "Stony Tomb, Levels 1–2", why: "Wide open, so Meteor lands where the pack is going." },
+      { tier: "mid", area: "River of Flame", why: "Good density on the way in, and Fire Wall suits the choke." },
+      { tier: "endgame", area: "Chaos Sanctuary", why: "The best all-round farm in the game, and the seals walk into the fire." },
+    ],
     summary:
       "Fire Ball for the small things, Meteor for the doorway, Fire Wall for anything that walks at you in a line.",
     overview:
@@ -3606,6 +3726,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-11",
+    title: "Where to farm it, and three new pages",
+    body: "Every build now says which area feeds each gear tier, solo, with no drop odds invented. Three pages are new: one table that puts the eight classes side by side, a tracker for the run itself, and what to do in the first week of a new patch.",
+    link: "/classes",
+    label: "New pages"
+  },
   {
     date: "2026-12-11",
     title: "A page for the Warlock",

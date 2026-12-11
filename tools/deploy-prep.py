@@ -68,6 +68,9 @@ PAGE_FILES = [
     "start.html",
     "build-planner.html",
     "runes.html",
+    "classes.html",
+    "season.html",
+    "run.html",
     "grail.html",
     "warlock.html",
     "plan.html",
@@ -109,6 +112,9 @@ PAGE_TRAILS = {
     "/start": [("/", "Home"), ("/start", "Start a class")],
     "/build-planner": [("/", "Home"), ("/build-planner", "Build planner")],
     "/runes": [("/", "Home"), ("/runes", "Rune checker")],
+    "/classes": [("/", "Home"), ("/classes", "Classes")],
+    "/season": [("/", "Home"), ("/season", "Your first week")],
+    "/run": [("/", "Home"), ("/run", "Solo run tracker")],
     "/grail": [("/", "Home"), ("/grail", "Holy Grail tracker")],
     "/warlock": [("/", "Home"), ("/start", "Start a class"), ("/warlock", "Warlock")],
     "/route": [("/", "Home"), ("/route", "Next run")],
@@ -425,6 +431,15 @@ def build_rows(source: str) -> dict[str, dict]:
         solo = re.search(r'rating: (\d+), note: "([^"]*)"', field_block(chunk, "solo"))
         rows[entry_id] = {
             "damage": js_strings(field_block(chunk, "damage")),
+            # Where to farm each gear tier, solo. No odds, no counts: the guard
+            # refuses a digit in `why`, so a drop rate cannot get in.
+            "farm": [
+                {"tier": a, "area": b, "why": c}
+                for a, b, c in re.findall(
+                    r'\{\s*tier: "([^"]*)",\s*area: "([^"]*)",\s*why: "([^"]*)"\s*\}',
+                    field_block(chunk, "farm"),
+                )
+            ],
             "skills": [
                 {"name": a, "pts": b, "note": c}
                 for a, b, c in re.findall(
@@ -1135,6 +1150,34 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
             html.escape(run.get("title", "")),
         )
 
+    farm_rows = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (
+            html.escape({"starter": "Minimal", "mid": "Medium", "endgame": "High"}.get(row.get("tier", ""), row.get("tier", ""))),
+            html.escape(row.get("area", "")),
+            html.escape(row.get("why", "")),
+        )
+        for row in rows.get("farm", [])
+    )
+    farm_panel = ""
+    if farm_rows:
+        farm_panel = (
+            '<div class="detail-block" id="where-to-farm"><h2>Where to farm it</h2>'
+            '<p class="tier-lede">Solo, the gear has to come from an area this build can clear. One area per '
+            "tier, chosen for what this build does rather than for a drop table. The game level of every area is "
+            'on <a href="/metrics">Metrics</a>, and the drop rules are on '
+            '<a href="/guide/drop-locations">Drop locations</a>.</p>'
+            '<div class="table-wrap" tabindex="0"><table class="data farm-table">'
+            "<thead><tr><th>Tier</th><th>Area</th><th>Why this one</th></tr></thead>"
+            "<tbody>" + farm_rows + "</tbody></table></div></div>"
+        )
+    jump = (
+        '<nav class="page-jump" aria-label="On this page"><span>On this page</span>'
+        '<a href="#overview">Overview</a><a href="#skill-plan">Skills</a>'
+        '<a href="#level-by-level">Level by level</a><a href="#gear-by-tier">Gear</a>'
+        + ('<a href="#where-to-farm">Where to farm</a>' if farm_rows else "")
+        + '<a href="#how-to-play">Play</a><a href="#strengths">Pros &amp; cons</a></nav>'
+    )
     body = (
         '<section class="detail-hero"><div class="wrap">'
         '<p class="breadcrumb"><a href="/builds">Builds</a><span>/</span>' + html.escape(cls) + "</p>"
@@ -1145,26 +1188,27 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
         "<h1>" + html.escape(meta["name"]) + "</h1>"
         '<p class="lead">' + html.escape(fields.get("summary", "")) + "</p>"
         '<div class="detail-meta">' + "".join(chips) + "</div>"
-        "</div></section>"
+        "</div></section>" + jump +
         '<div class="wrap"><div class="detail-grid"><div>'
-        '<div class="detail-block"><h2>Overview</h2><p>' + html.escape(fields.get("overview", "")) + "</p></div>"
-        '<div class="detail-block"><h2>Skill plan</h2>'
-        '<table class="skill-table"><thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead>'
-        "<tbody>" + skills + "</tbody></table></div>"
-        '<div class="detail-block"><h2>Level by level</h2>'
+        '<div class="detail-block" id="overview"><h2>Overview</h2><p>' + html.escape(fields.get("overview", "")) + "</p></div>"
+        '<div class="detail-block" id="skill-plan"><h2>Skill plan</h2>'
+        '<div class="table-wrap" tabindex="0"><table class="skill-table">'
+        "<thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead>"
+        "<tbody>" + skills + "</tbody></table></div></div>"
+        '<div class="detail-block" id="level-by-level"><h2>Level by level</h2>'
         '<p class="tier-lede">Every level gives one skill point and five stat points, plus the quest skill '
         "points. The skill column spends them in the order the plan above sets out. The gear column is the "
         "tier you should be wearing in that band.</p>"
         '<div class="table-wrap"><table class="skill-table level-table">'
         '<thead><tr><th>Levels</th><th>Skill points</th><th>Stat points</th><th>Gear</th></tr></thead>'
         "<tbody>" + levels + "</tbody></table></div></div>"
-        '<div class="detail-block"><h2>Gear by tier</h2>'
+        '<div class="detail-block" id="gear-by-tier"><h2>Gear by tier</h2>'
         '<p class="tier-lede">Minimal is what the build needs to function. Medium is comfortable Hell farming. '
         "High is the finished character — the version you are working toward. "
         '<a href="/guide/rune-farming">Where to farm the runes in each tier →</a></p>'
-        '<div class="gear-tiers">' + tiers + "</div></div>"
-        '<div class="detail-block"><h2>How to play it</h2><ol class="steps">' + steps + "</ol></div>"
-        '<div class="detail-block"><h2>Strengths &amp; weaknesses</h2><div class="pros-cons">'
+        '<div class="gear-tiers">' + tiers + "</div></div>" + farm_panel +
+        '<div class="detail-block" id="how-to-play"><h2>How to play it</h2><ol class="steps">' + steps + "</ol></div>"
+        '<div class="detail-block" id="strengths"><h2>Strengths &amp; weaknesses</h2><div class="pros-cons">'
         '<div><h3>Strengths</h3><ul class="plain-list plus">' + pros + "</ul></div>"
         '<div><h3>Weaknesses</h3><ul class="plain-list minus">' + cons + "</ul></div>"
         "</div></div>" + related_block(related) +
@@ -3575,6 +3619,124 @@ def hash_assets(out: Path) -> list[tuple[str, str]]:
     return renamed
 
 
+def write_class_data(
+    out: Path,
+    build_fields: dict[str, dict[str, str]],
+    build_data: dict[str, dict],
+    class_order: list[str],
+) -> str:
+    """A compact BUILDS slice for /classes, in the shape one build card expects.
+
+    The table needs eight numbers per build, not the whole article, so the page
+    gets this file instead of the 124 KB BUILDS block in data.js.
+    """
+    rows: list[str] = []
+    for entry_id, fields in build_fields.items():
+        data = build_data.get(entry_id, {})
+        rows.append(
+            "  { id: %s, name: %s, class: %s, power: %d, gearNeed: %d, onlineBy: %d, "
+            "solo: { rating: %d, note: %s }, damage: %s }"
+            % (
+                json.dumps(entry_id),
+                json.dumps(fields.get("name", entry_id)),
+                json.dumps(fields.get("class", "")),
+                int(fields.get("power") or 0),
+                int(fields.get("gearNeed") or 0),
+                int(fields.get("onlineBy") or 1),
+                int(fields.get("solo") or 0),
+                json.dumps(data.get("solo_note", "")),
+                json.dumps(data.get("damage", [])),
+            )
+        )
+    body = "/* Written by tools/deploy-prep.py for /classes. Edit data.js, not this file. */\n"
+    body += "const CLASS_ORDER = %s;\n\n" % json.dumps(class_order)
+    body += "const BUILDS = [\n%s\n];\n" % ",\n".join(rows)
+    (out / "assets/js" / "data-classes.js").write_text(body, encoding="utf-8")
+    return '<script src="/assets/js/data-classes.js"></script>'
+
+
+def write_run_data(out: Path, build_fields: dict[str, dict[str, str]], build_data: dict[str, dict]) -> None:
+    """The one file /run reads: five level bands per build, nothing else.
+
+    The bands are the build's own `levels` rows, so the tracker cannot say
+    something the build page does not already say.
+    """
+    tracks: list[str] = []
+    for entry_id, fields in build_fields.items():
+        bands = build_data.get(entry_id, {}).get("levels", [])
+        rows = ",\n".join(
+            "    { band: %s, skills: %s, stats: %s, gear: %s }"
+            % (
+                json.dumps(row.get("band", "")),
+                json.dumps(row.get("skills", "")),
+                json.dumps(row.get("stats", "")),
+                json.dumps(row.get("gear", "")),
+            )
+            for row in bands
+        )
+        tracks.append(
+            "  { id: %s, name: %s, class: %s, bands: [\n%s\n  ] }"
+            % (
+                json.dumps(entry_id),
+                json.dumps(fields.get("name", entry_id)),
+                json.dumps(fields.get("class", "")),
+                rows,
+            )
+        )
+    body = "/* Written by tools/deploy-prep.py for /run. Edit data.js, not this file. */\n"
+    body += "const RUN_TRACKS = [\n%s\n];\n" % ",\n".join(tracks)
+    (out / "assets/js" / "data-run.js").write_text(body, encoding="utf-8")
+
+
+def content_problems(
+    out: Path,
+    builds: list[str],
+    build_fields: dict[str, dict[str, str]],
+    build_data: dict[str, dict],
+    source_data: str,
+) -> list[str]:
+    """The farm path, page slice and run-time table checks.
+
+    `farm` is new copy on every build page, so it gets the same treatment as a
+    number: an area that is not in AREAS, a tier out of order, or a digit in the
+    reason fails the build. A farm path is advice, never a drop rate.
+    """
+    problems: list[str] = []
+    areas = {row["name"] for row in area_rows(source_data)}
+    for entry_id in builds:
+        farm = build_data.get(entry_id, {}).get("farm") or []
+        if [row.get("tier") for row in farm] != ["starter", "mid", "endgame"]:
+            problems.append(
+                "%s has no farm path of three tiers (starter, mid, endgame)" % entry_id
+            )
+            continue
+        text = visible_text(read(out / "build" / (entry_id + ".html")))
+        for row in farm:
+            if row["area"] not in areas:
+                problems.append("%s farms %r, which is not in AREAS" % (entry_id, row["area"]))
+            if re.search(r"\d|%", row["why"]):
+                problems.append(
+                    "%s farm row for %s states a number; a farm path carries no odds"
+                    % (entry_id, row["area"])
+                )
+            if row["area"] not in text:
+                problems.append(
+                    "build page %s does not show its %s farm area %r"
+                    % (entry_id, row["tier"], row["area"])
+                )
+    for page, stem in (("classes.html", "data-classes"), ("run.html", "data-run")):
+        if stem not in read(out / page):
+            problems.append("%s does not load %s.js" % (page, stem))
+    app_js = "".join(read(path) for path in sorted((out / "assets/js").glob("app*.js")))
+    for bad, what in (
+        ('<div class="table-wrap">', "a .table-wrap with no tab stop"),
+        ('class="bp-table">', "a breakpoint table with no tab stop"),
+    ):
+        if bad in app_js:
+            problems.append("app.js draws %s" % what)
+    return problems
+
+
 def build_stamp() -> str:
     """The commit and time this folder was written, so a live page says what is live."""
     sha = (os.environ.get("WORKERS_CI_COMMIT_SHA") or os.environ.get("GITHUB_SHA") or "").strip()
@@ -3671,7 +3833,7 @@ def main() -> int:
     for dirname in ASSET_DIRS:
         shutil.copytree(ROOT / dirname, out / dirname)
 
-    for js_name in ("data.js", "app.js"):
+    for js_name in ("data.js", "app.js", "classes.js", "run.js"):
         target = out / "assets/js" / js_name
         target.write_text(rewrite_js(read(target)), encoding="utf-8")
 
@@ -3780,7 +3942,7 @@ def main() -> int:
         # One place for the two pages that are not in the old footer yet.
         text = text.replace(
             '<a href="/runes">Rune checker</a>',
-            '<a href="/runes">Rune checker</a>\n          <a href="/grail">Holy Grail tracker</a>\n          <a href="/route">Next run</a>\n          <a href="/updates">Site updates</a>',
+            '<a href="/runes">Rune checker</a>\n          <a href="/classes">Class table</a>\n          <a href="/run">Run tracker</a>\n          <a href="/grail">Holy Grail tracker</a>\n          <a href="/season">Your first week</a>\n          <a href="/route">Next run</a>\n          <a href="/updates">Site updates</a>',
             1,
         )
         if ISSUES_URL not in text:
@@ -3798,6 +3960,15 @@ def main() -> int:
                 text,
                 count=1,
             )
+        elif page == "classes.html":
+            text = re.sub(
+                r'<script src="/?assets/js/data\.js"></script>',
+                lambda m: write_class_data(out, build_fields, build_data, class_order),
+                text,
+                count=1,
+            )
+        elif page == "run.html":
+            write_run_data(out, build_fields, build_data)
         (out / page).write_text(text, encoding="utf-8")
 
     # One real page per build, guide and chronicle, with its own head and page.
@@ -3907,6 +4078,7 @@ def main() -> int:
         counts=counts,
         patch=PATCH,
     )
+    problems += content_problems(out, builds, build_fields, build_data, source_data)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)
     print("output:   %s" % out)

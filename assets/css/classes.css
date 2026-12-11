@@ -1,0 +1,94 @@
+/* Class comparison page on /classes. Loaded only by that page, after
+   styles.css, and built on the same custom properties and table shell. */
+
+/* Seven columns of prose need more than the shared 520px before the wrapper
+   starts to scroll, so the table keeps its own floor. */
+table.data.class-table {
+  min-width: 820px;
+}
+
+table.data.class-table th.class-name {
+  text-align: left;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(201, 164, 95, 0.1);
+  vertical-align: top;
+  font-family: var(--display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+table.data.class-table th.class-name a {
+  text-decoration: none;
+}
+
+table.data.class-table th.class-name a:hover,
+table.data.class-table th.class-name a:focus-visible {
+  text-decoration: underline;
+}
+
+table.data.class-table td.class-builds {
+  color: var(--text);
+  min-width: 190px;
+}
+
+.class-sep {
+  color: var(--muted);
+}
+
+table.data.class-table td.class-score,
+table.data.class-table td.class-damage {
+  white-space: nowrap;
+}
+
+.class-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--gold-bright);
+}
+
+.class-sub {
+  display: block;
+  color: var(--text-strong);
+  font-size: 0.84rem;
+}
+
+.class-note {
+  display: block;
+  margin-top: 4px;
+  max-width: 34ch;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+  white-space: normal;
+}
+
+table.data.class-table td.class-damage {
+  color: var(--text);
+  white-space: normal;
+  min-width: 130px;
+}
+
+/* The line that counts the classes and builds, under the table. */
+.class-status {
+  margin: 16px 0 0;
+}
+
+.class-noscript {
+  margin-top: 18px;
+}
+
+/* Two explainer panels: side by side when there is room, stacked on a phone. */
+.grid.class-notes {
+  margin-top: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+@media (max-width: 520px) {
+  .grid.class-notes {
+    grid-template-columns: 1fr;
+  }
+}

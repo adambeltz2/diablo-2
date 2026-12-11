@@ -1,0 +1,99 @@
+/* ============================================================
+   /season — the first-week plan
+   Loaded after styles.css, so only what this page adds lives here.
+   ============================================================ */
+
+.week-plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  counter-reset: week-step;
+  min-width: 0;
+}
+
+.week-step {
+  position: relative;
+  counter-increment: week-step;
+  min-width: 0;
+  padding: 22px 24px 22px 74px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.week-step::before {
+  content: counter(week-step);
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.75;
+}
+
+.week-step h2 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 1.22rem;
+  line-height: 1.3;
+  color: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+
+.week-step p {
+  margin: 0 0 10px;
+  max-width: 70ch;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.week-step p:last-child {
+  margin-bottom: 0;
+}
+
+.week-why {
+  color: var(--muted);
+}
+
+.week-why strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.week-links {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.week-links a {
+  color: var(--gold-bright);
+  text-underline-offset: 3px;
+}
+
+.season-track {
+  max-width: 76ch;
+}
+
+.season-track a {
+  color: var(--gold-bright);
+}
+
+@media (max-width: 560px) {
+  .week-step {
+    padding: 46px 16px 18px;
+  }
+
+  .week-step::before {
+    left: 16px;
+    top: 14px;
+    font-size: 1.6rem;
+  }
+
+  .week-step h2 {
+    font-size: 1.1rem;
+  }
+}

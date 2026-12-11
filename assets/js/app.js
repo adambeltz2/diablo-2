@@ -459,12 +459,12 @@
       "</div></section>" +
       '<div class="wrap"><div class="detail-grid"><div>' +
       '<div class="detail-block"><h2>Overview</h2><p>' + esc(b.overview) + "</p></div>" +
-      '<div class="detail-block"><h2>Skill plan</h2><table class="skill-table"><thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead><tbody>' +
-      skillRows + "</tbody></table></div>" +
+      '<div class="detail-block"><h2>Skill plan</h2><div class="table-wrap" tabindex="0"><table class="skill-table"><thead><tr><th>Skill</th><th>Points</th><th>Why</th></tr></thead><tbody>' +
+      skillRows + "</tbody></table></div></div>" +
       (levelRows
         ? '<div class="detail-block"><h2>Level by level</h2>' +
           '<p class="tier-lede">Every level gives one skill point and five stat points, plus the quest skill points. The skill column spends them in the order the plan above sets out. The gear column is the tier you should be wearing in that band.</p>' +
-          '<div class="table-wrap"><table class="skill-table level-table"><thead><tr><th>Levels</th><th>Skill points</th><th>Stat points</th><th>Gear</th></tr></thead><tbody>' +
+          '<div class="table-wrap" tabindex="0"><table class="skill-table level-table"><thead><tr><th>Levels</th><th>Skill points</th><th>Stat points</th><th>Gear</th></tr></thead><tbody>' +
           levelRows + "</tbody></table></div></div>"
         : "") +
       '<div class="detail-block"><h2>Gear by tier</h2>' +
@@ -474,6 +474,24 @@
       tierBlock("Medium", "Comfortable in Hell.", b.gear.mid) +
       tierBlock("High", "The finished character.", b.gear.endgame) +
       "</div></div>" +
+      (b.farm && b.farm.length
+        ? '<div class="detail-block"><h2>Where to farm it</h2>' +
+          '<p class="tier-lede">Solo, the gear has to come from an area this build can clear. One area per tier, chosen for what this build does rather than for a drop table. The game level of every area is on <a href="metrics.html">Metrics</a>, and the drop rules are on <a href="guide.html?g=drop-locations">Drop locations</a>.</p>' +
+          '<div class="table-wrap" tabindex="0"><table class="data farm-table"><thead><tr><th>Tier</th><th>Area</th><th>Why this one</th></tr></thead><tbody>' +
+          b.farm
+            .map(
+              (row) =>
+                "<tr><td>" +
+                esc({ starter: "Minimal", mid: "Medium", endgame: "High" }[row.tier] || row.tier) +
+                "</td><td>" +
+                esc(row.area) +
+                "</td><td>" +
+                esc(row.why) +
+                "</td></tr>"
+            )
+            .join("") +
+          "</tbody></table></div></div>"
+        : "") +
       '<div class="detail-block"><h2>How to play it</h2><ol class="steps">' +
       b.playstyle.map((s) => "<li>" + esc(s) + "</li>").join("") +
       "</ol></div>" +
@@ -1989,7 +2007,7 @@
 
   function bpTable(t, hitIndex, kind) {
     return (
-      '<div class="bp-table"><h3>' + esc(t.label) + " — " + (kind || "FCR") + ' %</h3><table><thead><tr>' +
+      '<div class="bp-table" tabindex="0"><h3>' + esc(t.label) + " — " + (kind || "FCR") + ' %</h3><table><thead><tr>' +
       t.values.map((v) => "<th>" + v + "</th>").join("") +
       "</tr></thead><tbody><tr>" +
       t.frames.map((f, i) => '<td class="' + (hitIndex === i ? "hit" : "") + '">' + f + "f</td>").join("") +
