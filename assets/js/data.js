@@ -3256,7 +3256,7 @@ const GUIDES = [
   {
     id: "numbers",
     published: "2026-12-10",
-    updated: "2026-12-10",
+    updated: "2026-12-11",
     title: "Numbers, and the patch they were checked on",
     category: "Mechanics",
     readTime: 7,
@@ -3341,6 +3341,12 @@ const GUIDES = [
         <li><strong>Whether the original charms still drop.</strong> The classic rule was champions, uniques, super uniques and bosses in Hell Terror Zones. Since 3.0 the charm that drops is the Latent version, and 3.2 let magic find bring one from any monster. Sources still disagree about the originals in the Reign of the Warlock era, so treat a Latent charm as the reliable source and do not plan a run around a specific boss drop.</li>
       </ul>
 
+      <h2>Rows with no source link</h2>
+      <p>Every other guarded number on this site names a page a reader can open. One does not, and this page says so instead of leaving it resting on nothing.</p>
+      <ul>
+        <li><strong>Which recipes the 3.3 rollover freed.</strong> The <a href="guide.html?g=patch-history">patch history</a> says the change kept eight recipes Ladder only and freed the rest. Blizzard's 3.3 notes put those eight both ways: one paragraph lists them as items that become available in Non-Ladder, and the next line calls items that were changed Ladder only. The trackers split on whether the expansion lifts the lock. No single link settles it, so the <a href="#ladder-rules">ladder section above</a> names both readings and quotes the trackers that separate the two game versions. A later note that settles it removes this row.</li>
+      </ul>
+
       <h2>Sources</h2>
       <ul>
         <li><a href="https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded">Blizzard: Ladder Season Two</a> — Terror Zones, the level cap table and the six sunder charms.</li>
@@ -3348,6 +3354,7 @@ const GUIDES = [
         <li><a href="https://news.blizzard.com/en-us/article/24296140/diablo-ii-resurrected-ladder-season-15-coming-soon">Blizzard: Season 15 notes (3.3)</a> — the Latent sunder minimum drop level and the magic find rules.</li>
         <li><a href="https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16">Blizzard: Season 16 notes (3.4)</a> — the twenty rebuilt items and the Eternity change.</li>
         <li><a href="https://maxroll.gg/d2/resources/damage-reductions">Maxroll: damage reductions</a> — the resistance penalties, the 75% cap and the 95% ceiling.</li>
+        <li><a href="https://d2runewizard.com/ladder">D2Runewizard: Ladder-only list</a> — "cannot be made on Ladder at all", for Mosaic, and the eight recipes the expansion frees.</li>
       </ul>
       <p>If a number here disagrees with the game in front of you, the game is right. <a href="https://github.com/adambeltz2/diablo-2/issues">Open an issue on the site's tracker</a> and I will change this page.</p>
     `
@@ -3601,9 +3608,9 @@ const RUNEWORDS = [
   { name: "Nadir", runes: "Nef · Tir", base: "2-socket helm", tier: "levelling", effect: "Cheap defence and Cloak of Shadows charges.", bestFor: "Any class", src: "original" },
   { name: "Delirium", runes: "Lem · Ist · Io", base: "3-socket helm", tier: "mid", effect: "+2 skills, 25% MF, and Delirium procs.", bestFor: "Any class", src: "110" },
   { name: "Flickering Flame", runes: "Nef · Pul · Vex", base: "3-socket helm", tier: "endgame", effect: "+3 fire skills and -10–15% enemy fire resistance.", bestFor: "Fire Sorceress", src: "d2r" },
-  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters. Ladder only in the base game; Ladder and Non-Ladder with Reign of the Warlock.", bestFor: "Fury Druid", src: "d2r", ladder: "only" },
+  { name: "Metamorphosis", runes: "Io · Cham · Fal", base: "3-socket helm", tier: "endgame", effect: "Werewolf and Werebear skill bonuses for shapeshifters. Ladder only in the base game; Ladder and Non-Ladder with Reign of the Warlock.", bestFor: "Fury Druid", src: "ladder", ladder: "only" },
   { name: "Plague", runes: "Cham · Shael · Um", base: "3-socket sword, dagger or claw", tier: "endgame", effect: "Cleansing aura, Lower Resist procs, -23% enemy poison resistance.", bestFor: "Assassin", src: "d2r" },
-  { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build. Non-Ladder only.", bestFor: "Mosaic Assassin", src: "d2r", ladder: "off" },
+  { name: "Mosaic", runes: "Mal · Gul · Amn", base: "3-socket claw", tier: "endgame", effect: "Finishers keep Martial Arts charges. The whole Mosaic build. Non-Ladder only.", bestFor: "Mosaic Assassin", src: "ladder", ladder: "off" },
   { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin.", bestFor: "Assassin", src: "d2r" },
   { name: "Obedience", runes: "Hel · Ko · Thul · Eth · Fal", base: "5-socket polearm", tier: "mid", effect: "Crushing Blow and huge damage on a mercenary.", bestFor: "Mercenary", src: "110" },
   { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler.", bestFor: "Nova Sorceress", src: "110" },
@@ -3640,6 +3647,7 @@ const RUNEWORD_SOURCES = {
   "110": { label: "Arreat Summit — patch 1.10 runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-110.shtml" },
   "111": { label: "Arreat Summit — patch 1.11 runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-111.shtml" },
   d2r: { label: "Maxroll — Diablo II: Resurrected runewords", url: "https://maxroll.gg/d2/items/runewords" },
+  ladder: { label: "D2Runewizard — the Ladder-only list", url: "https://d2runewizard.com/ladder" },
   "34": { label: "Blizzard — Ladder Season 16 notes (patch 3.4)", url: "https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16" }
 };
 

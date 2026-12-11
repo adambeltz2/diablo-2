@@ -271,6 +271,10 @@ against, and a link to the source that says it.
   sentence and the rating stay together.
 - The reader-facing copy is `/guide/numbers`: one row per number, with the patch
   and the source URL. Update that page first, then the guides that repeat it.
+  `tools/check-sources.py` fetches every URL the page cites; a guarded claim it
+  cannot reach is named on `/guide/numbers` under "Rows with no source link",
+  so a reader sees which lines rest on the site's reading rather than a source.
+  When you give one a link, remove its row from that list in the same commit.
 - If you cannot link a source, do not ship the number. Soften the sentence or cut
   it, and say what is uncertain on the page — "Two numbers still open" on
   `/guide/numbers` is the pattern.

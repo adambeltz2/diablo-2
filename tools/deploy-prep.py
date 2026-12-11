@@ -2705,7 +2705,7 @@ def missing_from_page(label: str, values: list[tuple[str, str]], text: str) -> l
 # data.js and this list in the same commit, so a stale number fails the build
 # instead of shipping quietly. A row checked before the live patch shipped also
 # fails: the review list says which rows need a look after a new season.
-CLAIM_CHECKED = "2026-12-10"
+CLAIM_CHECKED = "2026-12-11"
 
 CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ("guide/numbers.html", "45 / 47 / 48", "the Terror Zone caps on Normal", CLAIM_CHECKED),
@@ -2736,6 +2736,13 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ),
     ("guide/numbers.html", "Non-Ladder only", "Mosaic's ladder rule", CLAIM_CHECKED),
     ("guide/numbers.html", "checked against <strong>patch 3.4</strong>", "the patch the numbers were checked on", CLAIM_CHECKED),
+    ("guide/numbers.html", "Rows with no source link", "the plain list of rows with no source link", CLAIM_CHECKED),
+    (
+        "guide/numbers.html",
+        "Which recipes the 3.3 rollover freed",
+        "the 3.3 ladder direction named as a row with no source link",
+        CLAIM_CHECKED,
+    ),
     ("guide/terror-zones.html", 'href="/guide/numbers#tz-rotation"><strong>thirty minutes</strong>', "the Terror Zone rotation", CLAIM_CHECKED),
     ("guide/sunders.html", "set to <strong>95%</strong>", "a sunder's resistance floor", CLAIM_CHECKED),
     ("guide/hardcore.html", "enters Hell at +15%", "the Nightmare-to-Hell resistance margin", CLAIM_CHECKED),
@@ -2749,7 +2756,7 @@ CLAIM_ABSENT: list[tuple[str, str, str, str]] = [
     ("guide/sunders.html", "only from Champion, Unique, Super Unique or Boss monsters", "the 2.5 sunder drop rule", CLAIM_CHECKED),
     ("guide/magic-find.html", "only from Champion, Unique, Super Unique and Boss", "the 2.5 sunder drop rule", CLAIM_CHECKED),
     ("guide/patch-history.html", "unlocked eight of them", "the direction of the 3.3 ladder change", CLAIM_CHECKED),
-    ("build/mosaic.html", "ladder-only to create", "where Mosaic can be made", CLAIM_CHECKED),
+    ("build/mosaic.html", "ladder-only to create", "Mosaic's ladder rule", CLAIM_CHECKED),
 ]
 
 # Facts that live in the data rather than in a built page.

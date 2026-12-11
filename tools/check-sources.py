@@ -16,7 +16,8 @@ Where the rows come from: the guarded facts are CLAIM_PRESENT, CLAIM_ABSENT and
 CLAIM_SOURCE in tools/deploy-prep.py. The URLs are the register in
 tools/../assets/js/data.js: RUNEWORD_SOURCES, the source list at the end of
 /guide/numbers and LIVE_PATCH's notes link. A page fact is followed to its
-register through GUIDE_SOURCES; a runeword's src key names one register row.
+register through GUIDE_SOURCES; a row in RUNEWORDS names its register with `src`,
+and a guarded field of that row inherits it.
 
 OK is a 200 whose quoted phrase is still on the page. MISSING TEXT is a page
 that loaded without the wording the site quotes. GONE is a 404 or 410. ERROR is
@@ -85,8 +86,21 @@ def claims() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     return on_page, in_data
 
 
-def register() -> tuple[dict[str, dict[str, str]], list[dict[str, str]]]:
-    """The URLs the site cites: (RUNEWORD_SOURCES by key, the other rows)."""
+def source_rows(data: str) -> list[tuple[str, str]]:
+    """Each RUNEWORDS row with the source key its own entry names."""
+    block = re.search(r"const RUNEWORDS = \[(.*?)\n\];", data, re.S)
+    if not block:
+        return []
+    rows = []
+    for line in block.group(1).splitlines():
+        src = re.search(r'src: "([^"]*)"', line)
+        if src:
+            rows.append((line, src.group(1)))
+    return rows
+
+
+def register() -> tuple[dict[str, dict[str, str]], list[dict[str, str]], str]:
+    """The URLs the site cites: (RUNEWORD_SOURCES by key, the other rows, data.js)."""
     data = DATA.read_text(encoding="utf-8")
     block = re.search(r"const RUNEWORD_SOURCES = \{(.*?)\n\};", data, re.S)
     if not block:
@@ -116,7 +130,7 @@ def register() -> tuple[dict[str, dict[str, str]], list[dict[str, str]]]:
     patch = re.search(r'notes:\s*"(https?://[^"]+)"', data)
     if patch:
         rows.append({"label": "Live patch notes", "url": patch.group(1), "where": "patch"})
-    return runewords, rows
+    return runewords, rows, data
 
 
 def follow(claim: dict[str, str]) -> list[str]:
@@ -178,7 +192,7 @@ def main() -> int:
     args = parser.parse_args()
 
     on_page, in_data = claims()
-    runewords, rows = register()
+    runewords, rows, source = register()
 
     by_url: dict[str, dict] = {}
     for row in rows:
@@ -191,7 +205,13 @@ def main() -> int:
 
     for claim in in_data:
         key = re.search(r'src: "([^"]*)"', claim["key"])
-        url = runewords.get(key.group(1), {}).get("url") if key else ""
+        name = key.group(1) if key else ""
+        if not name:
+            # A row like `base:` or `ladder:` is a field of a runeword entry, and
+            # the entry names the source for the whole of it, so the field is
+            # reached through that entry rather than left with no URL.
+            name = next((src for line, src in source_rows(source) if claim["key"] in line), "")
+        url = runewords.get(name, {}).get("url") if name else ""
         if url and url in by_url:
             by_url[url]["claims"].append(claim["claim"])
         claim["url"] = url or ""
@@ -201,11 +221,18 @@ def main() -> int:
     registers = {"numbers": "the source list on /guide/numbers", "runewords": "the runeword source table"}
     for claim in on_page:
         claim["url"] = " and ".join(registers[target] for target in follow(claim))
+    # A page can restate a fact another page's guard already covers — a build's
+    # rule, or a second guide on the same number. Same claim, same register, so
+    # it is reached through the row that has one.
+    known = {c["claim"]: c["url"] for c in on_page if c["url"]}
+    for claim in on_page:
+        if not claim["url"]:
+            claim["url"] = known.get(claim["claim"], "")
 
     keep = [e for e in by_url.values() if not args.only or args.only.lower() in " ".join(
         [e["url"]] + e["labels"] + e["claims"]).lower()]
     keep.sort(key=lambda e: (e["url"]))
-    no_register = [c["claim"] for c in on_page if not c["url"]]
+    no_register = ["%s, on %s" % (c["claim"], c["page"]) for c in on_page if not c["url"]]
     no_source = [c["claim"] for c in in_data if not c["url"]]
     results = []
     for entry in keep:
