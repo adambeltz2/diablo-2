@@ -112,7 +112,7 @@ id, guide id, class path name, canonical, per-page title, `og:image` or share ca
 wrong — a missing card, a card that is not 1200×630, or one card claimed by two pages
 — or if a value an entry holds is missing from the page built for it, or if a class in `CLASS_ORDER` has no row in `FCR_TABLES`, `FHR_TABLES` or `IAS_TABLES`, or if an `AREAS` entry has no Hell level, or if a
 class path links a build of another class or a build page nothing links to, or if a build names a sunder charm that does not break one of its own damage
-types, or if `search-index.json` misses, repeats or misdirects a page.
+types (the build that no charm can help says `"None"` instead), or if `search-index.json` misses, repeats or misdirects a page.
 Treat a non-zero exit as "do not deploy" — in CI that failure stops the deploy too.
 
 `dist/` contains only `*.html`, `build/`, `guide/`, `chronicle/`, `assets/`,

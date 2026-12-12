@@ -1891,6 +1891,14 @@ table.data td.runes {
   border-bottom: 0;
 }
 
+/* The wrapper is already the frame and the scroll box, so a table inside it
+   adds no margin of its own — that margin shows up as an empty band between
+   the frame and the header row — and no second border. */
+.article .table-wrap > table {
+  margin: 0;
+  border: 0;
+}
+
 /* A wide guide table scrolls inside its own box on a phone instead of
    pushing the whole page sideways. Inside .table-wrap the wrapper is already
    the scroll box and it has the tab stop, so the table must not scroll too:

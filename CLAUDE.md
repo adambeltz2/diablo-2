@@ -68,7 +68,10 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   linked from a path, a chronicle or a guide, and the search index lists exactly
   the pages the sitemap lists. Every build also names one sunder charm, and the
   build fails if that charm is not in `SUNDERS` or does not break a damage type
-  the build deals. Fix the source and rebuild; never hand-edit `dist/`.
+  the build deals. A build that no charm can help — traps and pets are minions —
+  says `charm: "None"` (`NO_SUNDER`) and explains in its `why`; naming a charm
+  that does nothing for the build is the failure this check exists to stop.
+  Fix the source and rebuild; never hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
   then that deploy command on every push to `main`, so `dist/` is never
@@ -178,10 +181,11 @@ dispatches on that attribute and renders the page body.
   future date, and it must never be the build date.
 - A build object carries `id`, `name`, `class`, `archetype`, `damage[]`,
   `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
-  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`, `sunder{charm,why}`,
+  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`,   `sunder{charm,why}`,
   `playstyle[]`, `pros[]`, `cons[]`, `tips[]`, `levels[]`. The `charm` must be one of
-  `SUNDERS` and must break one of the build's `damage` types; it shows in its own
-  panel on the build page.
+  `SUNDERS` and must break one of the build's `damage` types, or be `"None"` when
+  the build's damage is dealt by minions (traps, pets) that a charm cannot help; it
+  shows in its own panel on the build page.
 - `levels` is the level-by-level plan: exactly five rows, bands `1–11`, `12–23`,
   `24–41`, `42–74`, `75–99`, each with `band`, `skills`, `stats` and `gear`. It
   renders as the Level by level table after the skill plan and mirrors the

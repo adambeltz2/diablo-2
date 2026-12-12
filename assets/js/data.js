@@ -732,7 +732,7 @@ const BUILDS = [
   },
   {
     id: "trapper",
-    sunder: { charm: "Crack of the Heavens", why: "Lightning is the type this build lives on, but no sunder fixes it: traps count as minions, and a sunder only works on the skills of the character wearing it. Lightning immunes fall to Death Sentry's corpse explosions, which are fire and physical, and to the mercenary." },
+    sunder: { charm: "None", why: "No charm helps a trapper. Traps count as minions, and a sunder charm only works on the skills of the character wearing it, so a lightning immune stays immune to your sentries. Lightning immunes fall to Death Sentry's corpse explosions, which are fire and physical, and to the mercenary." },
     updated: "2026-12-12",
     name: "Lightning Trapper",
     class: "Assassin",
@@ -2087,7 +2087,7 @@ const GUIDES = [
   {
     id: "levelling",
     published: "2026-12-06",
-    updated: "2026-12-10",
+    updated: "2026-12-12",
     title: "From Rogue Encampment to Hell",
     category: "Progression",
     readTime: 9,
@@ -2146,7 +2146,7 @@ const GUIDES = [
       <h2>Who it works for</h2>
       <p>A sunder charm only helps the character wearing it. It does nothing for your mercenary, your summons, your traps or anyone in your party, because the effect applies to the skills you cast yourself. A skeleton army or a trapper still meets the immune it cannot break, and the charm does not change that; the <a href="guide.html?g=numbers#sunder-who">numbers register</a> holds the rule with its source.</p>
       <h2>The six charms</h2>
-      <table>
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Charm</th><th>Breaks</th><th>Penalty to you</th></tr></thead>
         <tbody>
           <tr><td>Black Cleft</td><td>Magic immunity</td><td>Magic resistance -45% to -65%</td></tr>
@@ -2156,7 +2156,7 @@ const GUIDES = [
           <tr><td>Flame Rift</td><td>Fire immunity</td><td>Fire resistance -70% to -90%</td></tr>
           <tr><td>Rotting Fissure</td><td>Poison immunity</td><td>Poison resistance -70% to -90%</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h2>How to get one</h2>
       <ul>
         <li>They drop in <strong>Hell Terror Zones</strong>. Since the Reign of the Warlock era the charm that drops is the <strong>Latent</strong> version, which you upgrade into the finished charm; patch 3.2 let magic find pull one from any monster, and patch 3.3 raised the minimum drop level to 75.</li>
@@ -2408,7 +2408,7 @@ const GUIDES = [
   {
     id: "rune-farming",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-12",
     title: "Rune Farming: How and Where",
     category: "Farming",
     readTime: 9,
@@ -2416,7 +2416,7 @@ const GUIDES = [
     body: `
       <p>Rune drops ignore magic find completely — the stat only shifts the quality of items that were going to drop anyway, and a rune is not a quality roll. What decides your runes is monster level and how many level-appropriate monsters you kill per hour. That leaves two plans: <strong>target</strong> a source with a special rune table, or farm a dense high-level area for <strong>volume</strong>. The good ladder start uses both.</p>
       <h2>The sources, and what they really drop</h2>
-      <table>
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Source</th><th>Where</th><th>Rune range</th><th>Why farm it</th></tr></thead>
         <tbody>
           <tr><td>The Countess</td><td>Forgotten Tower 5, Black Marsh (Act I)</td><td>Normal El–Ral; Nightmare to Io (regular drops to Ko); Hell to Ist (regular drops to Lo)</td><td>The only reliable low and mid rune faucet. Also drops Keys of Terror.</td></tr>
@@ -2427,7 +2427,7 @@ const GUIDES = [
           <tr><td>Chaos Sanctuary</td><td>River of Flame (Act IV, Hell)</td><td>Every rune the area level allows</td><td>Seal bosses, dense packs, and Diablo at the end.</td></tr>
           <tr><td>Terror Zones</td><td>Thirty-minute rotation (Hell, after Baal)</td><td>Every rune, plus sunder charms</td><td>The highest monster levels in the game. Volume with a bonus.</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h2>The Countess: how to run her</h2>
       <p>She is the exception that makes early runewords possible, because her bonus rune drop sits on top of her normal loot and always gives at least one rune. The catch is that the bonus table is capped by difficulty, and extra players crowd it out: more players means more regular item drops and fewer rune rolls. Run her at <strong>players 1–2</strong>, not 8.</p>
       <ul>
@@ -2474,7 +2474,7 @@ const GUIDES = [
   {
     id: "ubers",
     published: "2026-12-06",
-    updated: "2026-12-10",
+    updated: "2026-12-12",
     title: "Uber Tristram, Start to Finish",
     category: "Endgame",
     readTime: 8,
@@ -2482,14 +2482,14 @@ const GUIDES = [
     body: `
       <p>Uber Tristram is the endgame encounter in D2R and the only source of the Hellfire Torch. It is not hard once you know the chain — it is just unforgiving of bad preparation.</p>
       <h2>Step 1: collect keys</h2>
-      <table>
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Key</th><th>Boss</th><th>Location</th><th>Act</th><th>Nearest waypoint</th></tr></thead>
         <tbody>
           <tr><td>Terror Key</td><td>The Countess</td><td>Forgotten Tower, Level 5 (Black Marsh)</td><td>Act&nbsp;I</td><td>Black Marsh</td></tr>
           <tr><td>Hate Key</td><td>The Summoner</td><td>Arcane Sanctuary</td><td>Act&nbsp;II</td><td>Arcane Sanctuary</td></tr>
           <tr><td>Destruction Key</td><td>Nihlathak</td><td>Halls of Vaught</td><td>Act&nbsp;V</td><td>Halls of Pain</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>The Black Marsh waypoint is a short walk from the tower. The Arcane Sanctuary waypoint is inside the Sanctuary itself. The Halls of Pain waypoint is one level above Nihlathak, so you take the stairs down from it.</p>
       <p>You need three full sets — nine keys in total — to make the three organ portals. Keys are tradeable and are a reasonable thing to buy if you hate the runs.</p>
       <h2>Step 2: the three organ bosses</h2>
@@ -2940,7 +2940,7 @@ const GUIDES = [
         <li>Do not chase the endgame item yet. Farm the place your current gear is enough for.</li>
       </ul>
       <h2>The solo farming route</h2>
-      <table>
+      <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Target</th><th>What it gives</th><th>Notes</th></tr></thead>
         <tbody>
           <tr><td>The Countess</td><td>Low and mid runes</td><td>Repeatable from Act I; the solo economy starts here</td></tr>
@@ -2951,7 +2951,7 @@ const GUIDES = [
           <tr><td>Travincal</td><td>Runes, jewelry, gold</td><td>Needs a character that kills the Council fast</td></tr>
           <tr><td>Terror Zones</td><td>Experience, sunder charms, high item level</td><td>The endgame solo default</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h2>Builds that do not need a trade</h2>
       <p>The summoner necromancer and the lightning trapper clear Hell in gear they find on the way. The hammerdin and blizzard sorceress need two Spirit bases and very little else. Builds built around Infinity, Grief or two Mosaics are still playable solo — but plan on a second character to farm for them, because that is the honest solo route.</p>
       <h2>Ladder-only caveats</h2>

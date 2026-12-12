@@ -820,6 +820,11 @@ PAGE_DATA = {
 
 # The three builds the home page shows. The build draws them, so the page needs
 # no data file and the cards are in the first paint.
+# A build whose damage no sunder charm can help — traps and pets are minions —
+# says this instead of naming a charm that does nothing for it. The panel then
+# reads "Charm: None" over the build's own why.
+NO_SUNDER = "None"
+
 FEATURED_BUILDS = ("summoner", "trapper", "hammerdin")
 
 # Guides that quote a rule rather than a table. Each ends with a line that names
@@ -1558,7 +1563,8 @@ def route_static(builds: list[str], build_fields: dict[str, dict[str, str]], bui
         '<p class="lead">A finished character still has to choose a session. Pick the build you are playing, '
         "read the charm it names, then run an area that pays for it.</p>"
         '<h2>1. The build</h2>'
-        "<p>Every build on the site names one sunder charm and the gear tier it needs. "
+        "<p>Every build on the site names the sunder charm it wants, or says that no charm helps it, "
+        "and the gear tier it needs. "
         'The <a href="/builds">builds page</a> filters the same list by class, early game and solo play.</p>'
         '<div class="table-wrap" tabindex="0"><table class="data"><thead><tr>'
         "<th>Build</th><th>Class</th><th>Sunder charm</th><th>Gear</th></tr></thead><tbody>"
@@ -3465,7 +3471,10 @@ def check(
 
     # every build names one sunder charm, and it is a charm that breaks one of
     # the damage types the build actually deals: the field says which immunity
-    # the character is buying a charm for, so it has to match the damage chips
+    # the character is buying a charm for, so it has to match the damage chips.
+    # A build that no charm can help says NO_SUNDER, and then its why carries the
+    # explanation, because a charm field that names a charm doing nothing for the
+    # build is the mistake this check exists to stop.
     if source_data:
         charms = sunder_rows(source_data)
         if len(charms) < 6:
@@ -3475,6 +3484,12 @@ def check(
             charm = rows.get("sunder", {}).get("charm", "")
             if not charm or not rows.get("sunder", {}).get("why"):
                 problems.append("build %s has no sunder charm in data.js" % entry_id)
+                continue
+            if charm == NO_SUNDER:
+                if "no sunder" not in rows["sunder"]["why"].lower() and "no charm" not in rows["sunder"]["why"].lower():
+                    problems.append(
+                        "build %s names no sunder charm, so its why has to say that in words" % entry_id
+                    )
                 continue
             if charm not in charms:
                 problems.append("build %s names unknown sunder charm %r" % (entry_id, charm))
