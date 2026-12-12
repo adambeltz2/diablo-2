@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2R Item List: Every Unique and Set Item</title>
+<meta name="description" content="Every unique and set item in Diablo II: Resurrected, with its base, its slot and the level it needs, read from the game's own tables. Filter by slot, set or name. Free, no account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c9a45f' stroke-width='1.6'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23c9a45f' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/items.css">
+</head>
+<body data-page="items">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Meta Moo
+    </a>
+    <span class="brand-tag" title="Diablo II: Resurrected">D2R</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="solo.html">Play solo</a>
+      <a href="builds.html">Builds</a>
+      <a href="skill-tree.html">Skill tree</a>
+      <a href="guides.html">Guides</a>
+      <a href="metrics.html">Metrics</a>
+      <a href="chronicles.html">Chronicles</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Diablo II: Resurrected · Reference</p>
+      <h1>The item list</h1>
+      <p>
+        Every unique and every set item in the game, with its base, the slot it fills and the level you need to
+        wear it. The list comes from the game's own tables, so nothing is missing and nothing is misspelt. Use it
+        to see what a base can roll, what a set is made of, and what level your character has to reach before the
+        item goes on.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="items-controls" id="items-controls">
+        <label class="items-search-label" for="items-search">Find an item, a base or a set</label>
+        <input class="items-search" id="items-search" type="search" placeholder="Shako, Stone of Jordan, Tal Rasha…" autocomplete="off">
+
+        <div class="items-filter-row">
+          <label class="items-field" for="items-slot">
+            <span>Slot</span>
+            <select id="items-slot">
+              <option value="">Every slot</option>
+            </select>
+          </label>
+          <label class="items-field" for="items-set">
+            <span>Set</span>
+            <select id="items-set">
+              <option value="">Any set</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-row" id="items-tabs" role="group" aria-label="Show">
+          <button class="filter-btn" type="button" data-kind="" aria-pressed="true">All items</button>
+          <button class="filter-btn" type="button" data-kind="unique" aria-pressed="false">Uniques</button>
+          <button class="filter-btn" type="button" data-kind="set" aria-pressed="false">Set items</button>
+        </div>
+
+        <p class="result-count" id="items-count" aria-live="polite"></p>
+      </div>
+
+      <div class="table-wrap" tabindex="0">
+        <table class="data items-table">
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Base</th><th scope="col">Slot</th><th scope="col">Required level</th></tr>
+          </thead>
+          <tbody id="items-list"></tbody>
+        </table>
+      </div>
+      <p class="muted items-empty" id="items-empty" hidden>No item matches that search.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">What the numbers mean</span>
+          <h2>Two levels, and the one this page shows</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <article class="panel">
+          <h3>Required level</h3>
+          <p class="muted">
+            The character level you must reach before the item goes on. It is the game's own <span class="mono">lvl req</span>
+            value, so a helm that says 62 cannot be worn at 61, however it dropped.
+          </p>
+        </article>
+        <article class="panel">
+          <h3>The level a monster needs</h3>
+          <p class="muted">
+            Different number, different job: an item also needs a high enough monster to drop it at all. This page
+            does not list that, because it depends on treasure classes and the area. The
+            <a href="guide.html?g=drop-locations">drop locations guide</a> and the
+            <a href="metrics.html#areas">level 85 area table</a> cover it.
+          </p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:26px">
+        <strong>Hunting rather than reading?</strong> The <a href="grail.html">Holy Grail tracker</a> ticks these
+        items off as they drop, and the <a href="runes.html">rune checker</a> says which runewords your runes can
+        make today. Item stats are not repeated here: the game shows them on the item, and a second copy is a
+        second thing to get wrong.
+      </div>
+      <p class="muted" style="margin-top:22px;max-width:70ch">
+        The list is read from the Diablo II: Resurrected game tables as published by the
+        <a href="https://github.com/blizzhackers/d2data" rel="noopener">d2data project</a>, with the names the
+        game shows, and rebuilt by a script after each patch. The eight Rainbow Facets count separately, one for
+        each element on death and on level-up, a sunder charm counts in the form it drops in, and quest items such
+        as the Horadric Staff are left out. Ethereal versions are not listed separately.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          </span>
+          Meta Moo
+        </a>
+        <p>An unofficial fan reference for Diablo II: Resurrected — builds, guides, and the numbers behind them.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h2 class="footer-head">Reference</h2>
+          <a href="builds.html">All builds</a>
+          <a href="metrics.html#breakpoints">Breakpoints</a>
+          <a href="metrics.html#runewords">Runewords</a>
+          <a href="runes.html">Rune checker</a>
+          <a href="metrics.html#areas">Level 85 areas</a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head">Guides</h2>
+          <a href="guide.html?g=levelling">Levelling roadmap</a>
+          <a href="guide.html?g=sunders">Sunder charms</a>
+          <a href="guide.html?g=magic-find">Magic find</a>
+          <a href="guide.html?g=ubers">Uber Tristram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Unofficial fan site. Diablo II and Diablo II: Resurrected are trademarks of Blizzard Entertainment. Not affiliated with or endorsed by Blizzard.</p>
+      <p>Tables reflect D2R patch 3.4 and later.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/items-data.js"></script>
+<script src="assets/js/items.js"></script>
+</body>
+</html>

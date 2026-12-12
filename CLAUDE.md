@@ -330,6 +330,12 @@ survive someone else's commit landing first.
   a compact `BUILDS` slice the build writes (`id, name, class, power, gearNeed,
   onlineBy, solo, damage`). Do not point it at `data.js`: the whole block is
   124 KB for eight rows.
+- `/items` (`items.html`, styles in `assets/css/items.css`) is the item list: every
+  unique and set item with its base, its slot and the level it needs. It is drawn
+  by `assets/js/items.js` from `assets/js/items-data.js`, which
+  `tools/build-items.py` writes from the same game tables as the Holy Grail list.
+  Do not edit either file by hand; run the script after a patch that adds items.
+  The page shows no item stats and no drop odds, on purpose.
 - `/run` is the solo run tracker. `assets/js/run.js` reads `RUN_TRACKS` from
   `data-run.js`, which the build writes from each build's own `levels` rows, and
   saves under `hcodex.run`. A band is never typed here: add a row to `levels`.

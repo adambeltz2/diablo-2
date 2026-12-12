@@ -58,6 +58,26 @@
         { id: "bow-4", name: "4-socket bow", note: "Harmony · Faith · Ice" },
         { id: "claw-3", name: "3-socket claw", note: "Chaos · Pattern · Mosaic" }
       ]
+    },
+    {
+      legend: "Uniques worth keeping",
+      hint: "Each one is named on a build page or a guide, so a spare has a home.",
+      items: [
+        { id: "harlequin-crest", name: "Harlequin Crest", note: "Skills and magic find: the caster helm" },
+        { id: "skin-vipermagi", name: "Skin of the Vipermagi", note: "Skills, cast rate and resistance in one body armour" },
+        { id: "tal-rasha", name: "Tal Rasha's three pieces", note: "The magic find set: amulet, belt and armour" },
+        { id: "maras", name: "Mara's Kaleidoscope", note: "Skills and all resistance on an amulet" },
+        { id: "stone-of-jordan", name: "Stone of Jordan", note: "A skill and mana on a ring" },
+        { id: "raven-frost", name: "Raven Frost", note: "Cannot be frozen, on a ring" },
+        { id: "arachnid-mesh", name: "Arachnid Mesh", note: "Skills and cast rate on a belt" },
+        { id: "razortail", name: "Razortail", note: "The javazon belt" },
+        { id: "thundergods-vigor", name: "Thundergod's Vigor", note: "Lightning absorb on a belt" },
+        { id: "gore-rider", name: "Gore Rider", note: "Crushing blow boots for melee" },
+        { id: "draculs-grasp", name: "Dracul's Grasp", note: "Life Tap gloves: the Smiter's answer" },
+        { id: "titans-revenge", name: "Titan's Revenge", note: "The javazon weapon" },
+        { id: "andariels-visage", name: "Andariel's Visage", note: "Life leech and attack speed on a helm" },
+        { id: "griffons-eye", name: "Griffon's Eye", note: "The lightning helm" }
+      ]
     }
   ];
 

@@ -1,0 +1,98 @@
+/* Item list on /items. Loaded only by that page, after styles.css, and built on
+   the same custom properties, panel shell and table styles. */
+
+.items-controls {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.items-search-label {
+  font-size: 0.9rem;
+  color: var(--text-strong);
+}
+
+.items-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.items-search:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.items-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.items-field {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 200px;
+  font-size: 0.9rem;
+  color: var(--text-strong);
+}
+
+.items-field select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.items-field select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.items-field select:disabled {
+  opacity: 0.5;
+}
+
+.items-controls .result-count {
+  margin: 0;
+}
+
+.items-table {
+  width: 100%;
+}
+
+.items-table tbody td {
+  vertical-align: top;
+}
+
+.items-sub {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.items-table td.items-slot {
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.items-table td.items-level {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--gold-bright);
+}
+
+.items-empty {
+  margin: 18px 0 0;
+}

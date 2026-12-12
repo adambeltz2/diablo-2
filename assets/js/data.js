@@ -2293,6 +2293,7 @@ const GUIDES = [
       </table></div>
       <p>Two rows are worth reading twice. The Smiter goes into Uber Tristram without a hireling, because the fight deletes mercenaries and the build does not need one. The Mosaic Assassin is the build that benefits least from Conviction, because it already deals three damage types; it wants a body that survives while the charges build.</p>
       <p>Wrath is the one mercenary weapon this table does not recommend, and the reason is the base: it is a bow, so only the Act I Rogue can hold it. A bow build that already hires her can give her a Wrath, and the Life Tap and Decrepify procs then cover what a physical arrow cannot.</p>
+      <p>Pride is the other recipe on this page that is not a damage weapon. It carries a level 16 to 20 Concentration aura, which lifts everything a physical build does, so a Fury Druid, a Whirlwind Barbarian or a Physical Bowazon gives up a damage polearm for it once the runes exist. The runes are Cham, Sur, Io and Lo, which is why it is a last step and not a first one: two of those four are among the rarest in the game.</p>
 
       <h2>Keeping them alive</h2>
       <p>Feed them potions manually, because they will not drink on their own. A hireling in D2R starts within a level of your character and keeps pace after that, up to level 98, so you no longer rehire one that fell behind. Since Resurrected the difficulty you hire in changes which versions are offered, not the hireling's stats or its growth.</p>
@@ -3075,6 +3076,17 @@ const GUIDES = [
         </tbody>
       </table></div>
 
+      <h2>Items worth the walk</h2>
+      <p>A page cannot hold every item, so this one holds the names a solo character actually hunts. Each is already named above with its target; this is the same list sorted by what you are looking for. The <a href="items.html">item list</a> has every unique and set item in the game with the level it needs, and each build page says which of these its gear tiers ask for.</p>
+      <ul>
+        <li><strong>Rings and amulets:</strong> Stone of Jordan and Raven Frost from Andariel, Mara's Kaleidoscope and Tal Rasha's amulet from Mephisto.</li>
+        <li><strong>Helms:</strong> Harlequin Crest from Mephisto; Andariel's Visage from Andariel, Diablo or Baal.</li>
+        <li><strong>Body armour:</strong> Skin of the Vipermagi and Tal Rasha's guardianship, both from Mephisto.</li>
+        <li><strong>Belts and boots:</strong> Arachnid Mesh and Razortail from Mephisto; Gore Rider from Mephisto or Andariel.</li>
+        <li><strong>Weapons:</strong> Titan's Revenge from Andariel, Mephisto or Baal; elite bases and Griffon's Eye from the level 85 areas.</li>
+        <li><strong>Runes:</strong> the Countess, at the difficulty your runes can handle. The <a href="guide.html?g=rune-farming">rune farming guide</a> has the rest.</li>
+      </ul>
+
       <h2>Boss by boss</h2>
       <ul>
         <li><strong>Andariel</strong> — the fastest act boss to reach from a waypoint, and the best ring source in the game. Do her on Nightmare for the first Stone of Jordan, then on Hell for the rest.</li>
@@ -3358,6 +3370,22 @@ const GUIDES = [
       </table></div>
       <p>The 95% figure is the part people get wrong. A sunder does not remove immunity; it puts the monster at 95% resistance, and then your -% enemy resistance effects apply at their reduced effectiveness. The <a href="guide.html?g=sunders">sunder guide</a> explains the order.</p>
 
+      <h2 id="gambling">Gambling</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Number</th><th>Value</th><th>Checked against</th></tr></thead>
+        <tbody>
+          <tr id="gamble-item-level"><td class="strong">Item level of a gambled item</td><td>your character level −5 to +4, floor 5</td><td>3.4 · unchanged since the base game</td></tr>
+          <tr id="gamble-unique"><td class="strong">Unique</td><td>1 in 2,000 (0.05%)</td><td>3.4 · unchanged since the base game</td></tr>
+          <tr><td class="strong">Set item</td><td>1 in 1,000 (0.10%)</td><td>3.4 · unchanged since the base game</td></tr>
+          <tr><td class="strong">Rare</td><td>1 in 10 (10%)</td><td>3.4 · unchanged since the base game</td></tr>
+          <tr><td class="strong">Magic</td><td>89.85%: the rest</td><td>3.4 · unchanged since the base game</td></tr>
+          <tr id="gamble-mf"><td class="strong">Magic find's effect</td><td>none</td><td>3.4</td></tr>
+          <tr><td class="strong">Player count, act and difficulty</td><td>no effect; only the character's level counts</td><td>3.4</td></tr>
+          <tr><td class="strong">A base enters the window</td><td>when your character level is close to the base's own level; a diadem's is 85, so it appears at 81</td><td>3.4</td></tr>
+        </tbody>
+      </table></div>
+      <p>Gambling is the one place where magic find is worse than useless: it does nothing at all. The figures above come from Blizzard's old Arreat Summit page, which is offline and linked here as an Internet Archive copy, and no patch note since has moved them. The <a href="guide.html?g=gambling">gambling guide</a> says what to spend the gold on and what to leave alone.</p>
+
       <h2 id="mercenary-rules">Mercenaries</h2>
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Rule</th><th>Value</th><th>Checked against</th></tr></thead>
@@ -3421,7 +3449,9 @@ const GUIDES = [
         <li><a href="https://d2runewizard.com/ladder">D2Runewizard: Ladder-only list</a> — "cannot be made on Ladder at all", for Mosaic, and the eight recipes the expansion frees.</li>
         <li><a href="https://d2runewizard.com/mercenaries">D2Runewizard: Mercenaries</a> — the four hirelings, every version's skills, and the aura list by difficulty.</li>
         <li><a href="https://news.blizzard.com/en-us/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live">Blizzard: patch 2.4 notes</a> — "Nightmare and Hell difficulty now have all 6 different aura types available from the Hire menu".</li>
-        <li><a href="https://diablo2.io/runewords">diablo2.io: runeword list</a> — "Patch 1.11 Runeword", the patch each recipe arrived in, which cross-checks the three offline classic lists.</li>
+        <li><a href="https://diablo2.io/runewords">diablo2.io: runeword list</a> — "Patch 1.11 Runeword", the patch each recipe arrived in, which cross-checks the three offline classic lists, and the eleven recipes added after 1.11.</li>
+        <li><a href="https://web.archive.org/web/20261106020712/https://classic.battle.net/diablo2exp/basics/gambling.shtml">Arreat Summit: Gambling (archive)</a> — "1 in 2,000 (0.05%)", "−5 through +4 levels", and "No." to whether magic find helps.</li>
+        <li><a href="https://github.com/blizzhackers/d2data">Blizzhackers d2data</a> — the game's own tables, which is where the item list and the Holy Grail list come from.</li>
       </ul>
       <p>If a number here disagrees with the game in front of you, the game is right. <a href="https://github.com/adambeltz2/diablo-2/issues">Open an issue on the site's tracker</a> and I will change this page.</p>
     `
@@ -3642,6 +3672,118 @@ const GUIDES = [
       <p>Most challenges get harder in Nightmare, when monsters start to be immune to an element. Read the <a href="guide.html?g=difficulty-gates">difficulty gates</a> before you start and decide whether the rule bends there or holds. A rule that bends is still a challenge; a rule that bends without warning is just a broken rule.</p>
       <p>If a run dies or stalls, that is a result too. Write down where it failed and why: the next run starts from there.</p>
     `
+  },
+  {
+    id: "gambling",
+    published: "2026-12-12",
+    updated: "2026-12-12",
+    title: "Gambling: Gheed's shop, worth it or not",
+    category: "Gear",
+    readTime: 7,
+    summary: "How the gamble roll actually works, what a character level buys you, and which items are worth the gold when you cannot trade.",
+    body: `
+      <p>Gold is the one resource a solo character never runs short of and almost never spends. Vendors sell nothing you need after Act I, repairs cost little, and the counter in the corner of the screen keeps climbing. Gambling is where it goes: every town has a vendor who shows a window of items, you pay for one, and the game rolls it after you buy.</p>
+
+      <h2>How the roll works</h2>
+      <p>One vendor per act gambles: Gheed in Act I, Elzix in Act II, Alkor in Act III, Jamella in Act IV, and Nihlathak or, once she is rescued, Anya in Act V. Which one you use changes the window, not the roll.</p>
+      <p>What the window offers depends on your character level and nothing else. Blizzard's old reference site puts it plainly: the number of players, the act and the difficulty have no effect, only the level of the character. Magic find does not help either — the same page answers that one with a single word, "No".</p>
+      <p>Every item in the window is generated at an item level of your character level minus five to plus four, with a floor at five. A level 90 character therefore rolls item levels 85 to 94. The game never shows that number, and it decides which affixes the item can roll. A base also has to be level-appropriate before it can appear at all: a diadem's level is 85, so it shows up at 81.</p>
+      <p>The window shows a plain normal base, and you cannot see the quality until you have paid. One tell exists, and it is in the base name: a coronet can come out as a tiara or a diadem, and the name changes before you buy.</p>
+
+      <h2>The odds</h2>
+      <p>Quality is rolled last, and nothing you wear or cast changes these four figures.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Result</th><th>Chance</th><th>One in</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Unique</td><td>0.05%</td><td>2,000</td></tr>
+          <tr><td class="strong">Set</td><td>0.10%</td><td>1,000</td></tr>
+          <tr><td class="strong">Rare</td><td>10%</td><td>10</td></tr>
+          <tr><td class="strong">Magic</td><td>89.85%</td><td>the rest</td></tr>
+        </tbody>
+      </table></div>
+      <p>Read the first row again before you plan a session: two thousand purchases per unique, on a random base from that base's own pool. A unique is a bonus. Rare jewellery and craft bases are the reason to gamble.</p>
+
+      <h2>What to gamble</h2>
+      <ul>
+        <li><strong>Rings and amulets.</strong> The best use of gold at any level. A rare ring with resistance and life is a real item, and a magic amulet is the base for the caster craft in the <a href="guide.html?g=crafting">crafting guide</a>.</li>
+        <li><strong>Boots and gloves.</strong> Movement boots with resistance, and the bases for the blood and hit power glove crafts.</li>
+        <li><strong>Circlets, coronets and diadems.</strong> The one slot where the window competes with a boss: a helm any class can wear, rolled at your own item level rather than a monster's.</li>
+      </ul>
+
+      <h2>What not to gamble</h2>
+      <ul>
+        <li><strong>Weapons and body armour.</strong> The pool of bases is enormous, the unique roll is one in two thousand, and it lands on a random base from that pool. The <a href="guide.html?g=drop-locations">guide to where gear drops</a> names the boss for each slot, and the boss is the better route every time.</li>
+        <li><strong>Anything you have no plan for.</strong> A unique you will not wear is a stash problem, not a win. The <a href="guide.html?g=duplicates">duplicates guide</a> is the page for that.</li>
+      </ul>
+
+      <h2>What it costs</h2>
+      <p>The price follows your character level, so the same ring costs more at 90 than at 40. Two things cut it: Gheed's Fortune, the unique grand charm, and the vendor discount on an Edge bow. A gold-find character wants both before a session, not after it. No price is printed here: the pages that state one are unofficial and they disagree, so a wrong number would be worse than none.</p>
+
+      <h2>A solo routine</h2>
+      <p>Run the <a href="build.html?b=trav-barb">Travincal gold barbarian</a> until the gold counter is embarrassing, then spend it on rings and amulets at 90, where the item levels land in the band the caster craft wants. Keep every rare ring and amulet with resistance and life, keep the magic ones as craft bases, and sell the rest back before you leave town. When the gold is gone, go and make more.</p>
+      <p>Two habits make a session easier to judge. Gamble in a town with a waypoint next to the vendor, and empty the stash first, so what comes out of the window is the only new thing in it.</p>
+
+      <h2>A word on the figures</h2>
+      <p>The page this site quotes for gambling is Blizzard's old <a href="https://web.archive.org/web/20261106020712/https://classic.battle.net/diablo2exp/basics/gambling.shtml">Arreat Summit page</a>, which is offline; the copy linked here is an Internet Archive snapshot from November 2026. That page was written for the base game, and no patch note since has moved these figures. If one does, the <a href="guide.html?g=numbers">numbers register</a> is the page that needs the edit: every figure above is on it with the patch it was checked against.</p>
+    `
+  },
+  {
+    id: "duplicates",
+    published: "2026-12-12",
+    updated: "2026-12-12",
+    title: "Duplicates, a full stash, and what to do with them",
+    category: "Solo play",
+    readTime: 5,
+    summary: "The second copy of an item is a decision, not a problem: who wears it, what the cube can do with it, and what to sell when the stash is full.",
+    body: `
+      <p>Solo self-found has one advantage over trading, and it is easy to miss: nothing you find has to leave. There is no trade window, no offer to weigh, nobody to undercut you. That also means the second copy of an item has no obvious home, and a stash fills up with maybes until you stop picking things up, which is the actual cost.</p>
+
+      <h2>First, does the second copy beat the one you wear?</h2>
+      <p>Compare in this order, and stop at the first difference that matters.</p>
+      <ol>
+        <li><strong>Can you wear it?</strong> An item you cannot equip because of Strength or Dexterity is not an upgrade, whatever it rolled.</li>
+        <li><strong>Is the base a tier higher?</strong> A better base beats a better roll on a worse one, and the cube can move some items up a tier. <a href="guide.html?g=bases-and-sockets">The bases guide</a> has the tiers and the requirements.</li>
+        <li><strong>Does one of them carry skills the other does not?</strong> Wands, claws and sceptres roll skills on the base itself. Two identical-looking wands can be a different item entirely.</li>
+        <li><strong>Which has more sockets?</strong> A socket is a jewel, a rune or a runeword, and the extra socket usually beats a small difference in defence or damage.</li>
+        <li><strong>Is one ethereal?</strong> Then it is the mercenary's, because it cannot be repaired. That is not a downgrade; it is the best place for it.</li>
+        <li><strong>Only now compare the numbers.</strong> If they are still level, the lower requirements win and the other copy is spare.</li>
+      </ol>
+
+      <h2>Jobs a spare can do</h2>
+      <ul>
+        <li><strong>Go on the mercenary.</strong> A spare weapon or body armour that you have outgrown is usually a direct upgrade for a hireling. <a href="guide.html?g=mercenaries">The mercenary guide</a> has the gear and the levels.</li>
+        <li><strong>Go to the next character.</strong> A spare that is still good at level 60 is the reason a second run starts faster than the first.</li>
+        <li><strong>Go on a swap set.</strong> Magic find for the killing blow and damage the rest of the time is a real strategy, and a spare copy of a farming item is what makes it cheap.</li>
+        <li><strong>Become a socket.</strong> Larzuk adds a socket to a rare, set or unique item, which turns a spare you will not wear into a place for a jewel or a resistance rune. The quest is available once per difficulty, so a character has three of them.</li>
+      </ul>
+
+      <h2>What the cube will take</h2>
+      <p>Two cube recipes turn one item into another, and both are for a spare you would otherwise sell.</p>
+      <ul>
+        <li><strong>A magic item</strong> plus three perfect gems becomes a new magic item of the same type. This is the charm and jewel reroll, and it is the best use of a spare magic amulet or ring you were keeping for no reason.</li>
+        <li><strong>A rare item</strong> plus six perfect skulls becomes a new rare of the same type. Use it on a rare that had one good roll and nothing else.</li>
+      </ul>
+      <p>No recipe improves a unique. A second copy of a unique is mercenary gear, a second character's gear, or gold. The recipes, including the ones that empty sockets so a base can be reused, are in <a href="guide.html?g=horadric-cube">the cube guide</a>.</p>
+
+      <h2>What to keep because a recipe needs it</h2>
+      <p>A stash full of ingredients is not a stash full of junk. Keep every perfect gem and every perfect skull, every jewel including the bad ones, and the runes the crafts use: Ral, Amn, Nef, Ort and Thul. Keep magic amulets, rings and gloves from gambling, because the craft recipes start with a magic item. Keep white and grey bases that match the runewords on your build page. The <a href="guide.html?g=crafting">crafting guide</a> names the recipes and the materials; the <a href="build-planner.html#keep-list">planner's keep list</a> turns the same list into ticks.</p>
+
+      <h2>What to sell</h2>
+      <p>Sell anything that fails the checks above and anything that no page for your class or your next character names. The loss is not the sale; the loss is a stash so full of maybes that you stop picking things up. Gold has one real use for a solo character, and that is <a href="guide.html?g=gambling">gambling</a>, so a full stash is best turned into one long session at the vendor rather than ten short ones.</p>
+
+      <h2>When the stash is full</h2>
+      <ol>
+        <li>Finish the run. Sorting mid-farm is how runs turn into an evening of inventory management.</li>
+        <li>Empty the cube and the inventory into the stash before you judge anything.</li>
+        <li>Keep the ingredients: perfect gems, perfect skulls, jewels, the craft runes, magic jewellery, and any base your build page names.</li>
+        <li>Cube while you still have three of a kind: gems up to perfect, runes up the ladder. The <a href="runes.html">rune checker</a> shows what you already hold and what each step needs.</li>
+        <li>Sell the rest, and gamble the gold in one session.</li>
+        <li>If you are still unsure about one item, give it a session. If it is still there afterwards and you did not want it, that was the answer.</li>
+      </ol>
+
+      <h2>The short version</h2>
+      <p>Read the base before the numbers. Ethereal goes to the mercenary, the higher tier beats the better roll, a socket beats a point of defence, and a spare that no character and no recipe can use is gold. Nothing here needs a drop rate to decide, which is why this page has no figures in it: the numbers live in the <a href="guide.html?g=crafting">crafting</a>, <a href="guide.html?g=horadric-cube">cube</a> and <a href="guide.html?g=bases-and-sockets">bases</a> guides, and the decisions live here.</p>
+    `
   }
 ];
 
@@ -3754,6 +3896,39 @@ const RUNEWORDS = [
   { name: "Pattern", runes: "Tal · Ort · Thul", base: "3-socket claw", tier: "levelling", effect: "+15% all resistance and elemental damage for a levelling assassin.", bestFor: "Assassin", src: "d2r" },
   { name: "Obedience", runes: "Hel · Ko · Thul · Eth · Fal", base: "5-socket polearm", tier: "mid", effect: "Crushing Blow and huge damage on a mercenary.", bestFor: "Mercenary", src: "110" },
   { name: "Infinity", runes: "Ber · Mal · Ber · Ist", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 12 Conviction. The lightning build enabler.", bestFor: "Nova Sorceress", src: "110" },
+  { name: "Steel", runes: "Tir · El", base: "2-socket sword, axe or mace", tier: "levelling", effect: "20% damage, 25% IAS and 50% Open Wounds for two low runes.", bestFor: "Melee", src: "original" },
+  { name: "Leaf", runes: "Tir · Ral", base: "2-socket staff", tier: "levelling", effect: "+3 Fire skills and fire damage. The cheapest fire sorceress start.", bestFor: "Fire Sorceress", src: "original" },
+  { name: "Zephyr", runes: "Ort · Eth", base: "2-socket bow or crossbow", tier: "levelling", effect: "25% IAS, 25% run/walk and lightning damage on a starting bow.", bestFor: "Amazon", src: "original" },
+  { name: "Holy Thunder", runes: "Eth · Ral · Ort · Tal", base: "4-socket scepter", tier: "levelling", effect: "60% damage, lightning damage and +60% lightning resistance.", bestFor: "Melee", src: "original" },
+  { name: "Radiance", runes: "Nef · Sol · Ith", base: "3-socket helm", tier: "levelling", effect: "+10 Energy, +10 Vitality, +33 mana and damage reduction.", bestFor: "Any class", src: "original" },
+  { name: "Melody", runes: "Shael · Ko · Nef", base: "3-socket bow or crossbow", tier: "mid", effect: "+3 Bow and Crossbow skills and 300% damage to undead.", bestFor: "Amazon", src: "original" },
+  { name: "Memory", runes: "Lum · Io · Sol · Eth", base: "4-socket staff", tier: "mid", effect: "+3 Sorceress skills and 33% FCR on a staff.", bestFor: "Any caster", src: "original" },
+  { name: "Venom", runes: "Tal · Dol · Mal", base: "3-socket weapon", tier: "mid", effect: "Ignores target defence, prevents monster heal and adds poison.", bestFor: "Melee", src: "original" },
+  { name: "Wind", runes: "Sur · El", base: "2-socket melee weapon", tier: "endgame", effect: "40% IAS, 120–160% damage and a chance to cast Twister. A high rune for a modest weapon.", bestFor: "Melee", src: "110" },
+  { name: "Doom", runes: "Hel · Ohm · Um · Lo · Cham", base: "5-socket axe, polearm or hammer", tier: "endgame", effect: "Holy Freeze aura and -40–60% enemy cold resistance.", bestFor: "Melee", src: "110" },
+  { name: "Destruction", runes: "Vex · Lo · Ber · Jah · Ko", base: "5-socket polearm or sword", tier: "endgame", effect: "350% damage with magic damage added, on five high runes.", bestFor: "Melee", src: "110" },
+  { name: "Gloom", runes: "Fal · Um · Pul", base: "3-socket body armour", tier: "mid", effect: "+30 all resistance, 10% FHR and half freeze duration.", bestFor: "Any class", src: "110" },
+  { name: "Prudence", runes: "Mal · Tir", base: "2-socket body armour", tier: "mid", effect: "+25–35 all resistance and 25% faster hit recovery for a Mal.", bestFor: "Any class", src: "110" },
+  { name: "Stone", runes: "Shael · Um · Pul · Lum", base: "4-socket body armour", tier: "endgame", effect: "+220–260% defence, +16 Strength and Vitality, 60% FHR.", bestFor: "Any class", src: "110" },
+  { name: "Famine", runes: "Fal · Ohm · Ort · Jah", base: "4-socket axe or hammer", tier: "endgame", effect: "270–320% damage, 180–200 magic damage, life leech and no healing for the target.", bestFor: "Melee", src: "110" },
+  { name: "Enlightenment", runes: "Pul · Ral · Sol", base: "3-socket body armour", tier: "mid", effect: "+2 Sorceress skills with Blaze and Fire Ball procs.", bestFor: "Fire Sorceress", src: "111" },
+  { name: "Principle", runes: "Ral · Gul · Eld", base: "3-socket body armour", tier: "mid", effect: "+2 Paladin skills, +100–150 life and Holy Bolt on striking.", bestFor: "Paladin", src: "111" },
+  { name: "Rain", runes: "Ort · Mal · Ith", base: "3-socket body armour", tier: "mid", effect: "+2 Druid skills, +100–150 mana, Twister and Cyclone Armor procs.", bestFor: "Druid", src: "111" },
+  { name: "Bulwark", runes: "Shael · Io · Sol", base: "3-socket helm", tier: "mid", effect: "4–6% life leech, 5% maximum life and 10–15% damage reduction.", bestFor: "Melee", src: "d2r" },
+  { name: "Cure", runes: "Shael · Io · Tal", base: "3-socket helm", tier: "mid", effect: "Level 1 Cleansing aura and poison length cut by half.", bestFor: "Any class", src: "d2r" },
+  { name: "Ground", runes: "Shael · Io · Ort", base: "3-socket helm", tier: "mid", effect: "Lightning resist 40–60% and 10–15% lightning absorb.", bestFor: "Any class", src: "d2r" },
+  { name: "Hearth", runes: "Shael · Io · Thul", base: "3-socket helm", tier: "mid", effect: "Cold resist 40–60%, cold absorb and cannot be frozen.", bestFor: "Any class", src: "d2r" },
+  { name: "Temper", runes: "Shael · Io · Ral", base: "3-socket helm", tier: "mid", effect: "Fire resist 40–60% and 10–15% fire absorb.", bestFor: "Any class", src: "d2r" },
+  { name: "Hustle", runes: "Shael · Ko · Eld", base: "3-socket body armour or weapon", tier: "mid", effect: "65% run/walk and 40% IAS in armour; 180–200% damage in a weapon.", bestFor: "Any class", src: "d2r" },
+  { name: "Wisdom", runes: "Pul · Ith · Eld", base: "3-socket helm", tier: "mid", effect: "33% piercing attack, 4–8% mana leech and cannot be frozen.", bestFor: "Amazon", src: "d2r" },
+  { name: "Unbending Will", runes: "Fal · Io · Ith · Eld · El · Hel", base: "6-socket sword", tier: "mid", effect: "300–350% damage, 8–10% life leech and Taunt procs.", bestFor: "Barbarian", src: "d2r" },
+  { name: "Obsession", runes: "Zod · Ist · Lem · Lum · Io · Nef", base: "6-socket staff", tier: "endgame", effect: "+4 all skills, 65% FCR and +60–70 all resistance.", bestFor: "Any caster", src: "d2r" },
+  { name: "Pride", runes: "Cham · Sur · Io · Lo", base: "4-socket polearm or spear", tier: "endgame", effect: "Level 16–20 Concentration aura, for a mercenary.", bestFor: "Mercenary", src: "d2r" },
+  { name: "Authority", runes: "Hel · Shael · Ral", base: "3-socket body armour", tier: "mid", effect: "+2 Warlock skills, 40–60% damage and 20% faster hit recovery.", bestFor: "Warlock", src: "d2io" },
+  { name: "Coven", runes: "Ist · Ral · Io", base: "3-socket helm", tier: "mid", effect: "+1 all skills, 20% FCR and 26–40% magic find.", bestFor: "Any caster", src: "d2io" },
+  { name: "Vigilance", runes: "Dol · Gul", base: "2-socket shield or grimoire", tier: "mid", effect: "+25–35 all resistance, 30% faster block and +20–40 life and mana.", bestFor: "Warlock", src: "d2io" },
+  { name: "Ritual", runes: "Amn · Shael · Ohm", base: "3-socket dagger", tier: "endgame", effect: "250–320% damage, 40% IAS and 7% life leech on a dagger.", bestFor: "Melee", src: "d2io" },
+  { name: "Void", runes: "Thul · Zod · Ist", base: "3-socket dagger", tier: "endgame", effect: "+2 all skills, 40% FCR and 10–15% magic skill damage.", bestFor: "Warlock", src: "d2io" },
 ];
 /* What each base type in a recipe actually means. The rune checker prints the
    note for every type a base names, because "body armour" is chest armour only
@@ -3762,6 +3937,7 @@ const BASE_TYPES = {
   "body armour": "chest armour only: no helm, shield, gloves, boots or belt",
   "helm": "a helm, cap or mask only",
   "shield": "any shield, paladin shields included",
+  "grimoire": "a Warlock grimoire: an off-hand book, not a shield",
   "paladin shield": "a paladin-only shield",
   "sword": "a sword only",
   "axe": "an axe only",
@@ -3788,6 +3964,7 @@ const RUNEWORD_SOURCES = {
   "111": { label: "Arreat Summit — patch 1.11 runewords (archive)", url: "https://web.archive.org/web/20261027164913/https://classic.battle.net/diablo2exp/items/runewords-111.shtml" },
   d2r: { label: "Maxroll — Diablo II: Resurrected runewords", url: "https://maxroll.gg/d2/items/runewords" },
   ladder: { label: "D2Runewizard — the Ladder-only list", url: "https://d2runewizard.com/ladder" },
+  d2io: { label: "diablo2.io — runeword list", url: "https://diablo2.io/runewords" },
   "34": { label: "Blizzard — Ladder Season 16 notes (patch 3.4)", url: "https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16" }
 };
 
@@ -3874,6 +4051,20 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-12",
+    title: "Two guides: gambling, and a stash full of duplicates",
+    body: "Gambling has a page with the odds and the item level rule, both sourced. So does the question every solo stash runs into: what to do with the second copy.",
+    link: "guide.html?g=gambling",
+    label: "Gambling"
+  },
+  {
+    date: "2026-12-12",
+    title: "Every runeword in the game, and a page for every item",
+    body: "The runeword table now holds all 98 recipes, the cheap solo ones included. A new items page lists every unique and set item with the level you need to wear it.",
+    link: "guide.html?g=numbers#gambling",
+    label: "Runeword table"
+  },
   {
     date: "2026-12-12",
     title: "The classic runeword lists have a link that works again",

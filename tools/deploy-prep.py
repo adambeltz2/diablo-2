@@ -72,6 +72,7 @@ PAGE_FILES = [
     "season.html",
     "run.html",
     "grail.html",
+    "items.html",
     "solo.html",
     "warlock.html",
     "plan.html",
@@ -117,6 +118,7 @@ PAGE_TRAILS = {
     "/season": [("/", "Home"), ("/season", "Your first week")],
     "/run": [("/", "Home"), ("/run", "Solo run tracker")],
     "/grail": [("/", "Home"), ("/grail", "Holy Grail tracker")],
+    "/items": [("/", "Home"), ("/items", "Item list")],
     "/solo": [("/", "Home"), ("/solo", "Playing alone")],
     "/warlock": [("/", "Home"), ("/start", "Start a class"), ("/warlock", "Warlock")],
     "/route": [("/", "Home"), ("/route", "Next run")],
@@ -828,6 +830,7 @@ GUIDE_SOURCES = {
     "magic-find": ("the Terror Zone caps", "/guide/numbers#tz-cap-hell"),
     "hardcore": ("the resistance penalties", "/guide/numbers#resistances"),
     "mercenaries": ("the hireling rules", "/guide/numbers#mercenary-rules"),
+    "gambling": ("the gambling figures", "/guide/numbers#gambling"),
     "ubers": ("the numbers this guide quotes", "/guide/numbers"),
     "drop-locations": ("the sunder drop rules", "/guide/numbers#sunder-floor"),
     "bases-and-sockets": ("the rune and socket recipes", "/metrics#runewords"),
@@ -2754,6 +2757,10 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ("guide/difficulty-gates.html", "walks into Hell at <strong>+15%</strong>", "the Nightmare-to-Hell resistance margin", CLAIM_CHECKED),
     ("guide/magic-find.html", "96 for standard monsters", "the Terror Zone level caps", CLAIM_CHECKED),
     ("metrics.html", "Metamorphosis", "the Ladder-only recipe tag", CLAIM_CHECKED),
+    ("guide/numbers.html", "1 in 2,000 (0.05%)", "the gamble odds for a unique", "2026-12-12"),
+    ("guide/numbers.html", "your character level −5 to +4, floor 5", "the item level of a gambled item", "2026-12-12"),
+    ("guide/gambling.html", "two thousand purchases per unique", "the gamble odds for a unique", "2026-12-12"),
+    ("guide/gambling.html", "with a floor at five", "the item level of a gambled item", "2026-12-12"),
     (
         "guide/mercenaries.html",
         "Nightmare and Hell both offer all six",
@@ -2820,6 +2827,9 @@ CLAIM_ABSENT: list[tuple[str, str, str, str]] = [
 
 # Facts that live in the data rather than in a built page.
 CLAIM_SOURCE: list[tuple[str, str, str]] = [
+    ('name: "Holy Thunder"', "the runeword table's original rows", "2026-12-12"),
+    ('name: "Obsession"', "the runeword table's later rows", "2026-12-12"),
+    ('name: "Void"', "the runeword table's Warlock-era rows", "2026-12-12"),
     ('base: "5-socket melee or missile weapon"', "Eternity's 3.4 base", CLAIM_CHECKED),
     ("300–390% damage", "Eternity's 3.4 damage", CLAIM_CHECKED),
     ('src: "34"', "Eternity's 3.4 source", CLAIM_CHECKED),
