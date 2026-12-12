@@ -3400,6 +3400,11 @@ const GUIDES = [
         <li><strong>Whether the original charms still drop.</strong> The classic rule was champions, uniques, super uniques and bosses in Hell Terror Zones. Since 3.0 the charm that drops is the Latent version, and 3.2 let magic find bring one from any monster. Sources still disagree about the originals in the Reign of the Warlock era, so treat a Latent charm as the reliable source and do not plan a run around a specific boss drop.</li>
       </ul>
 
+      <h2 id="summit-offline">Where the classic recipes come from</h2>
+      <p>The Arreat Summit, Blizzard's old Diablo II reference site, is offline. The name <code>classic.battle.net</code> still sits in the domain records, but it points at a CloudFront address that is gone, so no browser can open it. Checked 12 December 2026.</p>
+      <p>That site held the three runeword lists this site quotes for the classic recipes. The runeword table now sends each one to an <a href="https://web.archive.org/">Internet Archive</a> copy of the same page: original, 1.10 and 1.11. The copies were taken in October 2026, while the site was still up. The recipes do not change with the link, because the pages are the ones the table already quoted. Every row whose source ends in “(archive)” reads the same as before.</p>
+      <p>For a list that is live, <a href="https://diablo2.io/runewords">diablo2.io's runeword list</a> marks every recipe with the patch it arrived in — “Original Runeword”, “Patch 1.10 Runeword”, “Patch 1.11 Runeword” — which is the same split the three Summit pages used. The table keeps the Summit's patch on each row, and that list is the cross-check for it. A wiki also keeps the split, but its pages refuse this site's source check, so it is not linked here.</p>
+
       <h2>Rows with no source link</h2>
       <p>Every other guarded number on this site names a page a reader can open. One does not, and this page says so instead of leaving it resting on nothing.</p>
       <ul>
@@ -3416,6 +3421,7 @@ const GUIDES = [
         <li><a href="https://d2runewizard.com/ladder">D2Runewizard: Ladder-only list</a> — "cannot be made on Ladder at all", for Mosaic, and the eight recipes the expansion frees.</li>
         <li><a href="https://d2runewizard.com/mercenaries">D2Runewizard: Mercenaries</a> — the four hirelings, every version's skills, and the aura list by difficulty.</li>
         <li><a href="https://news.blizzard.com/en-us/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live">Blizzard: patch 2.4 notes</a> — "Nightmare and Hell difficulty now have all 6 different aura types available from the Hire menu".</li>
+        <li><a href="https://diablo2.io/runewords">diablo2.io: runeword list</a> — "Patch 1.11 Runeword", the patch each recipe arrived in, which cross-checks the three offline classic lists.</li>
       </ul>
       <p>If a number here disagrees with the game in front of you, the game is right. <a href="https://github.com/adambeltz2/diablo-2/issues">Open an issue on the site's tracker</a> and I will change this page.</p>
     `
@@ -3777,9 +3783,9 @@ const BASE_TYPES = {
 /* Where each recipe was checked. Every runeword row names one of these, and the
    metrics page links it, so a reader can follow a recipe back to its source. */
 const RUNEWORD_SOURCES = {
-  original: { label: "Arreat Summit — original runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-original.shtml" },
-  "110": { label: "Arreat Summit — patch 1.10 runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-110.shtml" },
-  "111": { label: "Arreat Summit — patch 1.11 runewords", url: "https://classic.battle.net/diablo2exp/items/runewords-111.shtml" },
+  original: { label: "Arreat Summit — original runewords (archive)", url: "https://web.archive.org/web/20261013123752/https://classic.battle.net/diablo2exp/items/runewords-original.shtml" },
+  "110": { label: "Arreat Summit — patch 1.10 runewords (archive)", url: "https://web.archive.org/web/20261009210937/https://classic.battle.net/diablo2exp/items/runewords-110.shtml" },
+  "111": { label: "Arreat Summit — patch 1.11 runewords (archive)", url: "https://web.archive.org/web/20261027164913/https://classic.battle.net/diablo2exp/items/runewords-111.shtml" },
   d2r: { label: "Maxroll — Diablo II: Resurrected runewords", url: "https://maxroll.gg/d2/items/runewords" },
   ladder: { label: "D2Runewizard — the Ladder-only list", url: "https://d2runewizard.com/ladder" },
   "34": { label: "Blizzard — Ladder Season 16 notes (patch 3.4)", url: "https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16" }
@@ -3868,6 +3874,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-12",
+    title: "The classic runeword lists have a link that works again",
+    body: "The Arreat Summit held Blizzard's own list of the original, 1.10 and 1.11 runewords, and every classic recipe on this site was checked against it. The host is now offline: its name points at an address that no longer exists, so every link to it was dead. The runeword table sends each classic recipe to an Internet Archive copy of the same page, taken while the site was up, and the numbers register names a live list split by patch as the cross-check.",
+    link: "guide.html?g=numbers",
+    label: "The numbers register"
+  },
   {
     date: "2026-12-12",
     title: "The mercenary guide says where each hireling's skills come from",

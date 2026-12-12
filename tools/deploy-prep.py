@@ -2774,6 +2774,18 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ),
     (
         "guide/numbers.html",
+        "points at a CloudFront address that is gone",
+        "the Arreat Summit offline notice, and the day it was checked",
+        "2026-12-12",
+    ),
+    (
+        "guide/numbers.html",
+        "Patch 1.11 Runeword",
+        "the live patch-split runeword list that cross-checks the offline classic lists",
+        "2026-12-12",
+    ),
+    (
+        "guide/numbers.html",
         "all six: the three above plus Thorns, Holy Freeze and Might",
         "the Act II aura list by difficulty",
         "2026-12-12",
@@ -3322,6 +3334,16 @@ def check(
             ) if source_block else set()
             if not known:
                 problems.append("data.js has no RUNEWORD_SOURCES")
+            # a source link has to open. classic.battle.net went offline in 2026:
+            # the name points at a CloudFront address that no longer exists, so
+            # the classic recipes cite Internet Archive copies of the same pages.
+            if source_block:
+                for url in re.findall(r'url: "([^"]+)"', source_block.group(1)):
+                    if "classic.battle.net" in url and "web.archive.org" not in url:
+                        problems.append(
+                            "RUNEWORD_SOURCES cites %s, and classic.battle.net no longer answers: link an Internet Archive copy"
+                            % url
+                        )
             if len(rows) < 40:
                 problems.append("RUNEWORDS has %d rows, not the site's list" % len(rows))
             # and every runeword says who it is for: a class, a build on this
