@@ -1,0 +1,46 @@
+/* Playing alone hub (/solo). Loaded only by solo.html, after styles.css. */
+.solo-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.solo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 44px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.solo-card strong {
+  font-family: var(--display);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.solo-card span {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.solo-card:hover,
+.solo-card:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+}
+
+.solo-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

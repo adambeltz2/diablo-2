@@ -242,6 +242,16 @@ code {
   border: 1px solid transparent;
 }
 
+/* Seven links since "Play solo" joined the header: tighten them between the phone menu and a wide screen so they stay on one line. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .site-nav { gap: 2px; }
+  .site-nav a { padding: 9px 8px; letter-spacing: 0.08em; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .brand-tag { display: none; }
+  .site-nav a { padding: 9px 6px; letter-spacing: 0.04em; font-size: 0.74rem; }
+}
+
 .site-nav a:hover {
   color: var(--text-strong);
   border-color: var(--line);

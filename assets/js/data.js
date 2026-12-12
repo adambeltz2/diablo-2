@@ -3502,6 +3502,79 @@ const GUIDES = [
       </ul>
       <p>If you want the numbers behind the penalties, the <a href="metrics.html">metrics page</a> has them. If you want the order to do things in, start from the <a href="guide.html?g=difficulty-gates">difficulty gates</a>.</p>
     `
+  },
+  {
+    id: "offline-and-online",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    title: "Offline or Online: What Changes When You Play Alone",
+    category: "Solo play",
+    readTime: 5,
+    summary: "Offline single player and solo play online are not the same game. What changes between them, what works better offline, and how to choose before you roll a character.",
+    body: `
+      <p>There are two ways to play Diablo II: Resurrected with nobody else in the game. <strong>Offline single player</strong> keeps your characters on your own device. <strong>Solo online</strong> means playing on the servers in games of your own, without trading. Both are solo self-found if you never trade, but they are not the same game. This page puts the differences in one place and links each one to the guide that explains it, so the rule is always one click from where it is sourced.</p>
+      <h2>What changes</h2>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th scope="col">Thing</th><th scope="col">Offline single player</th><th scope="col">Solo online</th><th scope="col">Where it is explained</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Player count</td><td>You set it yourself with <code>/players</code>, at any time</td><td>The command does not work; the count is whoever joins</td><td><a href="guide.html?g=magic-find">Magic find and player counts</a></td></tr>
+          <tr><td class="strong">Diablo Clone</td><td>Selling a Stone of Jordan to a vendor in a Hell game spawns him in that game</td><td>A server event that other players start</td><td><a href="guide.html?g=diablo-clone">Diablo Clone</a></td></tr>
+          <tr><td class="strong">Terror Zones</td><td>Offline has zones of its own</td><td>The server's rotation</td><td><a href="guide.html?g=terror-zones">Terror Zones</a></td></tr>
+          <tr><td class="strong">Runewords and recipes</td><td>Some recipes follow different rules offline</td><td>Ladder and non-ladder differ</td><td><a href="guide.html?g=numbers#ladder-rules">Ladder and item versions</a></td></tr>
+          <tr><td class="strong">Other players</td><td>None, ever</td><td>Public games exist, but playing in them is not solo</td><td><a href="guide.html?g=solo">Solo self-found</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>Offline and online characters are separate: a character made in one mode stays in that mode. Decide before you roll the character, not halfway through Nightmare.</p>
+      <h2>What works better offline</h2>
+      <ul>
+        <li><strong>The player count is yours.</strong> Treat it as a difficulty slider: raise it while your character clears quickly and lower it when kills slow down. The magic find guide explains why a fast low count beats a slow high one.</li>
+        <li><strong>The Annihilus is not gated behind a group.</strong> Offline, Diablo Clone costs one very rare ring and nothing else. Online, you wait for other players to start him.</li>
+        <li><strong>Nobody sets your pace.</strong> No server event, no queue, no game full of strangers. Stop when you like and come back to the same game state.</li>
+      </ul>
+      <h2>What works better online</h2>
+      <ul>
+        <li><strong>Seasons.</strong> A ladder season is a fresh start shared with everyone else, which some solo players use as a reason to start again.</li>
+        <li><strong>The rules some runewords follow.</strong> A few runewords and recipes are tied to ladder or to the expansion. Check the ladder table before you plan a build around one.</li>
+        <li><strong>Somewhere to compare.</strong> You still play alone, but the same patch and the same season make it easier to compare notes with other solo players.</li>
+      </ul>
+      <h2>How to choose</h2>
+      <p>If you want control, pick offline: you set the difficulty, you start Diablo Clone when you are ready, and nothing changes unless you change it. If you want a shared fresh start each season, pick online and play in your own games. Either way, the builds, the class paths and the run tracker on this site work the same.</p>
+      <h2>Still open</h2>
+      <p>This page does not yet say how the player count works on the console versions. The site has not checked it against a patch note, so it does not state it. If you play on a console, try the command in a single-player game; if it is not there, play at the default count and use the class table to pick a build that copes with it.</p>
+    `
+  },
+  {
+    id: "challenge-runs",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    title: "Solo Challenge Runs: Rules That Make D2R New Again",
+    category: "Solo play",
+    readTime: 6,
+    summary: "When solo self-found stops being hard enough: six challenge rules, what each one takes away, and the builds this site rates as able to finish them.",
+    body: `
+      <p>A challenge run is a rule you set yourself to make an old game new: no mercenary, no shopping, one skill only. Nobody checks it but you, so the rules only work if you write them down before you start. Solo self-found is already a challenge; these go one step further.</p>
+      <h2>Before you start</h2>
+      <ul>
+        <li><strong>Write the rules down</strong> where you will see them, and decide in advance what happens if you break one by accident.</li>
+        <li><strong>Pick a build that suits the rule.</strong> The suggestions below come from this site's own ratings: how much gear a build needs, when it comes online and how well it plays alone.</li>
+        <li><strong>Track the run</strong> with the <a href="run.html">run tracker</a>, and write it up as a <a href="chronicles.html">chronicle</a> if it goes somewhere worth telling.</li>
+      </ul>
+      <h2>Six challenges</h2>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th scope="col">Challenge</th><th scope="col">The rule</th><th scope="col">What it takes away</th><th scope="col">Builds that suit it</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">No mercenary</td><td>Never hire one, or never revive one</td><td>Your only partner: a tank, an aura and a second source of damage</td><td><a href="build.html?b=summoner">Summoner Necromancer</a>, <a href="build.html?b=demon-binder">Demon Binder Warlock</a>: their own summons take the merc's place</td></tr>
+          <tr><td class="strong">Untwinked</td><td>The character starts with an empty stash and never uses gear another of your characters found</td><td>The head start a shared stash gives a second character</td><td><a href="build.html?b=hammerdin">Hammerdin</a>, <a href="build.html?b=blizzard">Blizzard Sorceress</a>, <a href="build.html?b=trapper">Lightning Trapper</a>: little gear needed and online early</td></tr>
+          <tr><td class="strong">Hardcore self-found</td><td>One life, no trading</td><td>Every second chance</td><td>The builds rated 5 for solo play on the <a href="classes.html">class table</a>, which are the most forgiving</td></tr>
+          <tr><td class="strong">No shopping</td><td>Never buy gear from a vendor; potions and repairs only</td><td>Early weapons and armour bought in town</td><td><a href="build.html?b=summoner">Summoner Necromancer</a>: the army is online from the first level and needs almost nothing</td></tr>
+          <tr><td class="strong">One damage skill</td><td>Put points in one attack only; auras, buffs and synergies are allowed</td><td>A second element for monsters immune to the first</td><td><a href="build.html?b=hammerdin">Hammerdin</a>: its damage is magic, which few monsters resist, and every build page names the <a href="guide.html?g=sunders">sunder charm</a> that breaks the rest</td></tr>
+          <tr><td class="strong">Never leave a difficulty early</td><td>Clear every act in a difficulty before moving up, quests included</td><td>The speed of rushing ahead</td><td>Any build; it suits slow, steady builds best, like the <a href="build.html?b=bone-necro">Bone Caster</a></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Making a challenge fair to yourself</h2>
+      <p>Most challenges get harder in Nightmare, when monsters start to be immune to an element. Read the <a href="guide.html?g=difficulty-gates">difficulty gates</a> before you start and decide whether the rule bends there or holds. A rule that bends is still a challenge; a rule that bends without warning is just a broken rule.</p>
+      <p>If a run dies or stalls, that is a result too. Write down where it failed and why: the next run starts from there.</p>
+    `
   }
 ];
 
@@ -3734,6 +3807,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-11",
+    title: "A front door for playing alone",
+    body: "Meta Moo has always been written for solo self-found play, but the solo pages were scattered. Playing alone now gathers them in the order a run needs them, from the first character to the Grail, for solo players online, offline and on hardcore. Two new guides fill the gaps: what changes between offline and online when nobody else is in your game, and six challenge runs with the builds the site rates as able to finish them.",
+    link: "/solo",
+    label: "Playing alone"
+  },
   {
     date: "2026-12-11",
     title: "Where to farm it, and three new pages",

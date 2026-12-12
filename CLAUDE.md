@@ -332,6 +332,15 @@ survive someone else's commit landing first.
   `data-run.js`, which the build writes from each build's own `levels` rows, and
   saves under `hcodex.run`. A band is never typed here: add a row to `levels`.
 - `/season` is static copy with one `{{PATCH}}` token. It carries no dates.
+- `/solo` (`solo.html`, styles in `assets/css/solo.css`) is the front door for
+  solo play: three kinds of solo player (self-found online, offline, hardcore),
+  then five stages of a run (Starting, Climbing, Farming, Chasing, Risking it),
+  each a list of links to existing pages. It holds no facts of its own; a fact
+  belongs on the page it links to. "Play solo" is the second link in every
+  page header and the home page's first button. Two guides were written for it:
+  `offline-and-online` (every row links the guide that sources it; console
+  player count is left open until a patch note says) and `challenge-runs`
+  (build picks follow the builds' own `gearNeed`, `onlineBy` and solo rating).
 - Every build entry has `farm`: three rows (`starter`, `mid`, `endgame`), each an
   `AREAS` name and a `why` with no digit in it. The build fails on a missing
   tier, an unknown area, a number, or a farm area that is not on the page.
