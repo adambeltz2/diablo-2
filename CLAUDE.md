@@ -212,7 +212,9 @@ dispatches on that attribute and renders the page body.
   `RUNE_FARMING`, `SUNDERS`, `AREAS`. Every `RUNEWORDS` row carries `bestFor`: a
   class from `CLASS_ORDER`, a build `name` from `BUILDS`, or one of the four
   labels the metrics page explains (`Any class`, `Any caster`, `Melee`,
-  `Mercenary`). The build fails on anything else, so a new runeword needs one. The skill tree and planner read
+  `Mercenary`). The build fails on anything else, so a new runeword needs one. A recipe tagged
+  `Mercenary` must also be named in `/guide/mercenaries`, which holds every
+  hireling version and the hireling recommended for each build. The skill tree and planner read
   `SKILL_TREES`, `SKILL_SLOTS` and `CLASS_STATS`.
 - A `RUNEWORDS` row's `base` is `<n>-socket <type>`, with several types joined
   by ` or `. The rune checker splits it and adds the matching note from

@@ -2212,27 +2212,37 @@ const GUIDES = [
   {
     id: "mercenaries",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-12",
     title: "The Mercenary Handbook",
     category: "Gear",
-    readTime: 6,
+    readTime: 9,
     summary: "Which mercenary to hire, which aura you actually want, and the three-item gear package that keeps them alive in Hell.",
     body: `
       <p>Your mercenary is a second character. In most builds they are the difference between a smooth farm and a constant retreat, and in a few builds — lightning casters, summoners, bowazons — they are the build.</p>
-      <h2>Who to hire</h2>
-      <ul>
-        <li><strong>Act II Desert Mercenary</strong> — the default. Nightmare difficulty hires give you the auras that matter: Holy Freeze (defensive), Might (physical damage), Thorns and Blessed Aim. Normal and Hell hires give different aura sets, so hire in the difficulty whose aura you want.</li>
-        <li><strong>Act I Rogue</strong> — fire or cold arrows, plus Inner Sight. Cheap, ranged, and genuinely useful for casters who want a body that does not stand in melee.</li>
-        <li><strong>Act III Iron Wolf</strong> — elemental caster. Rarely the best choice, but fun on a cold build.</li>
-        <li><strong>Act V Barbarian</strong> — dual-wielding melee with Battle Cry. Since patch 2.4 they are a real option for physical builds that want a front line.</li>
-      </ul>
-      <h2>The three-item package</h2>
+
+      <h2>The four options</h2>
+      <p>There are four hirelings, one per act except Act IV, which has none. Each comes in more than one version, the version decides the skills it uses, and you pick it when you hire and cannot change it afterwards.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Act</th><th>Hireling</th><th>Hired from</th><th>Versions, and what each one brings</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">I</td><td class="strong">Rogue Scout</td><td>Kashya, Rogue Encampment</td><td><strong>Fire</strong>: Inner Sight, Fire Arrow, Exploding Arrow. <strong>Cold</strong>: Inner Sight, Cold Arrow, Freezing Arrow. Bows only, never crossbows. Since 2.4 she counts as an Amazon: she can use Amazon bows and gains from +Amazon skills on her gear.</td></tr>
+          <tr><td class="strong">II</td><td class="strong">Desert Mercenary</td><td>Greiz, Lut Gholein</td><td>Jab and one aura of your choice. A Normal hire offers Prayer, Defiance or Blessed Aim. A Nightmare or Hell hire offers all six, which adds Thorns, Holy Freeze and Might.</td></tr>
+          <tr><td class="strong">III</td><td class="strong">Iron Wolf</td><td>Asheara, Kurast Docks</td><td><strong>Fire</strong>: Fire Bolt, Fire Ball, Enchant. <strong>Cold</strong>: Glacial Spike, Chilling Armor, Ice Blast. <strong>Lightning</strong>: Charged Bolt, Lightning, Static Field.</td></tr>
+          <tr><td class="strong">V</td><td class="strong">Barbarian</td><td>Qual-Kehk, Harrogath</td><td><strong>Two-handed</strong>: Bash, Stun, Battle Cry. <strong>Dual wielding</strong>: Frenzy, Iron Skin, Taunt.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The Act II Desert Mercenary is the default because its aura covers the whole party. <strong>Since patch 2.4 the aura is no longer tied to the difficulty you hire in</strong>: Nightmare and Hell both offer all six, so a Might or Holy Freeze hireling is not a Nightmare-only trip any more. Normal still offers the original three. Older guides send you to Nightmare for Might, which was right before 2.4 and is wrong now.</p>
+      <p>The other three have their places. The Act I Rogue is a ranged body for a caster who does not want a melee hireling standing in the blast, and since 2.4 she can carry an Amazon bow. The Act V Barbarian is one more body in the pack for a physical build. The Act III Iron Wolf is the weakest of the four; take it for the theme, not for the damage.</p>
+
+      <h2>What to give them</h2>
       <h3>Weapon</h3>
       <ul>
-        <li><strong>Insight</strong> — Meditation. The levelling default for anything with mana problems.</li>
+        <li><strong>Insight</strong> — Meditation. The levelling default for anything with mana problems, and it is for you: a hireling has no mana of its own.</li>
         <li><strong>Obedience</strong> — Crushing Blow and big damage for cheap runes.</li>
         <li><strong>Infinity</strong> — Conviction. Mandatory for lightning builds and excellent for fire.</li>
         <li><strong>Lawbringer</strong> — Sanctuary aura and Decrepify procs. Excellent against physical immunes.</li>
+        <li><strong>Last Wish</strong> — Might, Life Tap and Crushing Blow in one weapon. Six high runes, so it is the trophy upgrade, not the first one.</li>
+        <li><strong>Wrath</strong> — Life Tap and Decrepify procs. It is a bow, so it goes on the Act I Rogue and no other hireling can carry it.</li>
         <li><strong>The Reaper's Toll</strong> — Decrepify on striking, and it does not need a runeword.</li>
       </ul>
       <h3>Helm</h3>
@@ -2249,8 +2259,44 @@ const GUIDES = [
         <li><strong>Duress</strong> — Crushing Blow and resistances.</li>
         <li><strong>Shaftstop</strong> — damage reduction, still fine.</li>
       </ul>
+
+      <h2>Recommendations by build</h2>
+      <p>Every build on this site, with the hireling and the weapon that answer that build's own problem. Hire the Act II rows in Nightmare or Hell: a Normal hire offers only the first three auras. The build pages say the same thing in their gear tiers, so the two cannot drift apart without one of them being wrong.</p>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Build</th><th>Hire</th><th>Weapon</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Hammerdin</td><td>Act II, Holy Freeze</td><td>Insight</td><td>The build has one real need, mana, and the cold aura holds the pack off you while the hammers spin.</td></tr>
+          <tr><td class="strong">Blizzard Sorceress</td><td>Act II, Holy Freeze</td><td>Insight</td><td>Meditation pays for Blizzard, and the slow keeps monsters inside the blast.</td></tr>
+          <tr><td class="strong">Nova Sorceress</td><td>Act II, Prayer</td><td>Infinity</td><td>Conviction is the damage; Prayer refills a character with no life pool.</td></tr>
+          <tr><td class="strong">Summoner Necromancer</td><td>Act II, Might</td><td>Insight</td><td>Might lifts every skeleton, and the polearm pays for curses and Corpse Explosion.</td></tr>
+          <tr><td class="strong">Poison Nova Necromancer</td><td>Act II, Prayer</td><td>Insight</td><td>Poison ticks on its own; Prayer and Meditation cover the waiting time.</td></tr>
+          <tr><td class="strong">Whirlwind Barbarian</td><td>Act II, Might</td><td>Lawbringer</td><td>Might adds to your swings, and Decrepify reaches the physical immunes you cannot.</td></tr>
+          <tr><td class="strong">Travincal Gold Barb</td><td>Act II, Might</td><td>Obedience</td><td>Cheap runes, high damage, and no aura for you to manage while you hork the corpses.</td></tr>
+          <tr><td class="strong">Lightning Javazon</td><td>Act II, Prayer</td><td>Infinity</td><td>Conviction is what makes lightning work; the aura matters far less than the polearm.</td></tr>
+          <tr><td class="strong">Physical Bowazon</td><td>Act II, Might</td><td>The Reaper's Toll</td><td>Might multiplies physical arrows, and Decrepify covers the physical immunes.</td></tr>
+          <tr><td class="strong">Lightning Trapper</td><td>Act II, Prayer</td><td>Infinity</td><td>Your traps are lightning, so Conviction is the upgrade; Insight carries you until then.</td></tr>
+          <tr><td class="strong">Mosaic Assassin</td><td>Act II, Holy Freeze</td><td>Lawbringer</td><td>Charges take time to build, so the slow is the point; Sanctuary adds a second damage type.</td></tr>
+          <tr><td class="strong">Fury Druid</td><td>Act II, Might</td><td>The Reaper's Toll</td><td>Might and Decrepify both feed a build that deals physical damage only.</td></tr>
+          <tr><td class="strong">Wind Druid</td><td>Act II, Might</td><td>Insight</td><td>Tornado is physical, so Might helps it, and the build runs dry without Meditation.</td></tr>
+          <tr><td class="strong">Smiter</td><td>Act II, Might</td><td>Obedience</td><td>Might adds to Smite; leave the hireling at home for Uber Tristram.</td></tr>
+          <tr><td class="strong">Demon Binder Warlock</td><td>Act II, Holy Freeze</td><td>Insight</td><td>Mana from Meditation, and a slowed pack while the bound demons work.</td></tr>
+          <tr><td class="strong">Eldritch Blade Warlock</td><td>Act II, Holy Freeze</td><td>Insight</td><td>The spells need mana and the melee half needs the pack held in place.</td></tr>
+          <tr><td class="strong">Chaos Warlock</td><td>Act II, Prayer</td><td>Infinity</td><td>Fire and poison both want Conviction, and Prayer covers a thin life bar.</td></tr>
+          <tr><td class="strong">Freezing Arrow Magezon</td><td>Act II, Prayer</td><td>Insight</td><td>Freezing Arrow drinks mana, so Meditation is the build, and Prayer keeps you standing.</td></tr>
+          <tr><td class="strong">Dragon Talon Kicker</td><td>Act II, Might</td><td>Lawbringer</td><td>Might adds to every kick, and Decrepify answers physical immunes.</td></tr>
+          <tr><td class="strong">Berserk Barbarian</td><td>Act II, Might</td><td>Lawbringer</td><td>Berserk drops your defence to nothing, so the hireling has to hold what you cannot.</td></tr>
+          <tr><td class="strong">Zoo Summoner</td><td>Act II, Might</td><td>Insight</td><td>Might lifts the whole zoo, and the recasts cost mana the polearm replaces.</td></tr>
+          <tr><td class="strong">Bone Caster</td><td>Act II, Prayer</td><td>Insight</td><td>Bone spells and Corpse Explosion eat mana; the hireling is your physical damage.</td></tr>
+          <tr><td class="strong">Zealot</td><td>Act II, Might</td><td>The Reaper's Toll</td><td>Might multiplies Zeal, and Decrepify lets a physical build kill physical immunes.</td></tr>
+          <tr><td class="strong">Fire Sorceress</td><td>Act II, Holy Freeze</td><td>Infinity</td><td>Conviction beats any aura for fire damage; Insight first, Infinity when the runes come.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Two rows are worth reading twice. The Smiter goes into Uber Tristram without a hireling, because the fight deletes mercenaries and the build does not need one. The Mosaic Assassin is the build that benefits least from Conviction, because it already deals three damage types; it wants a body that survives while the charges build.</p>
+      <p>Wrath is the one mercenary weapon this table does not recommend, and the reason is the base: it is a bow, so only the Act I Rogue can hold it. A bow build that already hires her can give her a Wrath, and the Life Tap and Decrepify procs then cover what a physical arrow cannot.</p>
+
       <h2>Keeping them alive</h2>
-      <p>Feed them potions manually — they will not drink on their own. Rehire if they fall behind in level, since a mercenary's level is set at hire and does not catch up. And remember that a mercenary only benefits from auras and curses in the usual way: your sunder charm does not help their damage, because the effect only applies to the character holding it.</p>
+      <p>Feed them potions manually, because they will not drink on their own. A hireling in D2R starts within a level of your character and keeps pace after that, up to level 98, so you no longer rehire one that fell behind. Since Resurrected the difficulty you hire in changes which versions are offered, not the hireling's stats or its growth.</p>
+      <p>A hireling has no mana pool: its skills cost it nothing, so an Insight polearm is for you and not for the mercenary. Resistances take the same difficulty penalty yours do, which is why a Hell hireling wants resistance gear more than a Normal one does. And your sunder charm does not help their damage, because the effect only applies to the character holding it.</p>
     `
   },
   {
@@ -3256,7 +3302,7 @@ const GUIDES = [
   {
     id: "numbers",
     published: "2026-12-10",
-    updated: "2026-12-11",
+    updated: "2026-12-12",
     title: "Numbers, and the patch they were checked on",
     category: "Mechanics",
     readTime: 7,
@@ -3312,6 +3358,19 @@ const GUIDES = [
       </table></div>
       <p>The 95% figure is the part people get wrong. A sunder does not remove immunity; it puts the monster at 95% resistance, and then your -% enemy resistance effects apply at their reduced effectiveness. The <a href="guide.html?g=sunders">sunder guide</a> explains the order.</p>
 
+      <h2 id="mercenary-rules">Mercenaries</h2>
+      <div class="table-wrap" tabindex="0"><table class="data">
+        <thead><tr><th>Rule</th><th>Value</th><th>Checked against</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Act II hire menu, Normal</td><td>Prayer, Defiance or Blessed Aim</td><td>3.4 · unchanged since 2.4</td></tr>
+          <tr><td class="strong">Act II hire menu, Nightmare and Hell</td><td>all six: the three above plus Thorns, Holy Freeze and Might</td><td>3.4 · since 2.4</td></tr>
+          <tr><td class="strong">A hireling's level</td><td>it starts within a level of yours and keeps pace, up to 98</td><td>3.4 · since 2.4</td></tr>
+          <tr><td class="strong">A hireling's mana</td><td>none: its skills cost it nothing</td><td>3.4</td></tr>
+          <tr><td class="strong">Mercenaries per act</td><td>four, one for each act except Act IV</td><td>3.4</td></tr>
+        </tbody>
+      </table></div>
+      <p>The aura rule is the one old guides get wrong, because it changed after most of them were written. <a href="https://d2runewizard.com/mercenaries">D2Runewizard's mercenary page</a> states it in a sentence: Patch 2.4 opened Nightmare and Hell up to all six auras, so Might, Holy Freeze and Thorns no longer have to be hired in Nightmare specifically. Blizzard's <a href="https://news.blizzard.com/en-us/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live">2.4 notes</a> say the same: Nightmare and Hell difficulty now have all 6 different aura types available from the Hire menu, instead of separating them out by 3 per difficulty. The <a href="guide.html?g=mercenaries">mercenary guide</a> carries every version's skills and the hireling recommended for each build.</p>
+
       <h2 id="ladder-rules">Ladder and item versions</h2>
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Rule</th><th>Value</th><th>Checked against</th></tr></thead>
@@ -3355,6 +3414,8 @@ const GUIDES = [
         <li><a href="https://news.blizzard.com/en-us/article/24316567/diablo-ii-resurrected-ladder-season-16">Blizzard: Season 16 notes (3.4)</a> — the twenty rebuilt items and the Eternity change.</li>
         <li><a href="https://maxroll.gg/d2/resources/damage-reductions">Maxroll: damage reductions</a> — the resistance penalties, the 75% cap and the 95% ceiling.</li>
         <li><a href="https://d2runewizard.com/ladder">D2Runewizard: Ladder-only list</a> — "cannot be made on Ladder at all", for Mosaic, and the eight recipes the expansion frees.</li>
+        <li><a href="https://d2runewizard.com/mercenaries">D2Runewizard: Mercenaries</a> — the four hirelings, every version's skills, and the aura list by difficulty.</li>
+        <li><a href="https://news.blizzard.com/en-us/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live">Blizzard: patch 2.4 notes</a> — "Nightmare and Hell difficulty now have all 6 different aura types available from the Hire menu".</li>
       </ul>
       <p>If a number here disagrees with the game in front of you, the game is right. <a href="https://github.com/adambeltz2/diablo-2/issues">Open an issue on the site's tracker</a> and I will change this page.</p>
     `
@@ -3807,6 +3868,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-12",
+    title: "The mercenary guide says where each hireling's skills come from",
+    body: "The mercenary guide listed the four hirelings as a paragraph and had two rules wrong. Patch 2.4 opened the Act II hire menu on Nightmare and Hell to all six auras, so the aura is not tied to the difficulty any more, and a hireling now levels with you instead of staying at the level it was hired at. Both are corrected, every version of every hireling is in one table, and every build on the site has a recommended hireling and weapon. The rules sit in the numbers register with the two sources behind them.",
+    link: "guide.html?g=mercenaries",
+    label: "The mercenary guide"
+  },
   {
     date: "2026-12-11",
     title: "A front door for playing alone",

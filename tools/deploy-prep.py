@@ -827,7 +827,7 @@ GUIDE_SOURCES = {
     "sunders": ("the resistance numbers", "/guide/numbers#sunder-floor"),
     "magic-find": ("the Terror Zone caps", "/guide/numbers#tz-cap-hell"),
     "hardcore": ("the resistance penalties", "/guide/numbers#resistances"),
-    "mercenaries": ("the numbers this guide quotes", "/guide/numbers"),
+    "mercenaries": ("the hireling rules", "/guide/numbers#mercenary-rules"),
     "ubers": ("the numbers this guide quotes", "/guide/numbers"),
     "drop-locations": ("the sunder drop rules", "/guide/numbers#sunder-floor"),
     "bases-and-sockets": ("the rune and socket recipes", "/metrics#runewords"),
@@ -2754,6 +2754,36 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ("guide/difficulty-gates.html", "walks into Hell at <strong>+15%</strong>", "the Nightmare-to-Hell resistance margin", CLAIM_CHECKED),
     ("guide/magic-find.html", "96 for standard monsters", "the Terror Zone level caps", CLAIM_CHECKED),
     ("metrics.html", "Metamorphosis", "the Ladder-only recipe tag", CLAIM_CHECKED),
+    (
+        "guide/mercenaries.html",
+        "Nightmare and Hell both offer all six",
+        "the Act II aura list by difficulty",
+        "2026-12-12",
+    ),
+    (
+        "guide/mercenaries.html",
+        "starts within a level of your character and keeps pace",
+        "a hireling's level",
+        "2026-12-12",
+    ),
+    (
+        "guide/mercenaries.html",
+        "Recommendations by build",
+        "the hireling table by build",
+        "2026-12-12",
+    ),
+    (
+        "guide/numbers.html",
+        "all six: the three above plus Thorns, Holy Freeze and Might",
+        "the Act II aura list by difficulty",
+        "2026-12-12",
+    ),
+    (
+        "guide/numbers.html",
+        "it starts within a level of yours and keeps pace, up to 98",
+        "a hireling's level",
+        "2026-12-12",
+    ),
 ]
 
 # Wording that was wrong once. If a page brings it back, the build stops.
@@ -2762,6 +2792,18 @@ CLAIM_ABSENT: list[tuple[str, str, str, str]] = [
     ("guide/magic-find.html", "only from Champion, Unique, Super Unique and Boss", "the 2.5 sunder drop rule", CLAIM_CHECKED),
     ("guide/patch-history.html", "unlocked eight of them", "the direction of the 3.3 ladder change", CLAIM_CHECKED),
     ("build/mosaic.html", "ladder-only to create", "Mosaic's ladder rule", CLAIM_CHECKED),
+    (
+        "guide/mercenaries.html",
+        "so hire in the difficulty whose aura you want",
+        "the pre-2.4 aura rule",
+        "2026-12-12",
+    ),
+    (
+        "guide/mercenaries.html",
+        "level is set at hire",
+        "the classic hireling-level rule",
+        "2026-12-12",
+    ),
 ]
 
 # Facts that live in the data rather than in a built page.
@@ -3312,6 +3354,19 @@ def check(
                         "runeword %s is best for %r, which is not a class, a build or a known label"
                         % (name, best.group(1))
                     )
+
+            # every recipe the runeword table tags for a mercenary is also named
+            # in the mercenary guide, so a reader shopping for a hireling does
+            # not have to find the recipe on another page.
+            merc_page = out / "guide/mercenaries.html"
+            if merc_page.exists():
+                merc_text = read(merc_page)
+                for name, rest in rows:
+                    if 'bestFor: "Mercenary"' in rest and name not in merc_text:
+                        problems.append(
+                            "guide/mercenaries.html does not name %s, which the runeword table gives to a mercenary"
+                            % name
+                        )
 
         # a class path only links builds of its own class, and no build page is
         # an orphan: the path cards, the chronicles and the guides are what get
