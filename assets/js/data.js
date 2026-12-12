@@ -779,7 +779,7 @@ const BUILDS = [
         "Treachery (Shael Thul Lem)",
         "Harlequin Crest",
         "Arachnid Mesh",
-        "Crack of the Heavens sunder"
+        "+traps skillers and a +traps amulet"
       ],
       endgame: [
         "Dual Plague claws (Cham Shael Um) for the Cleansing aura",
@@ -2132,7 +2132,7 @@ const GUIDES = [
   {
     id: "sunders",
     published: "2026-12-06",
-    updated: "2026-12-10",
+    updated: "2026-12-12",
     title: "Immunities and Sunder Charms",
     category: "Mechanics",
     readTime: 6,
@@ -2143,6 +2143,8 @@ const GUIDES = [
       <p>A sunder charm does not remove resistance — it caps it. If a monster is immune to the charm's damage type, its resistance is <a href="guide.html?g=numbers#sunder-floor">set to <strong>95%</strong></a> instead of 100% or more. You are still doing almost nothing to it, but you are doing something, and that something can be amplified by -% enemy resistance from Cold Mastery, Conviction, Lower Resist and gear.</p>
       <p>Order matters. The sunder applies first, then your -% resistance effects apply in full because the monster is no longer immune. That is why a sunder plus Cold Mastery is transformative and a sunder alone is not.</p>
       <p>The exact values, with the patch each was checked against, are in <a href="guide.html?g=numbers">the numbers page</a>.</p>
+      <h2>Who it works for</h2>
+      <p>A sunder charm only helps the character wearing it. It does nothing for your mercenary, your summons, your traps or anyone in your party, because the effect applies to the skills you cast yourself. A skeleton army or a trapper still meets the immune it cannot break, and the charm does not change that; the <a href="guide.html?g=numbers#sunder-who">numbers register</a> holds the rule with its source.</p>
       <h2>The six charms</h2>
       <table>
         <thead><tr><th>Charm</th><th>Breaks</th><th>Penalty to you</th></tr></thead>
@@ -2163,7 +2165,7 @@ const GUIDES = [
       </ul>
       <h2>Living with the penalty</h2>
       <p>A perfect Cold Rupture costs you 70% cold resistance. In Hell, where you are already at -100% before gear, that is a serious problem. Budget for resistance charms and rings <em>before</em> you equip the sunder, and remember that stacking two of the same sunder only deepens the penalty without improving the break.</p>
-      <p>Some builds do not need one at all: a Hammerdin's magic damage is rarely resisted, a Wind Druid's Tornado is physical, and a summoner mostly lets minions and Corpse Explosion do the work. Buy sundaes for the builds that need them and skip the rest.</p>
+      <p>Some builds do not need one at all: a Hammerdin's magic damage is rarely resisted, a Wind Druid's Tornado is physical, and a summoner mostly lets minions and Corpse Explosion do the work. Buy one for the builds that need it and skip the rest.</p>
     `
   },
   {

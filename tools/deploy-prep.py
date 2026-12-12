@@ -2762,6 +2762,7 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ("guide/gambling.html", "two thousand purchases per unique", "the gamble odds for a unique", "2026-12-12"),
     ("guide/gambling.html", "with a floor at five", "the item level of a gambled item", "2026-12-12"),
     ("guide/numbers.html", "only the character wearing it: not the mercenary, summons, traps or party members", "who a sunder charm works for", "2026-12-12"),
+    ("guide/sunders.html", "only helps the character wearing it", "who a sunder charm works for", "2026-12-12"),
     (
         "guide/mercenaries.html",
         "Nightmare and Hell both offer all six",
