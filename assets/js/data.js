@@ -259,8 +259,8 @@ const BUILDS = [
   },
   {
     id: "summoner",
-    sunder: { charm: "Bone Break", why: "The skeletons and the mercenary deal physical damage, so that is the type worth breaking." },
-    updated: "2026-12-06",
+    sunder: { charm: "Bone Break", why: "Corpse Explosion is the one damage skill that is yours, and half of it is physical, so Bone Break lets it hurt a physical immune. The charm does nothing for the skeletons or the mercenary: a sunder only works on the skills of the character wearing it." },
+    updated: "2026-12-12",
     name: "Summoner Necromancer",
     class: "Necromancer",
     archetype: "Army commander",
@@ -732,8 +732,8 @@ const BUILDS = [
   },
   {
     id: "trapper",
-    sunder: { charm: "Crack of the Heavens", why: "Lightning Sentry and Death Sentry carry the damage, and traps count for sunder purposes." },
-    updated: "2026-12-06",
+    sunder: { charm: "Crack of the Heavens", why: "Lightning is the type this build lives on, but no sunder fixes it: traps count as minions, and a sunder only works on the skills of the character wearing it. Lightning immunes fall to Death Sentry's corpse explosions, which are fire and physical, and to the mercenary." },
+    updated: "2026-12-12",
     name: "Lightning Trapper",
     class: "Assassin",
     archetype: "Trap layer",
@@ -750,7 +750,7 @@ const BUILDS = [
     summary:
       "Five sentries doing your damage while you stand somewhere safe. Cheap, safe and quietly one of the best farmers in the game.",
     overview:
-      "Lightning Sentry does the work, Death Sentry turns corpses into explosions, and Cloak of Shadows removes the danger from archers. You never have to aim. Traps count as minions for sunder purposes, which is why a Crack of the Heavens fixes the build's only real weakness.",
+      "Lightning Sentry does the work, Death Sentry turns corpses into explosions, and Cloak of Shadows removes the danger from archers. You never have to aim. Traps count as minions, and a sunder charm only works on the skills of the character wearing it, so lightning immunes are the one wall no charm removes. Death Sentry's corpse explosions are how the build gets past them.",
     skills: [
       { name: "Lightning Sentry", pts: "20", note: "Your damage. Five at a time." },
       { name: "Death Sentry", pts: "20", note: "Corpse explosions that chain." },
@@ -807,7 +807,7 @@ const BUILDS = [
     ],
     pros: ["Very cheap", "Extremely safe", "Traps do not care about attack rating", "Strong in Chaos and cows"],
     cons: ["Trap placement takes practice", "Lightning immunes before Infinity", "Less impressive against single bosses"],
-    tips: ["Sunder charms work on traps — this is the build's biggest unlock.", "Death Sentry's corpse explosion also clears corpses the enemy could use."]
+    tips: ["A sunder charm does nothing for traps: they are minions, and the charm only works on your own skills. Plan for lightning immunes with Death Sentry and the mercenary instead.", "Death Sentry's corpse explosion also clears corpses the enemy could use."]
   },
   {
     id: "mosaic",
@@ -1127,8 +1127,8 @@ const BUILDS = [
   },
   {
     id: "demon-binder",
-    sunder: { charm: "Bone Break", why: "The bound demons and the mercenary deal physical damage, so that is the type to break." },
-    updated: "2026-12-09",
+    sunder: { charm: "Bone Break", why: "Physical is the type the demons deal, but a sunder only works on the skills of the character wearing it, so the charm does nothing for the demons or the mercenary. Carry it once you cast physical damage yourself; until then a physical immune is the mercenary's job." },
+    updated: "2026-12-12",
     name: "Demon Binder Warlock",
     class: "Warlock",
     archetype: "Summoner",
@@ -2225,7 +2225,7 @@ const GUIDES = [
       <div class="table-wrap" tabindex="0"><table class="data">
         <thead><tr><th>Act</th><th>Hireling</th><th>Hired from</th><th>Versions, and what each one brings</th></tr></thead>
         <tbody>
-          <tr><td class="strong">I</td><td class="strong">Rogue Scout</td><td>Kashya, Rogue Encampment</td><td><strong>Fire</strong>: Inner Sight, Fire Arrow, Exploding Arrow. <strong>Cold</strong>: Inner Sight, Cold Arrow, Freezing Arrow. Bows only, never crossbows. Since 2.4 she counts as an Amazon: she can use Amazon bows and gains from +Amazon skills on her gear.</td></tr>
+          <tr><td class="strong">I</td><td class="strong">Rogue Scout</td><td>Kashya, Rogue Encampment</td><td><strong>Fire</strong>: Inner Sight, Fire Arrow, Exploding Arrow. <strong>Cold</strong>: Inner Sight, Cold Arrow, Freezing Arrow. Bows only, never crossbows. Since 2.4 she can use Amazon bows and gains from +Amazon skills on her gear.</td></tr>
           <tr><td class="strong">II</td><td class="strong">Desert Mercenary</td><td>Greiz, Lut Gholein</td><td>Jab and one aura of your choice. A Normal hire offers Prayer, Defiance or Blessed Aim. A Nightmare or Hell hire offers all six, which adds Thorns, Holy Freeze and Might.</td></tr>
           <tr><td class="strong">III</td><td class="strong">Iron Wolf</td><td>Asheara, Kurast Docks</td><td><strong>Fire</strong>: Fire Bolt, Fire Ball, Enchant. <strong>Cold</strong>: Glacial Spike, Chilling Armor, Ice Blast. <strong>Lightning</strong>: Charged Bolt, Lightning, Static Field.</td></tr>
           <tr><td class="strong">V</td><td class="strong">Barbarian</td><td>Qual-Kehk, Harrogath</td><td><strong>Two-handed</strong>: Bash, Stun, Battle Cry. <strong>Dual wielding</strong>: Frenzy, Iron Skin, Taunt.</td></tr>
@@ -2277,11 +2277,11 @@ const GUIDES = [
           <tr><td class="strong">Lightning Trapper</td><td>Act II, Prayer</td><td>Infinity</td><td>Your traps are lightning, so Conviction is the upgrade; Insight carries you until then.</td></tr>
           <tr><td class="strong">Mosaic Assassin</td><td>Act II, Holy Freeze</td><td>Lawbringer</td><td>Charges take time to build, so the slow is the point; Sanctuary adds a second damage type.</td></tr>
           <tr><td class="strong">Fury Druid</td><td>Act II, Might</td><td>The Reaper's Toll</td><td>Might and Decrepify both feed a build that deals physical damage only.</td></tr>
-          <tr><td class="strong">Wind Druid</td><td>Act II, Might</td><td>Insight</td><td>Tornado is physical, so Might helps it, and the build runs dry without Meditation.</td></tr>
+          <tr><td class="strong">Wind Druid</td><td>Act II, Holy Freeze</td><td>Insight</td><td>The build runs dry without Meditation, and the slow keeps packs inside the storm while Tornado works.</td></tr>
           <tr><td class="strong">Smiter</td><td>Act II, Might</td><td>Obedience</td><td>Might adds to Smite; leave the hireling at home for Uber Tristram.</td></tr>
           <tr><td class="strong">Demon Binder Warlock</td><td>Act II, Holy Freeze</td><td>Insight</td><td>Mana from Meditation, and a slowed pack while the bound demons work.</td></tr>
           <tr><td class="strong">Eldritch Blade Warlock</td><td>Act II, Holy Freeze</td><td>Insight</td><td>The spells need mana and the melee half needs the pack held in place.</td></tr>
-          <tr><td class="strong">Chaos Warlock</td><td>Act II, Prayer</td><td>Infinity</td><td>Fire and poison both want Conviction, and Prayer covers a thin life bar.</td></tr>
+          <tr><td class="strong">Chaos Warlock</td><td>Act II, Prayer</td><td>Infinity</td><td>Conviction lowers fire resistance, which is most of the build's damage, and Prayer covers a thin life bar.</td></tr>
           <tr><td class="strong">Freezing Arrow Magezon</td><td>Act II, Prayer</td><td>Insight</td><td>Freezing Arrow drinks mana, so Meditation is the build, and Prayer keeps you standing.</td></tr>
           <tr><td class="strong">Dragon Talon Kicker</td><td>Act II, Might</td><td>Lawbringer</td><td>Might adds to every kick, and Decrepify answers physical immunes.</td></tr>
           <tr><td class="strong">Berserk Barbarian</td><td>Act II, Might</td><td>Lawbringer</td><td>Berserk drops your defence to nothing, so the hireling has to hold what you cannot.</td></tr>
@@ -2296,7 +2296,7 @@ const GUIDES = [
       <p>Pride is the other recipe on this page that is not a damage weapon. It carries a level 16 to 20 Concentration aura, which lifts everything a physical build does, so a Fury Druid, a Whirlwind Barbarian or a Physical Bowazon gives up a damage polearm for it once the runes exist. The runes are Cham, Sur, Io and Lo, which is why it is a last step and not a first one: two of those four are among the rarest in the game.</p>
 
       <h2>Keeping them alive</h2>
-      <p>Feed them potions manually, because they will not drink on their own. A hireling in D2R starts within a level of your character and keeps pace after that, up to level 98, so you no longer rehire one that fell behind. Since Resurrected the difficulty you hire in changes which versions are offered, not the hireling's stats or its growth.</p>
+      <p>Feed them potions manually, because they will not drink on their own. Since 2.4 the hire menu offers hirelings at your character's level, and a hireling gains levels with you after that, up to level 98, so you no longer rehire one that fell behind. Since Resurrected the difficulty you hire in changes which versions are offered, not the hireling's stats or its growth.</p>
       <p>A hireling has no mana pool: its skills cost it nothing, so an Insight polearm is for you and not for the mercenary. Resistances take the same difficulty penalty yours do, which is why a Hell hireling wants resistance gear more than a Normal one does. And your sunder charm does not help their damage, because the effect only applies to the character holding it.</p>
     `
   },
@@ -3365,6 +3365,7 @@ const GUIDES = [
           <tr><td class="strong">Required character level</td><td>75</td><td>3.4</td></tr>
           <tr><td class="strong">Conviction and Lower Resist after a sunder</td><td>one fifth effectiveness</td><td>3.4 · since 2.5</td></tr>
           <tr><td class="strong">Cold Mastery after a sunder</td><td>one fifth effectiveness</td><td>player testing · no patch note found</td></tr>
+          <tr id="sunder-who"><td class="strong">Who it works for</td><td>only the character wearing it: not the mercenary, summons, traps or party members</td><td>3.4 · since 2.5 · <a href="https://maxroll.gg/d2/resources/sundered-charms">Maxroll</a></td></tr>
           <tr><td class="strong">Where they drop</td><td>Hell Terror Zones, as Latent charms you upgrade; magic find counts since 3.2; minimum drop level 75 since 3.3</td><td>3.4</td></tr>
         </tbody>
       </table></div>
@@ -3381,7 +3382,7 @@ const GUIDES = [
           <tr><td class="strong">Magic</td><td>89.85%: the rest</td><td>3.4 · unchanged since the base game</td></tr>
           <tr id="gamble-mf"><td class="strong">Magic find's effect</td><td>none</td><td>3.4</td></tr>
           <tr><td class="strong">Player count, act and difficulty</td><td>no effect; only the character's level counts</td><td>3.4</td></tr>
-          <tr><td class="strong">A base enters the window</td><td>when your character level is close to the base's own level; a diadem's is 85, so it appears at 81</td><td>3.4</td></tr>
+          <tr><td class="strong">Exceptional or elite result</td><td>revealed only after you buy, and only once the item level reaches that version's level; a diadem's is 85, so from character level 81</td><td>3.4</td></tr>
         </tbody>
       </table></div>
       <p>Gambling is the one place where magic find is worse than useless: it does nothing at all. The figures above come from Blizzard's old Arreat Summit page, which is offline and linked here as an Internet Archive copy, and no patch note since has moved them. The <a href="guide.html?g=gambling">gambling guide</a> says what to spend the gold on and what to leave alone.</p>
@@ -3392,7 +3393,7 @@ const GUIDES = [
         <tbody>
           <tr><td class="strong">Act II hire menu, Normal</td><td>Prayer, Defiance or Blessed Aim</td><td>3.4 · unchanged since 2.4</td></tr>
           <tr><td class="strong">Act II hire menu, Nightmare and Hell</td><td>all six: the three above plus Thorns, Holy Freeze and Might</td><td>3.4 · since 2.4</td></tr>
-          <tr><td class="strong">A hireling's level</td><td>it starts within a level of yours and keeps pace, up to 98</td><td>3.4 · since 2.4</td></tr>
+          <tr><td class="strong">A hireling's level</td><td>offered at your level since 2.4, then gains levels with you, up to 98</td><td>3.4 · since 2.4</td></tr>
           <tr><td class="strong">A hireling's mana</td><td>none: its skills cost it nothing</td><td>3.4</td></tr>
           <tr><td class="strong">Mercenaries per act</td><td>four, one for each act except Act IV</td><td>3.4</td></tr>
         </tbody>
@@ -3687,8 +3688,8 @@ const GUIDES = [
       <h2>How the roll works</h2>
       <p>One vendor per act gambles: Gheed in Act I, Elzix in Act II, Alkor in Act III, Jamella in Act IV, and Nihlathak or, once she is rescued, Anya in Act V. Which one you use changes the window, not the roll.</p>
       <p>What the window offers depends on your character level and nothing else. Blizzard's old reference site puts it plainly: the number of players, the act and the difficulty have no effect, only the level of the character. Magic find does not help either — the same page answers that one with a single word, "No".</p>
-      <p>Every item in the window is generated at an item level of your character level minus five to plus four, with a floor at five. A level 90 character therefore rolls item levels 85 to 94. The game never shows that number, and it decides which affixes the item can roll. A base also has to be level-appropriate before it can appear at all: a diadem's level is 85, so it shows up at 81.</p>
-      <p>The window shows a plain normal base, and you cannot see the quality until you have paid. One tell exists, and it is in the base name: a coronet can come out as a tiara or a diadem, and the name changes before you buy.</p>
+      <p>Every item in the window is generated at an item level of your character level minus five to plus four, with a floor at five. A level 90 character therefore rolls item levels 85 to 94. The game never shows that number, and it decides which affixes the item can roll. The item can also come out as the exceptional or elite version of the base you bought, but only once that item level reaches the version's own level: a diadem's is 85, so a gambled circlet can only become one from character level 81.</p>
+      <p>The window shows normal bases only. You cannot see the quality until you have paid, and an exceptional or elite version only shows itself after you buy. Blizzard's old page names one tell, in the circlet line: the window shows whether a slot holds a circlet or a coronet.</p>
 
       <h2>The odds</h2>
       <p>Quality is rolled last, and nothing you wear or cast changes these four figures.</p>
@@ -4015,7 +4016,7 @@ const RUNE_FARMING = [
 
 const SUNDERS = [
   { name: "Black Cleft", breaks: "Magic", penalty: "Magic resistance -45% to -65%", note: "For Hammerdins, bone necromancers and anything magic-based." },
-  { name: "Bone Break", breaks: "Physical", penalty: "Physical damage taken +10% to +20%", note: "For melee, bowazons and physical mercenaries. Hurts against hard hitters." },
+  { name: "Bone Break", breaks: "Physical", penalty: "Physical damage taken +10% to +20%", note: "For melee and bowazons. It does nothing for a mercenary or summons. Hurts against hard hitters." },
   { name: "Cold Rupture", breaks: "Cold", penalty: "Cold resistance -70% to -90%", note: "Blizzard sorceresses barely notice the penalty and gain the world." },
   { name: "Crack of the Heavens", breaks: "Lightning", penalty: "Lightning resistance -70% to -90%", note: "Pairs with Infinity and Griffon's for lightning builds." },
   { name: "Flame Rift", breaks: "Fire", penalty: "Fire resistance -70% to -90%", note: "Fire sorceresses and fire druids, who otherwise cannot farm Hell." },
@@ -4053,6 +4054,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
 const UPDATES = [
   {
     date: "2026-12-12",
+    title: "Sunder charms do nothing for pets, traps or hirelings",
+    body: "Three build pages said a sunder charm helps the damage of skeletons, bound demons or traps, and the charm list said Bone Break suits a physical mercenary. It does not: a sunder only works on the skills of the character wearing it. The Summoner, the Demon Binder and the Lightning Trapper now say what their charm actually does, the trapper's charm slot goes to skills instead, and the numbers register has the rule with its source.",
+    link: "/guide/numbers#sunder-who",
+    label: "The sunder rule"
+  },
+  {
+    date: "2026-12-12",
     title: "Two guides: gambling, and a stash full of duplicates",
     body: "Gambling has a page with the odds and the item level rule, both sourced. So does the question every solo stash runs into: what to do with the second copy.",
     link: "guide.html?g=gambling",
@@ -4075,7 +4083,7 @@ const UPDATES = [
   {
     date: "2026-12-12",
     title: "The mercenary guide says where each hireling's skills come from",
-    body: "The mercenary guide listed the four hirelings as a paragraph and had two rules wrong. Patch 2.4 opened the Act II hire menu on Nightmare and Hell to all six auras, so the aura is not tied to the difficulty any more, and a hireling now levels with you instead of staying at the level it was hired at. Both are corrected, every version of every hireling is in one table, and every build on the site has a recommended hireling and weapon. The rules sit in the numbers register with the two sources behind them.",
+    body: "The mercenary guide listed the four hirelings as a paragraph and had two rules wrong. Patch 2.4 opened the Act II hire menu on Nightmare and Hell to all six auras, so the aura is not tied to the difficulty any more, and the hire menu now offers a hireling at your character's level instead of a fixed level for each difficulty. Both are corrected, every version of every hireling is in one table, and every build on the site has a recommended hireling and weapon. The rules sit in the numbers register with the two sources behind them.",
     link: "guide.html?g=mercenaries",
     label: "The mercenary guide"
   },
@@ -4860,7 +4868,7 @@ const CLASS_STARTERS = {
       },
       {
         head: "Lightning immunes are the wall",
-        body: "A Crack of the Heavens sunder takes them to 95% resistance, and a sundered monster at 95% still takes almost nothing from you until something lowers it: Infinity on the mercenary, or a Crescent Moon. Plan the sunder and the -resistance together."
+        body: "A sunder charm does not help here: traps are minions, and the charm only works on the skills of the character wearing it. Let Death Sentry explode the corpses around a lightning immune, since that blast is fire and physical, and let the mercenary finish what is left."
       }
     ],
     levelIntro: "110 points by the end. The trapper's first twenty levels are Fire Blast and a lot of walking; this is the order that gets to Lightning Sentry intact.",
@@ -4953,8 +4961,8 @@ const CLASS_STARTERS = {
       },
       {
         slot: "Charms",
-        find: "Trap skillers, a Gheed's, resistance small charms, and a Crack of the Heavens sunder for lightning immunes.",
-        why: "A sunder takes an immune monster to 95% resistance; you still need -% enemy resistance from Infinity or Crescent Moon to actually hurt it."
+        find: "Trap skillers, a Gheed's and resistance small charms. Skip the sunder: it does not work on traps.",
+        why: "A sunder charm only works on the skills of the character wearing it, and traps count as minions, so the slot is better spent on skills and resistances."
       }
     ],
     avoid: [
@@ -6004,7 +6012,7 @@ const CLASS_STARTERS = {
       {
         slot: "Charms",
         find: "Any +skills grand charm, then resistance and life small charms. A Black Cleft or Rotting Fissure sunder if you move to chaos.",
-        why: "A sunder fixes the one thing the demon tree cannot: the immune monster your pets cannot hurt."
+        why: "A sunder only works on the skills you cast yourself, so it does nothing for your pets; it starts to matter once points go into chaos."
       }
     ],
     avoid: [

@@ -2761,6 +2761,7 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ("guide/numbers.html", "your character level −5 to +4, floor 5", "the item level of a gambled item", "2026-12-12"),
     ("guide/gambling.html", "two thousand purchases per unique", "the gamble odds for a unique", "2026-12-12"),
     ("guide/gambling.html", "with a floor at five", "the item level of a gambled item", "2026-12-12"),
+    ("guide/numbers.html", "only the character wearing it: not the mercenary, summons, traps or party members", "who a sunder charm works for", "2026-12-12"),
     (
         "guide/mercenaries.html",
         "Nightmare and Hell both offer all six",
@@ -2769,7 +2770,7 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ),
     (
         "guide/mercenaries.html",
-        "starts within a level of your character and keeps pace",
+        "offers hirelings at your character's level",
         "a hireling's level",
         "2026-12-12",
     ),
@@ -2799,7 +2800,7 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
     ),
     (
         "guide/numbers.html",
-        "it starts within a level of yours and keeps pace, up to 98",
+        "offered at your level since 2.4, then gains levels with you, up to 98",
         "a hireling's level",
         "2026-12-12",
     ),
@@ -2807,6 +2808,12 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
 
 # Wording that was wrong once. If a page brings it back, the build stops.
 CLAIM_ABSENT: list[tuple[str, str, str, str]] = [
+    ("build/trapper.html", "traps count for sunder purposes", "who a sunder charm works for", "2026-12-12"),
+    ("build/trapper.html", "Sunder charms work on traps", "who a sunder charm works for", "2026-12-12"),
+    ("build/summoner.html", "The skeletons and the mercenary deal physical damage, so", "who a sunder charm works for", "2026-12-12"),
+    ("build/demon-binder.html", "The bound demons and the mercenary deal physical damage, so", "who a sunder charm works for", "2026-12-12"),
+    ("guide/mercenaries.html", "Fire and poison both want Conviction", "what Conviction lowers", "2026-12-12"),
+    ("guide/gambling.html", "the name changes before you buy", "what the gamble window shows", "2026-12-12"),
     ("guide/sunders.html", "only from Champion, Unique, Super Unique or Boss monsters", "the 2.5 sunder drop rule", CLAIM_CHECKED),
     ("guide/magic-find.html", "only from Champion, Unique, Super Unique and Boss", "the 2.5 sunder drop rule", CLAIM_CHECKED),
     ("guide/patch-history.html", "unlocked eight of them", "the direction of the 3.3 ladder change", CLAIM_CHECKED),
