@@ -2811,12 +2811,27 @@ CLAIM_PRESENT: list[tuple[str, str, str, str]] = [
         "a hireling's level",
         "2026-12-12",
     ),
+    (
+        "build/trapper.html",
+        "No charm helps a trapper",
+        "that no sunder charm helps a trapper",
+        "2026-12-13",
+    ),
 ]
 
 # Wording that was wrong once. If a page brings it back, the build stops.
 CLAIM_ABSENT: list[tuple[str, str, str, str]] = [
     ("build/trapper.html", "traps count for sunder purposes", "who a sunder charm works for", "2026-12-12"),
     ("build/trapper.html", "Sunder charms work on traps", "who a sunder charm works for", "2026-12-12"),
+    # The trapper wears no charm: its damage is the sentries', not its own. Any
+    # of the six names on the page means the sunder field drifted back to naming
+    # a charm that does nothing for traps, which is the mistake this stops.
+    ("build/trapper.html", "Black Cleft", "that the trapper wears no sunder charm", "2026-12-13"),
+    ("build/trapper.html", "Bone Break", "that the trapper wears no sunder charm", "2026-12-13"),
+    ("build/trapper.html", "Cold Rupture", "that the trapper wears no sunder charm", "2026-12-13"),
+    ("build/trapper.html", "Crack of the Heavens", "that the trapper wears no sunder charm", "2026-12-13"),
+    ("build/trapper.html", "Flame Rift", "that the trapper wears no sunder charm", "2026-12-13"),
+    ("build/trapper.html", "Rotting Fissure", "that the trapper wears no sunder charm", "2026-12-13"),
     ("build/summoner.html", "The skeletons and the mercenary deal physical damage, so", "who a sunder charm works for", "2026-12-12"),
     ("build/demon-binder.html", "The bound demons and the mercenary deal physical damage, so", "who a sunder charm works for", "2026-12-12"),
     ("guide/mercenaries.html", "Fire and poison both want Conviction", "what Conviction lowers", "2026-12-12"),
