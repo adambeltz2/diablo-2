@@ -70,7 +70,13 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   build fails if that charm is not in `SUNDERS` or does not break a damage type
   the build deals. A build that no charm can help — traps and pets are minions —
   says `charm: "None"` (`NO_SUNDER`) and explains in its `why`; naming a charm
-  that does nothing for the build is the failure this check exists to stop.
+  that does nothing for the build is the failure this check exists to stop. That
+  build also carries `damageFrom: "minions"`, which is what tells the check the
+  damage is not the character's own: a minion build cannot name a charm, and a
+  build that says `"None"` must carry the field. The rule sentence itself is
+  `SUNDER_RULE` in `data.js`: every build page prints it in its sunder panel, the
+  sunders guide must quote it word for word, and a build's `why` explains the
+  build instead of restating the rule in its own words.
   Fix the source and rebuild; never hand-edit `dist/`.
 - `wrangler.jsonc` serves `dist/` as Workers static assets with no Worker
   script: `npx wrangler deploy`. Workers Builds runs the build command above and
@@ -135,9 +141,13 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   build fails if a noindex page is listed.
 - `search-index.json` is the file the box in the header searches: one row per
   page the sitemap lists (`url`, `title`, `section`, `text`), no `/plan` and no
-  fallback shell. `app.js` fetches it the first time the box opens; a source
-  checkout that was never built has no such file and the box says so. The build
-  fails if a row is missing, repeated, has no title, or points at no page.
+  fallback shell. Then one row per item and one per runeword, marked
+  `kind: "item"` or `kind: "runeword"`: the URL carries `?q=<name>` and lands on
+  `/items` or `/metrics`, whose search box fills from it, so the box finds
+  "Shako" and "Enigma" as well as a page. A `kind` row must point at the page its
+  kind belongs to. `app.js` fetches the file the first time the box opens; a
+  source checkout that was never built has no such file and the box says so. The
+  build fails if a row is missing, repeated, has no title, or points at no page.
 - Fonts are self-hosted: two variable woff2 files in `assets/fonts/`, declared in
   `@font-face` rules at the top of `styles.css` and preloaded in every page head.
   Do not add a Google Fonts link back — the build fails if a page loads one.
@@ -163,7 +173,7 @@ python3 tools/deploy-prep.py --origin https://<subdomain>.solorpgdungeon.com
   holds a `<class>-card.webp` next to each 880x1184 portrait. The cards load the
   crop with `loading="lazy"`; the build page keeps the portrait. Redrawing a
   class illustration means redrawing both.
-- Every wide table scrolls inside `.table-wrap`, which needs `tabindex="0"` or a keyboard user cannot reach it. A table with no wrapper becomes its own scroll box on a phone, so the build gives it the tab stop directly. `focusable_tables` runs on static pages, build pages, guide pages, chronicle pages and `404.html`; the build fails when any table has neither its own tab stop nor a wrapper that has one. Guide bodies need no `tabindex` of their own — the build adds it.
+- Every wide table scrolls inside `.table-wrap`, which needs `tabindex="0"` or a keyboard user cannot reach it. A table with no wrapper becomes its own scroll box on a phone, so the build gives it the tab stop directly.   `focusable_tables` runs on static pages, build pages, guide pages, chronicle pages and `404.html`; the build fails when any table has neither its own tab stop nor a wrapper that has one. Guide bodies need no `tabindex` of their own — the build adds it. `.table-wrap:focus-visible` draws the ring just inside the box (`outline-offset: -2px`), because `contain: paint` clips anything outside it; the build fails if the rule goes. On `/items`, `items.js` shows a swipe hint while the table is wider than its box.
 
 ## Content lives in `assets/js/data.js`
 
@@ -181,7 +191,7 @@ dispatches on that attribute and renders the page body.
   future date, and it must never be the build date.
 - A build object carries `id`, `name`, `class`, `archetype`, `damage[]`,
   `power`, `gearNeed`, `onlineBy`, `solo{}`, `summary`, `overview`, `skills[]`,
-  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`,   `sunder{charm,why}`,
+  `gear{starter,mid,endgame}`, `stats{}`, `breakpoints[]`,   `sunder{charm,why}` (plus `damageFrom: "minions"` on a build whose damage is its minions'),
   `playstyle[]`, `pros[]`, `cons[]`, `tips[]`, `levels[]`. The `charm` must be one of
   `SUNDERS` and must break one of the build's `damage` types, or be `"None"` when
   the build's damage is dealt by minions (traps, pets) that a charm cannot help; it
@@ -281,13 +291,21 @@ against, and a link to the source that says it.
   cannot reach is named on `/guide/numbers` under "Rows with no source link",
   so a reader sees which lines rest on the site's reading rather than a source.
   When you give one a link, remove its row from that list in the same commit.
+  The same check runs weekly in `.github/workflows/sources.yml`, and
+  `tools/smoke-check.py` fetches the live site daily in `live.yml`. When a patch
+  ships, `python3 tools/patch-day.py` turns the guard rows into the worklist:
+  the stale facts by page, the source URLs to open, and the commands to run.
 - If you cannot link a source, do not ship the number. Soften the sentence or cut
   it, and say what is uncertain on the page — "Two numbers still open" on
   `/guide/numbers` is the pattern.
 - Where two sources disagree, name both and say which one the site quotes. Do not
   choose quietly.
+- A build's gear lines link the item they name to `/items?q=<name>`: the whole
+  line is the link, and a line that names no listed unique or set item stays plain
+  text, because the item list holds no bases and no runewords.
 - Every guard row carries the day it was last checked (`CLAIM_CHECKED`, or its
-  own date). The build writes `dist/claims-review.txt`, the list of guarded
+  own date). A row dated after its own page's `updated` fails the build: the page
+  moves its date to the day the fact was checked. The build writes `dist/claims-review.txt`, the list of guarded
   facts with their dates, and fails when a row was checked before
   `LIVE_PATCH.released` in `data.js` shipped. After a new season, set
   `LIVE_PATCH` and re-check every row: the build names the ones that are stale.

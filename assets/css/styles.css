@@ -1805,6 +1805,14 @@ table.data td.rw-base {
   background: rgba(12, 10, 9, 0.5);
 }
 
+/* A keyboard user tabs onto the scroll box before they can scroll it, so the
+   box has to show where the focus is. The ring is drawn inside: `contain: paint`
+   clips anything painted outside the wrapper. */
+.table-wrap:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
 table.data {
   width: 100%;
   border-collapse: collapse;

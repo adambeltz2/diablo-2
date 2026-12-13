@@ -259,7 +259,7 @@ const BUILDS = [
   },
   {
     id: "summoner",
-    sunder: { charm: "Bone Break", why: "Corpse Explosion is the one damage skill that is yours, and half of it is physical, so Bone Break lets it hurt a physical immune. The charm does nothing for the skeletons or the mercenary: a sunder only works on the skills of the character wearing it." },
+    sunder: { charm: "Bone Break", why: "Corpse Explosion is the one damage skill that is yours, and half of it is physical, so Bone Break lets it hurt a physical immune. The charm does nothing for the skeletons or the mercenary." },
     updated: "2026-12-12",
     name: "Summoner Necromancer",
     class: "Necromancer",
@@ -732,12 +732,13 @@ const BUILDS = [
   },
   {
     id: "trapper",
-    sunder: { charm: "None", why: "No charm helps a trapper. Traps count as minions, and a sunder charm only works on the skills of the character wearing it, so a lightning immune stays immune to your sentries. Lightning immunes fall to Death Sentry's corpse explosions, which are fire and physical, and to the mercenary." },
-    updated: "2026-12-12",
+    sunder: { charm: "None", why: "No charm helps a trapper. Traps count as minions, so a lightning immune stays immune to your sentries. Lightning immunes fall to Death Sentry's corpse explosions, which are fire and physical, and to the mercenary." },
+    updated: "2026-12-13",
     name: "Lightning Trapper",
     class: "Assassin",
     archetype: "Trap layer",
     damage: ["Lightning", "Fire"],
+    damageFrom: "minions",
     power: 4,
     gearNeed: 2,
     onlineBy: 24,
@@ -750,7 +751,7 @@ const BUILDS = [
     summary:
       "Five sentries doing your damage while you stand somewhere safe. Cheap, safe and quietly one of the best farmers in the game.",
     overview:
-      "Lightning Sentry does the work, Death Sentry turns corpses into explosions, and Cloak of Shadows removes the danger from archers. You never have to aim. Traps count as minions, and a sunder charm only works on the skills of the character wearing it, so lightning immunes are the one wall no charm removes. Death Sentry's corpse explosions are how the build gets past them.",
+      "Lightning Sentry does the work, Death Sentry turns corpses into explosions, and Cloak of Shadows removes the danger from archers. You never have to aim. Traps count as minions, so lightning immunes are the one wall no charm removes. Death Sentry's corpse explosions are how the build gets past them.",
     skills: [
       { name: "Lightning Sentry", pts: "20", note: "Your damage. Five at a time." },
       { name: "Death Sentry", pts: "20", note: "Corpse explosions that chain." },
@@ -812,7 +813,7 @@ const BUILDS = [
   {
     id: "mosaic",
     sunder: { charm: "Cold Rupture", why: "The build already deals fire, cold and lightning, so one charm covers the last immune pack." },
-    updated: "2026-12-06",
+    updated: "2026-12-11",
     name: "Mosaic Assassin",
     class: "Assassin",
     archetype: "Elemental melee",
@@ -1127,7 +1128,7 @@ const BUILDS = [
   },
   {
     id: "demon-binder",
-    sunder: { charm: "Bone Break", why: "Physical is the type the demons deal, but a sunder only works on the skills of the character wearing it, so the charm does nothing for the demons or the mercenary. Carry it once you cast physical damage yourself; until then a physical immune is the mercenary's job." },
+    sunder: { charm: "Bone Break", why: "Physical is the type the demons deal, so the charm does nothing for them or for the mercenary. Carry it once you cast physical damage yourself; until then a physical immune is the mercenary's job." },
     updated: "2026-12-12",
     name: "Demon Binder Warlock",
     class: "Warlock",
@@ -1659,7 +1660,7 @@ const BUILDS = [
   },
 {
     id: "zoo-druid",
-    sunder: { charm: "Bone Break", why: "Everything the zoo deals is physical, and Bone Break is the charm that matches it. Minions do not inherit the charm, so it is for the hits you land yourself while the pack works." },
+    sunder: { charm: "Bone Break", why: "Everything the zoo deals is physical, and Bone Break is the charm that matches it. It is for the hits you land yourself while the pack works." },
     updated: "2026-12-09",
     name: "Zoo Summoner",
     class: "Druid",
@@ -1988,7 +1989,7 @@ const GUIDES = [
   {
     id: "difficulty-gates",
     published: "2026-12-06",
-    updated: "2026-12-10",
+    updated: "2026-12-11",
     title: "Normal, Nightmare, Hell: when to move",
     category: "Progression",
     readTime: 7,
@@ -2305,7 +2306,7 @@ const GUIDES = [
   {
     id: "magic-find",
     published: "2026-12-06",
-    updated: "2026-12-10",
+    updated: "2026-12-11",
     title: "Magic Find, Player Counts and Terror Zones",
     category: "Farming",
     readTime: 10,
@@ -2963,7 +2964,7 @@ const GUIDES = [
 {
     id: "patch-history",
     published: "2026-12-09",
-    updated: "2026-12-10",
+    updated: "2026-12-11",
     title: "What D2R changed, and when",
     category: "Mechanics",
     readTime: 8,
@@ -3462,7 +3463,7 @@ const GUIDES = [
   {
     id: "terror-zones",
     published: "2026-12-09",
-    updated: "2026-12-10",
+    updated: "2026-12-11",
     title: "Terror Zones: the rotation, the levels, the sunders",
     category: "Farming",
     readTime: 7,
@@ -3529,7 +3530,7 @@ const GUIDES = [
   {
     id: "hardcore",
     published: "2026-12-09",
-    updated: "2026-12-10",
+    updated: "2026-12-11",
     title: "Hardcore: one death, no exceptions",
     category: "Solo play",
     readTime: 8,
@@ -4025,6 +4026,11 @@ const SUNDERS = [
   { name: "Rotting Fissure", breaks: "Poison", penalty: "Poison resistance -70% to -90%", note: "Poison necromancers, plus anyone running Venom." }
 ];
 
+/* The one sentence about who a sunder charm helps. Every build page prints it
+   in its sunder panel, and the build fails if the sunders guide or a build's own
+   why says it in other words. One wording, one place to change it. */
+const SUNDER_RULE = "A sunder charm only helps the character wearing it. It does nothing for your mercenary, your summons, your traps or anyone in your party, because the effect applies to the skills you cast yourself.";
+
 const AREAS = [
   { act: "I", level: 85, name: "Mausoleum", from: "Burial Grounds", note: "No cold immunes worth mentioning" },
   { act: "I", level: 85, name: "Underground Passage Level 2", from: "Stony Field", note: "Added in patch 2.4" },
@@ -4054,6 +4060,13 @@ const CLASS_ORDER = ["Amazon", "Assassin", "Barbarian", "Druid", "Necromancer", 
    into /updates, so a reader can see the site is maintained and follow a change
    back to the page it touched. */
 const UPDATES = [
+  {
+    date: "2026-12-13",
+    title: "The search box now finds an item or a runeword by name",
+    body: "Type “Shako” or “Enigma” into the search box and it goes to the item list or the runeword table with the name already in the filter. Build pages also link the gear they name to the item list, so the level to wear it is one click away. On a phone, the item list now says when the table scrolls sideways.",
+    link: "/items",
+    label: "Search and items"
+  },
   {
     date: "2026-12-12",
     title: "Sunder charms do nothing for pets, traps or hirelings",

@@ -147,6 +147,10 @@ def follow(claim: dict[str, str]) -> list[str]:
             return ["numbers"]
     if claim["page"] in ("metrics.html", "runes.html"):
         return ["runewords"]
+    if claim["page"].startswith("build/") and "sunder" in claim["claim"].lower():
+        # A build's sunder line rests on the rule in the numbers register, not
+        # on a row of its own.
+        return ["numbers"]
     return []
 
 

@@ -2110,6 +2110,11 @@
       const rwFilters = $("#runeword-filters");
       let tier = "all";
 
+      /* A search result for a runeword lands here: ?q=Enigma fills the box
+         before the table is drawn for the first time. */
+      const presetQuery = new URLSearchParams(location.search).get("q");
+      if (presetQuery) rwSearch.value = presetQuery;
+
       rwFilters.innerHTML = ["all", "levelling", "mid", "endgame"]
         .map(
           (t) =>
@@ -2611,9 +2616,10 @@
   /* ---------------- site search ---------------- */
 
   /* The index itself is written by tools/deploy-prep.py: one row per page the
-     sitemap lists. Fetching it once keeps the box off every page's payload.
-     A source checkout that was never built has no index, and the box says so
-     rather than pretending the site has nothing in it. */
+     sitemap lists, then one per item and one per runeword, so the box finds a
+     name as well as a page. Fetching it once keeps the box off every page's
+     payload. A source checkout that was never built has no index, and the box
+     says so rather than pretending the site has nothing in it. */
   let searchIndex = null;
   let searchState = "idle";
 
@@ -2661,7 +2667,7 @@
       const query = input.value.trim().toLowerCase();
       if (!query) {
         list.hidden = true;
-        status.textContent = searchIndex ? searchIndex.length + " pages indexed." : "";
+        status.textContent = searchIndex ? searchIndex.length + " entries indexed." : "";
         return;
       }
       const words = query.split(/\s+/);
@@ -2699,7 +2705,7 @@
         )
         .join("");
       list.hidden = false;
-      status.textContent = hits.length + (hits.length === 1 ? " page matches." : " pages match.");
+      status.textContent = hits.length + (hits.length === 1 ? " match." : " matches.");
     }
 
     function load() {

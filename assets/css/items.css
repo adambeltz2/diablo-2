@@ -96,3 +96,16 @@
 .items-empty {
   margin: 18px 0 0;
 }
+
+/* Shown by items.js only while the table is wider than its box, so a phone
+   reader knows the base, slot and level are a swipe away. */
+.items-scroll-hint {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* `hidden` is set by items.js; this keeps it hidden whatever a `p` rule says. */
+.items-scroll-hint[hidden] {
+  display: none;
+}

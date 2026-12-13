@@ -1,0 +1,21 @@
+name: live site
+
+# Workers Builds deploys on every push to main, so this checks the live site
+# after the deploy, not the source tree: a rewrite that stops matching, a 404
+# handler that answers 200 or a JSON file served as HTML shows up here and
+# nowhere else.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the live pages
+        run: python3 tools/smoke-check.py

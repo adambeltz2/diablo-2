@@ -18,6 +18,24 @@
   var tabsEl = document.getElementById("items-tabs");
   var countEl = document.getElementById("items-count");
   var emptyEl = document.getElementById("items-empty");
+  var wrapEl = document.getElementById("items-table-wrap");
+  var hintEl = document.getElementById("items-scroll-hint");
+
+  /* A search result for an item lands here with ?q= its name: fill the box, so
+     the reader sees the one row they picked instead of all 532. */
+  function queryParam(name) {
+    var parts = (location.search || "").replace(/^\?/, "").split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var pair = parts[i].split("=");
+      if (decodeURIComponent(pair[0] || "").replace(/\+/g, " ") === name) {
+        return decodeURIComponent((pair[1] || "").replace(/\+/g, " "));
+      }
+    }
+    return "";
+  }
+
+  var preset = queryParam("q");
+  if (preset) searchEl.value = preset;
 
   var rows = data.items.map(function (r) {
     return { id: r[0], name: r[1], base: r[2], slot: r[3], kind: r[4], level: r[5], set: r[6] };
@@ -102,7 +120,17 @@
     line += ". The list holds " + totals.unique + " uniques and " + totals.set + " set items in "
       + totals.sets + " sets.";
     if (countEl) countEl.textContent = line;
+    syncHint();
   }
+
+  /* The table scrolls sideways on a phone. The hint shows only when there is
+     something to scroll to, so it is not noise on a wide screen. */
+  function syncHint() {
+    if (!wrapEl || !hintEl) return;
+    hintEl.hidden = wrapEl.scrollWidth <= wrapEl.clientWidth + 4;
+  }
+
+  window.addEventListener("resize", syncHint);
 
   function syncSetFilter() {
     var showSets = state.kind !== "unique";

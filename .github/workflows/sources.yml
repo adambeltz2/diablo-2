@@ -1,0 +1,20 @@
+name: check sources
+
+# The deploy build never uses the network, so a source this site quotes can
+# move, get rewritten or start to 404 without any build noticing. This is the
+# separate run that fetches every cited URL and fails when the wording is gone.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch: {}
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the cited sources
+        run: python3 tools/check-sources.py --timeout 20

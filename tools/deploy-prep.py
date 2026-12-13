@@ -349,6 +349,51 @@ def sunder_rows(source: str) -> dict[str, str]:
     }
 
 
+def sunder_rule(source: str) -> str:
+    """The one sentence on who a sunder charm helps, from data.js."""
+    match = re.search(r'const SUNDER_RULE = "([^"]*)";', source)
+    return match.group(1) if match else ""
+
+
+_ITEM_NAMES: dict[str, str] = {}
+
+
+def item_names() -> dict[str, str]:
+    """item name -> the /items URL that finds it, from the generated list."""
+    if _ITEM_NAMES:
+        return _ITEM_NAMES
+    path = ROOT / "assets/js/items-data.js"
+    if not path.exists():
+        return {}
+    for match in re.finditer(
+        r'^\s*\[\d+, "((?:[^"\\]|\\.)*)", "[^"]*", "[^"]*", "(?:unique|set)", \d+',
+        read(path),
+        re.M,
+    ):
+        name = match.group(1).replace('\\"', '"')
+        _ITEM_NAMES[name] = "/items?q=" + quote(name, safe="")
+    return _ITEM_NAMES
+
+
+def gear_link(text: str) -> str:
+    """One gear line, with the item it names linked to the item list.
+
+    The whole name has to appear, longest first, so "Harlequin Crest" links and
+    a stray "Crest" does not. A line that names no listed item stays plain text,
+    because the list holds uniques and sets, not bases or runewords.
+    """
+    names = item_names()
+    for name in sorted(names, key=len, reverse=True):
+        match = re.search(r"(?<![\w'\u2019])%s(?![\w'\u2019])" % re.escape(name), text, re.I)
+        if not match:
+            continue
+        # The whole line is the link, not only the name inside it: a tag in the
+        # middle of a gear line would split its punctuation, and the build's
+        # "every field is on its page" check reads the text as one run.
+        return '<a href="%s">%s</a>' % (names[name], html.escape(text))
+    return html.escape(text)
+
+
 def section_fields(source: str, name: str, next_names: list[str]) -> dict[str, dict[str, str]]:
     """id -> the single-line text fields of that entry, for head metadata."""
     start = source.index("const %s = [" % name)
@@ -435,6 +480,9 @@ def build_rows(source: str) -> dict[str, dict]:
         solo = re.search(r'rating: (\d+), note: "([^"]*)"', field_block(chunk, "solo"))
         rows[entry_id] = {
             "damage": js_strings(field_block(chunk, "damage")),
+            # Where the damage comes from, when it is not the character's own
+            # skills: "minions" is what makes a sunder charm useless.
+            "damageFrom": (re.search(r'damageFrom: "([^"]*)"', chunk) or [None, ""])[1],
             # Where to farm each gear tier, solo. No odds, no counts: the guard
             # refuses a digit in `why`, so a drop rate cannot get in.
             "farm": [
@@ -825,6 +873,15 @@ PAGE_DATA = {
 # reads "Charm: None" over the build's own why.
 NO_SUNDER = "None"
 
+# A build whose damage comes from minions gains nothing from a sunder charm: the
+# charm only helps the skills the character casts itself. `damageFrom` in data.js
+# says so, and the build refuses a charm for that build.
+MINION_DAMAGE = "minions"
+
+# Filled from data.js at the start of a build: the one sentence about who a
+# sunder charm helps, printed in every build page's sunder panel.
+SUNDER_RULE_TEXT: list[str] = [""]
+
 FEATURED_BUILDS = ("summoner", "trapper", "hammerdin")
 
 # Guides that quote a rule rather than a table. Each ends with a line that names
@@ -1110,7 +1167,7 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
     )
     tiers = "".join(
         '<div class="gear-tier"><h3>%s</h3><p class="tier-note">%s</p><ul>%s</ul></div>'
-        % (label, note, "".join("<li>%s</li>" % html.escape(item) for item in rows.get("gear", {}).get(key, [])))
+        % (label, note, "".join("<li>%s</li>" % gear_link(item) for item in rows.get("gear", {}).get(key, [])))
         for key, label, note in (
             ("starter", "Minimal", "Functional. Enough to start farming."),
             ("mid", "Medium", "Comfortable in Hell."),
@@ -1139,12 +1196,20 @@ def build_static(meta: dict[str, str], fields: dict[str, str], rows: dict, relat
     sunder = rows.get("sunder", {})
     sunder_panel = ""
     if sunder.get("charm"):
+        # The rule is one constant: the panel prints it and the sunders guide
+        # quotes the same sentence. A build's why explains the build instead of
+        # restating the rule in its own words.
         sunder_panel = (
             '<div class="panel panel-stack"><h3>Sunder charm</h3>'
             '<div class="stat-row"><span>Charm</span><strong>%s</strong></div>'
-            '<p class="muted" style="margin:14px 0 0">%s</p>'
+            '<p class="muted sunder-rule" style="margin:14px 0 0">%s</p>'
+            '<p class="muted" style="margin:12px 0 0">%s</p>'
             '<p class="muted" style="margin:12px 0 0"><a href="/guide/sunders">How a sunder works →</a></p></div>'
-        ) % (html.escape(sunder["charm"]), html.escape(sunder.get("why", "")))
+        ) % (
+            html.escape(sunder["charm"]),
+            html.escape(SUNDER_RULE_TEXT[0]),
+            html.escape(sunder.get("why", "")),
+        )
     stats = rows.get("stats", {})
     run_panel = ""
     if run:
@@ -2521,6 +2586,58 @@ def page_entry(rel: str, out: Path) -> dict[str, str]:
     }
 
 
+def item_search_rows() -> list[dict[str, str]]:
+    """One search row per item name, so the box finds "Shako" by its name.
+
+    The URL carries the name in ?q=, and items.js fills its search box from it,
+    so the result lands on the one row the reader picked. Two items with the
+    same name (the Rainbow Facets) are one row: they land in the same place.
+    """
+    path = ROOT / "assets/js/items-data.js"
+    if not path.exists():
+        return []
+    rows: dict[str, dict[str, str]] = {}
+    for match in re.finditer(
+        r'^\s*\[\d+, "((?:[^"\\]|\\.)*)", "([^"]*)", "([^"]*)", "(unique|set)", \d+, "([^"]*)"\]',
+        read(path),
+        re.M,
+    ):
+        name = match.group(1).replace('\\"', '"')
+        base, slot, kind, set_name = match.group(2), match.group(3), match.group(4), match.group(5)
+        rows.setdefault(
+            name,
+            {
+                "url": "/items?q=" + quote(name, safe=""),
+                "title": name,
+                "section": "Item · " + ("Unique" if kind == "unique" else "Set item"),
+                "text": " ".join(part for part in (base, slot, set_name) if part),
+                "kind": "item",
+            },
+        )
+    return list(rows.values())
+
+
+def runeword_search_rows(source: str) -> list[dict[str, str]]:
+    """One search row per runeword; ?q= fills the runeword search on /metrics."""
+    rows: list[dict[str, str]] = []
+    for match in re.finditer(
+        r'^  \{ name: "([^"]*)", runes: "([^"]*)", base: "([^"]*)", tier: "([^"]*)", effect: "([^"]*)"',
+        const_block(source, "RUNEWORDS"),
+        re.M,
+    ):
+        name, runes, base, tier, effect = match.groups()
+        rows.append(
+            {
+                "url": "/metrics?q=" + quote(name, safe=""),
+                "title": name,
+                "section": "Runeword · " + tier.capitalize(),
+                "text": " ".join(part for part in (runes, base, effect) if part),
+                "kind": "runeword",
+            }
+        )
+    return rows
+
+
 def build_search_index(
     builds: list[str],
     build_fields: dict[str, dict[str, str]],
@@ -2530,6 +2647,8 @@ def build_search_index(
     chronicles: list[str],
     chronicle_fields: dict[str, dict[str, str]],
     pages: list[dict[str, str]],
+    items: list[dict[str, str]],
+    runewords: list[dict[str, str]],
 ) -> str:
     """The one file the browser searches instead of scanning every page.
 
@@ -2576,6 +2695,11 @@ def build_search_index(
             }
         )
     entries += pages
+    # A name is worth finding as well as a page: one row per item and one per
+    # runeword sends the reader to the page that shows it, with the name filled
+    # in. `kind` marks those rows, so the page checks still test the page rows.
+    entries += items
+    entries += runewords
     return json.dumps({"site": SITE_NAME, "count": len(entries), "pages": entries}, ensure_ascii=False, indent=1) + "\n"
 
 
@@ -3500,12 +3624,31 @@ def check(
             if not charm or not rows.get("sunder", {}).get("why"):
                 problems.append("build %s has no sunder charm in data.js" % entry_id)
                 continue
+            # `damageFrom` says where the build's damage comes from. When it is
+            # minions, no charm can help the character wearing it, so naming one
+            # is the mistake: the charm would only ever be a wasted slot.
+            source_of_damage = rows.get("damageFrom", "")
+            if source_of_damage and source_of_damage != MINION_DAMAGE:
+                problems.append(
+                    "build %s has damageFrom %r, not %r"
+                    % (entry_id, source_of_damage, MINION_DAMAGE)
+                )
             if charm == NO_SUNDER:
+                if source_of_damage != MINION_DAMAGE:
+                    problems.append(
+                        "build %s names no sunder charm, so it needs damageFrom: %r to say why"
+                        % (entry_id, MINION_DAMAGE)
+                    )
                 if "no sunder" not in rows["sunder"]["why"].lower() and "no charm" not in rows["sunder"]["why"].lower():
                     problems.append(
                         "build %s names no sunder charm, so its why has to say that in words" % entry_id
                     )
                 continue
+            if source_of_damage == MINION_DAMAGE:
+                problems.append(
+                    "build %s deals its damage through minions, so it cannot take %s"
+                    % (entry_id, charm)
+                )
             if charm not in charms:
                 problems.append("build %s names unknown sunder charm %r" % (entry_id, charm))
                 continue
@@ -3515,6 +3658,27 @@ def check(
                     "build %s takes %s, which breaks %s damage, but deals only %s"
                     % (entry_id, charm, charms[charm], ", ".join(rows.get("damage", [])))
                 )
+
+        # one wording for the rule, and no page says it twice: the panel prints
+        # SUNDER_RULE on every build page, the sunders guide quotes it, and a
+        # build's why talks about the build instead.
+        rule = sunder_rule(source_data)
+        if len(rule) < 60:
+            problems.append("data.js has no SUNDER_RULE sentence")
+        else:
+            guide_page = out / "guide" / "sunders.html"
+            if guide_page.exists() and rule not in visible_text(read(guide_page)):
+                problems.append("guide/sunders.html no longer states the shared sunder rule")
+            for entry_id in builds:
+                page = out / "build" / (entry_id + ".html")
+                if not page.exists():
+                    continue
+                count = visible_text(read(page)).count(rule)
+                if count != 1:
+                    problems.append(
+                        "build/%s.html states the sunder rule %d times, not once "
+                        "(the panel prints it; the why explains the build)" % (entry_id, count)
+                    )
 
     # a build page carries its plan, not only its summary
     for entry_id in builds:
@@ -3548,11 +3712,14 @@ def check(
         # overview prose, so a plain substring test would pass without a table.
         probes = ["<td>%s</td>" % html.escape(rows["skills"][0]["name"])] if rows.get("skills") else []
         probes += ["<li>%s</li>" % html.escape(rows["gear"]["starter"][0])] if rows.get("gear", {}).get("starter") else []
+        # A gear line may now be one link to the item list, so the probe also
+        # reads the page with an anchor that fills the whole <li> taken out.
+        bare = re.sub(r"<li><a [^>]*>([^<]*)</a></li>", r"<li>\1</li>", text)
         probes += ["<strong>%s</strong>" % html.escape(rows["breakpoints"][0]["value"])] if rows.get("breakpoints") else []
         probes += ["<li>%s</li>" % html.escape(rows["tips"][0])] if rows.get("tips") else []
         for probe in probes:
             # The value inside each probe is escaped already; the wrapper is markup.
-            if probe not in text:
+            if probe not in text and probe not in bare:
                 problems.append("build %s is missing %r from its page" % (entry_id, probe))
         if 'data-static="1"' not in text:
             problems.append("build %s is not marked as prerendered" % entry_id)
@@ -3663,10 +3830,31 @@ def check(
         expected |= {"/build/" + entry_id for entry_id in builds}
         expected |= {"/guide/" + entry_id for entry_id in guides}
         expected |= {"/chronicle/" + entry_id for entry_id in chronicles}
-        for url in sorted(set(urls) - expected):
+        page_urls = {row.get("url", "") for row in rows if not row.get("kind")}
+        for url in sorted(page_urls - expected):
             problems.append("search-index.json lists %r, which is not a page" % url)
-        for url in sorted(expected - set(urls)):
+        for url in sorted(expected - page_urls):
             problems.append("search-index.json is missing %s" % url)
+        # an item or runeword row points at the page that shows the name, with
+        # ?q= filled in, so the page it reaches is the page it has to name
+        named = {"item": "/items", "runeword": "/metrics"}
+        seen_kinds = {kind: 0 for kind in named}
+        for row in rows:
+            kind = row.get("kind")
+            if not kind:
+                continue
+            if kind not in named:
+                problems.append("search-index.json has an unknown row kind %r" % kind)
+                continue
+            seen_kinds[kind] += 1
+            if (row.get("url") or "").split("?")[0] != named[kind]:
+                problems.append(
+                    "search-index.json sends the %s %r to %r, not %s"
+                    % (kind, row.get("title", ""), row.get("url", ""), named[kind])
+                )
+        for kind, seen in seen_kinds.items():
+            if not seen:
+                problems.append("search-index.json has no %s rows" % kind)
         for row in rows:
             if not row.get("title") or not row.get("section"):
                 problems.append("search-index.json has a row without a title or section: %r" % row.get("url"))
@@ -3872,6 +4060,47 @@ def content_problems(
     ):
         if bad in app_js:
             problems.append("app.js draws %s" % what)
+    # a scroll box a keyboard user can land on has to show the focus ring, and
+    # the ring is drawn inside it because `contain: paint` clips the outside
+    styles = read(ROOT / "assets/css/styles.css")
+    for needle, what in (
+        (".table-wrap:focus-visible", "a visible focus ring on .table-wrap"),
+        ("outline-offset: -2px", "the focus ring drawn inside the scroll box"),
+    ):
+        if needle not in styles:
+            problems.append("styles.css no longer has %s" % what)
+    return problems
+
+
+def page_date_problems(
+    build_fields: dict[str, dict[str, str]],
+    guide_fields: dict[str, dict[str, str]],
+) -> list[str]:
+    """A page re-checked after its own `updated` date has to say so.
+
+    A guard row carries the day its fact was last checked. When that day is
+    later than the page's `updated`, the page shows a verified number under an
+    older date, so the entry's date moves to the day the fact was checked.
+    """
+    problems: list[str] = []
+    newest: dict[str, str] = {}
+    for rel, _needle, _claim, checked in CLAIM_PRESENT + CLAIM_ABSENT:
+        if "/" not in rel:
+            continue
+        newest[rel] = max(newest.get(rel, ""), checked)
+    for rel, checked in sorted(newest.items()):
+        kind, name = rel.split("/", 1)
+        fields = {"build": build_fields, "guide": guide_fields}.get(kind, {}).get(
+            name[: -len(".html")]
+        )
+        if not fields:
+            continue
+        updated = fields.get("updated", "")
+        if updated and checked > updated:
+            problems.append(
+                "%s was checked on %s, after its updated date %s — set that entry's updated date to %s"
+                % (rel, checked, updated, checked)
+            )
     return problems
 
 
@@ -3931,6 +4160,7 @@ def main() -> int:
     out.mkdir(parents=True)
 
     source_data = read(ROOT / "assets/js/data.js")
+    SUNDER_RULE_TEXT[0] = sunder_rule(source_data)
     PATCH.update(patch_info(source_data))
     if not PATCH.get("version") or not PATCH.get("released"):
         print("error: data.js has no LIVE_PATCH with a version and a released date", file=sys.stderr)
@@ -4181,6 +4411,16 @@ def main() -> int:
     shutil.copyfile(ROOT / "_headers", out / "_headers")
 
     static_pages = [page_entry(page, out) for page in PAGE_FILES if page not in UNINDEXED_PAGES]
+    item_rows = item_search_rows()
+    runeword_rows = runeword_search_rows(source_data)
+    row_notes: list[str] = []
+    if len(runeword_rows) != counts["runewords"]:
+        row_notes.append(
+            "the search index read %d runewords, but data.js lists %d"
+            % (len(runeword_rows), counts["runewords"])
+        )
+    if not item_rows:
+        row_notes.append("the search index read no items from assets/js/items-data.js")
     (out / "search-index.json").write_text(
         build_search_index(
             builds,
@@ -4191,6 +4431,8 @@ def main() -> int:
             chronicles,
             chronicle_fields,
             static_pages,
+            item_rows,
+            runeword_rows,
         ),
         encoding="utf-8",
     )
@@ -4217,6 +4459,8 @@ def main() -> int:
         patch=PATCH,
     )
     problems += content_problems(out, builds, build_fields, build_data, source_data)
+    problems += page_date_problems(build_fields, guide_fields)
+    problems += row_notes
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("origin:   %s" % origin)
     print("output:   %s" % out)
@@ -4225,7 +4469,7 @@ def main() -> int:
     print("cards:    %d share cards, %dx%d" % (len(builds) + len(guides) + len(chronicles), CARD_W, CARD_H))
     print(
         "search:   %d entries"
-        % (len(static_pages) + len(builds) + len(guides) + len(chronicles))
+        % (len(static_pages) + len(builds) + len(guides) + len(chronicles) + len(item_rows) + len(runeword_rows))
     )
     print(
         "detail:   %d build pages, %d guide pages, %d chronicle pages"

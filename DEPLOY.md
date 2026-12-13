@@ -62,7 +62,11 @@ command (`npx wrangler deploy`). There is nothing to upload by hand.
   from `assets/fonts/`, so a first visit makes no third-party request.
 - `.github/workflows/build.yml` runs the same build on every push and pull request, so
   a broken link, card, JSON-LD block or a `data.js` value missing from its page fails
-  in CI instead of in production.
+  in CI instead of in production. `.github/workflows/sources.yml` fetches every cited
+  source weekly, and `.github/workflows/live.yml` runs `tools/smoke-check.py` against
+  the live site daily: the build never uses the network, so it cannot see a source that
+  moved or a page the edge serves wrong. `tools/patch-day.py` prints the guarded facts
+  to re-check when a patch ships, with their source URLs.
 - The nav highlights the current page for both `/builds` and `/builds.html`.
 - CSS, JavaScript, fonts and illustrations are renamed to a name that carries a hash of
   their content, and `_headers` keeps those files for a year (`immutable`). The HTML,
