@@ -29,6 +29,7 @@ the deploy build.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import sys
@@ -43,27 +44,80 @@ PREP = ROOT / "tools" / "deploy-prep.py"
 DATA = ROOT / "assets" / "js" / "data.js"
 AGENT = "MetaMooFactCheck/1.0 (+https://metamoo.solorpgdungeon.com)"
 STATUS = {"ok": "OK", "missing text": "MISSING TEXT", "gone": "GONE", "error": "ERROR"}
+# Keep these in step with the guard lists in tools/deploy-prep.py, so a row that
+# is dropped or removed fails this check instead of vanishing from its output.
+GUARD_COUNTS = {"CLAIM_PRESENT": 35, "CLAIM_ABSENT": 18, "CLAIM_SOURCE": 8}
 
-TOKEN = re.compile(r'"[^"\\]*"|\'[^\'\\]*\'|[A-Za-z_][A-Za-z0-9_]*|[,()]')
+
+def literal(node: ast.AST, constants: dict[str, object]):
+    """Evaluate one literal guard value, resolving names such as CLAIM_CHECKED."""
+    if isinstance(node, ast.Name):
+        if node.id in constants:
+            return constants[node.id]
+        raise SystemExit("check-sources: deploy-prep.py guard uses unknown name %s" % node.id)
+    if isinstance(node, ast.Tuple):
+        return tuple(literal(item, constants) for item in node.elts)
+    if isinstance(node, ast.List):
+        return [literal(item, constants) for item in node.elts]
+    try:
+        return ast.literal_eval(node)
+    except (ValueError, TypeError, SyntaxError) as error:
+        raise SystemExit("check-sources: deploy-prep.py guard has a non-literal value: %s" % error)
 
 
-def strings_in(text: str, name: str) -> list[tuple[str, ...]]:
-    """The string-literal tuples of one top-level list, e.g. CLAIM_PRESENT."""
-    match = re.search(r"^%s: [^=\n]*= \[\n(.*?)\n\]" % name, text, re.M | re.S)
-    if not match:
-        raise SystemExit("check-sources: deploy-prep.py has no %s list" % name)
-    rows, row, depth = [], [], 0
-    for token in TOKEN.findall(match.group(1)):
-        if token == "(":
-            depth, row = depth + 1, []
-        elif token == ")" and depth:
-            if row:
-                rows.append(tuple(row))
-            depth = 0
-        elif token[0] in "\"'":
-            if depth:
-                row.append(token[1:-1])
-    return rows
+def guard_rows(prep: str) -> tuple[dict[str, object], dict[str, list[tuple[str, ...]]]]:
+    """The top-level guard lists in deploy-prep.py, read with ast."""
+    try:
+        tree = ast.parse(prep, filename=str(PREP))
+    except SyntaxError as error:
+        raise SystemExit("check-sources: cannot parse deploy-prep.py: %s" % error)
+    constants: dict[str, object] = {}
+    lists: dict[str, ast.expr] = {}
+    names = ("CLAIM_PRESENT", "CLAIM_ABSENT", "CLAIM_SOURCE")
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            targets, value = node.targets, node.value
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            targets, value = [node.target], node.value
+        else:
+            continue
+        for target in targets:
+            if not isinstance(target, ast.Name):
+                continue
+            if target.id == "CLAIM_CHECKED":
+                constants[target.id] = literal(value, constants)
+            elif target.id in names:
+                lists[target.id] = value
+    for name in names:
+        if name not in lists:
+            raise SystemExit("check-sources: deploy-prep.py has no %s list" % name)
+    rows_by_name: dict[str, list[tuple[str, ...]]] = {}
+    for name in names:
+        value = lists[name]
+        if not isinstance(value, (ast.List, ast.Tuple)):
+            raise SystemExit("check-sources: deploy-prep.py %s is not a list" % name)
+        raw = value.elts
+        rows: list[tuple[str, ...]] = []
+        for row_node in raw:
+            if not isinstance(row_node, ast.Tuple):
+                raise SystemExit("check-sources: deploy-prep.py %s has a row that is not a tuple" % name)
+            row = literal(row_node, constants)
+            if not isinstance(row, tuple) or not all(isinstance(item, str) for item in row):
+                raise SystemExit("check-sources: deploy-prep.py %s has a row that is not all text" % name)
+            rows.append(row)
+        if len(rows) != len(raw):
+            raise SystemExit(
+                "check-sources: read %d of %d rows from %s in deploy-prep.py"
+                % (len(rows), len(raw), name)
+            )
+        expected = GUARD_COUNTS[name]
+        if len(rows) != expected:
+            raise SystemExit(
+                "check-sources: %s has %d rows in deploy-prep.py, expected %d — update GUARD_COUNTS with the guard row"
+                % (name, len(rows), expected)
+            )
+        rows_by_name[name] = rows
+    return constants, rows_by_name
 
 
 def claims() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
@@ -71,16 +125,20 @@ def claims() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     prep = PREP.read_text(encoding="utf-8")
     # Rows end in CLAIM_CHECKED, an identifier rather than a string, so the day
     # comes from that constant unless the row states its own.
-    default = re.search(r'^CLAIM_CHECKED = "([^"]*)"', prep, re.M)
-    default = default.group(1) if default else "?"
+    constants, rows = guard_rows(prep)
+    default = constants.get("CLAIM_CHECKED", "?")
     on_page = []
     for name in ("CLAIM_PRESENT", "CLAIM_ABSENT"):
-        for row in strings_in(prep, name):
+        for row in rows[name]:
+            if len(row) not in (3, 4):
+                raise SystemExit("check-sources: deploy-prep.py %s has a row with %d fields" % (name, len(row)))
             page, needle, claim = row[0], row[1], row[2]
             checked = row[3] if len(row) > 3 else default
             on_page.append({"page": page, "needle": needle, "claim": claim, "checked": checked})
     in_data = []
-    for row in strings_in(prep, "CLAIM_SOURCE"):
+    for row in rows["CLAIM_SOURCE"]:
+        if len(row) not in (2, 3):
+            raise SystemExit("check-sources: deploy-prep.py CLAIM_SOURCE has a row with %d fields" % len(row))
         key, claim = row[0], row[1]
         in_data.append({"key": key, "claim": claim, "checked": row[2] if len(row) > 2 else default})
     return on_page, in_data
